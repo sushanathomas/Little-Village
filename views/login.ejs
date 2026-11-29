@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Village 🧸| Log In</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+   <%- include('partials/header') %>
+
+    <main>
+        <section class="auth-container">
+
+            <h2>Welcome Back!</h2>
+
+            <p>Log in to continue being part of our community.</p>
+
+            <!-- Display success messages -->
+            <% if (messages.success) { %>
+                <% messages.success.forEach(message=> { %>
+                    <p class="success-message">
+                        <%= message %>
+                    </p>
+                    <% }); %>
+                        <% } %>
+
+                            <!-- Display authentication errors -->
+                            <% if (messages.error) { %>
+                                <% messages.error.forEach(error=> { %>
+                                    <p class="error-message">
+                                        <%= error %>
+                                    </p>
+                                    <% }); %>
+                                        <% } %>
+
+                                            <!-- Display protected route messages -->
+                                            <% if (messages.errors) { %>
+                                                <% messages.errors.forEach(error=> { %>
+                                                    <p class="error-message">
+                                                        <%= error %>
+                                                    </p>
+                                                    <% }); %>
+                                                        <% } %>
+
+                                                            <!-- Login form -->
+                                                            <form action="/login" method="POST" class="auth-form">
+
+                                                                <label for="email">Email Address</label>
+                                                                <input type="email" id="email" name="email"
+                                                                    autocomplete="email" required>
+
+                                                                <label for="password">Password</label>
+                                                                <input type="password" id="password" name="password"
+                                                                    autocomplete="current-password" required>
+
+                                                                <button type="submit">Log In</button>
+
+                                                            </form>
+
+                                                            <!-- New user registration -->
+                                                            <p>
+                                                                Don't have an account?
+                                                                <a href="/signup">Sign Up</a>
+                                                            </p>
+
+        </section>
+    </main>
+
+</body>
+
+</html>

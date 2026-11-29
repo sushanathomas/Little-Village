@@ -1,34 +1,51 @@
-const express = require('express'); //import express 
-const router = express.Router(); //create a router that let us organize routes in a separate file. 
+// Import Express and initialize router
+const express = require('express');
+const router = express.Router();
+
+// Import controllers
 const donationsController = require('../controllers/donations');
+const authController = require('../controllers/auth');
+
+// Import authentication and image upload middleware
+const { ensureAuth, ensureGuest } = require('../middleware/auth');
 const upload = require('../middleware/multer');
 
-//MAIN ROUTES // GET ROUTES 
-    // HOME ROUTES
-//defines the route directly on your Express application. 
-router.get('/', (req, res) => { 
-    res.render('index'); //Renders to the index.ejs template.  
-}); 
+// ===== PUBLIC ROUTES =====
 
-    //BROWSE ROUTE
-    
-// Display all available donations on the marketplace.
+// Display homepage
+router.get('/', (req, res) => {
+    res.render('index');
+});
+
+// Display available donations, including search and filters
 router.get('/browse', donationsController.getDonations);
 
-    //DISPLAYS IN OUR DONATION FORM
-router.get('/donate', (req, res) => {
-    res.render('donate'); 
-}); 
+// ===== AUTHENTICATION ROUTES =====
 
-    // POSTS ROUTES
-//Processes the submitted donation form. 
-router.post(
-    '/donate',
-    upload.single('image'),
-    donationsController.createDonation
-);
+// Display signup page for guests
+router.get('/signup', ensureGuest, authController.getSignup);
 
+// Validate registration information and create a new account
+router.post('/signup', ensureGuest, authController.postSignup);
 
+// Display login page for guests
+router.get('/login', ensureGuest, authController.getLogin);
 
+// Authenticate user credentials and establish a session
+router.post('/login', ensureGuest, authController.postLogin);
 
-module.exports = router; 
+// Log out the authenticated user and destroy their session
+router.post('/logout', ensureAuth, authController.logout);
+
+// ===== PROTECTED DONATION ROUTES =====
+
+// Display donation form for authenticated users
+router.get('/donate', ensureAuth, (req, res) => {
+    res.render('donate');
+});
+
+// Verify authentication, process image upload, and create donation
+router.post('/donate', ensureAuth, upload.single('image'), donationsController.createDonation);
+
+// Export router
+module.exports = router;
