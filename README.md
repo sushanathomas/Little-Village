@@ -1,35 +1,51 @@
 
 # Little Village 🧸
 
-Little Village is a full-stack community marketplace designed to help families from lower-income communities access free children's essentials.
+Little Village is a full-stack, community-driven marketplace that connects new and expecting parents in low-income communities with free newborn and infant essentials, making the transition into parenthood more accessible and affordable.
 
 ## About the Project
 
-The goal is to connect parents and caregivers with community members who want to donate items such as baby clothing, strollers, toys, and other necessities.
+The goal of Little Village is to connect parents and caregivers with community members who want to donate essential items such as baby clothing, strollers, diapers, feeding supplies, toys, and other necessities.
 
-Little Village is a community-driven marketplace that connects new and expecting parents in low-income communities with free newborn and infant essentials, making the transition into parenthood more accessible and affordable.
+Little Village aims to reduce financial barriers for families while encouraging community support and the reuse of essential items.
 
 In the future, Little Village may also support nonprofit organizations and community resource programs.
 
 ## Technologies
 
-- EJS
+- HTML5
 - CSS3
 - JavaScript
+- EJS
 - Node.js
 - Express.js
-- MongoDB 
+- MongoDB
 - Mongoose
+- Git & GitHub
 
-## MVP Features
+## Implemented Features
 
 - Homepage introducing Little Village
-- Browse available donations
-- Submit a donation form
-- Starter REST API for donation listings
-- Responsive layout
+- Community donation marketplace
+- Donation submission form
+- MongoDB database integration
+- Dynamic donation listings
+- Multi-keyword search
+- Category and condition filtering
+- Clear search functionality
+- MVC architecture
 
-## Planned Features
+## Features in Development
+
+- Image uploads with Cloudinary and Multer
+- User registration and authentication
+- Personal user dashboard
+- Update and delete donations
+- Individual donation details
+- REST API endpoints
+- Responsive design
+
+## Future Features
 
 - Smart matching by age and category
 - Item request and reservation system
@@ -38,11 +54,11 @@ In the future, Little Village may also support nonprofit organizations and commu
 
 ## Getting Started
 
-Setup instructions will be added as the backend is implemented.
+Complete installation and configuration instructions will be added as development progresses.
 
 ## Project Status
 
-In development — Demo Day project.
+Currently in development for Resilient Coders Demo Day.
 
 ## Author
 
