@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village | Donate</title>
+    <title>Little Village 🧸| Donate</title>
     <!-- External Link -->
-     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
     <header>
         <nav>
             <h1>Little Village 🧸</h1>
-    
+
             <ul>
                 <li><a href="/">Home</a></li>
                 <li><a href="/browse">Browse Items</a></li>
@@ -23,16 +25,17 @@
 
     <main>
         <h2>Donate an Item</h2>
-        <form action="/donate" method="POST">
+        <form action="/donate" method="POST" enctype="multipart/form-data">
             <!-- Donation fields go here -->
-             <label for="title">Item title*</label>
-             <input type="text" id="title" name="title" placeholder="e.g Baby stroller" required>
+            <label for="title">Item title*</label>
+            <input type="text" id="title" name="title" placeholder="e.g Baby stroller" required>
 
             <label for="description">Description*</label>
-             <textarea name="description" id="description" rows="4" placeholder="Tell us a little about your donated item..." required></textarea>
+            <textarea name="description" id="description" rows="4"
+                placeholder="Tell us a little about your donated item..." required></textarea>
 
             <label for="category">Category *</label>
-             <select name="category" id="category" required>
+            <select name="category" id="category" required>
                 <option value="" disabled selected>Select a category</option>
                 <option value="Books">Books</option>
                 <option value="Baby Clothing">Baby Clothing</option>
@@ -44,7 +47,7 @@
                 <option value="Sleep Essentials">Sleep Essentials</option>
                 <option value="Toys & Development">Toys & Development</option>
                 <option value="Other Essentials">Other Essentials</option>
-             </select>
+            </select>
 
             <label for="condition">Condition*</label>
             <select name="condition" id="condition" required>
@@ -84,15 +87,15 @@
             </select>
 
             <label for="zipCode">ZIP code*</label>
-            <input 
-            type="text" 
-            id="zipCode" 
-            name="zipCode" 
-            placeholder="e.g 02124" 
-            pattern="[0-9]{5}" 
-            inputmode="numeric" 
-            maxlength="5" 
-            required>
+            <input type="text" id="zipCode" name="zipCode" placeholder="e.g 02124" pattern="[0-9]{5}"
+                inputmode="numeric" maxlength="5" required>
+
+            <!-- Upload a donation picture -->
+            <label for="image">Donation Picture</label>
+
+            <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp">
+
+            <p>Accepted formats: JPEG, PNG, WebP. Maximum size: 5 MB.</p>
 
             <button type="submit">Submit</button>
 
@@ -100,13 +103,6 @@
         </form>
     </main>
 
-    
-
-    
-
-
-
-
-
 </body>
+
 </html>

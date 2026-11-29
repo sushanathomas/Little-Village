@@ -1,10 +1,9 @@
 const express = require('express'); //import express 
 const router = express.Router(); //create a router that let us organize routes in a separate file. 
 const donationsController = require('../controllers/donations');
+const upload = require('../middleware/multer');
 
-
-                        //MAIN ROUTES 
-// GET ROUTES 
+//MAIN ROUTES // GET ROUTES 
     // HOME ROUTES
 //defines the route directly on your Express application. 
 router.get('/', (req, res) => { 
@@ -23,7 +22,11 @@ router.get('/donate', (req, res) => {
 
     // POSTS ROUTES
 //Processes the submitted donation form. 
-router.post('/donate', donationsController.createDonation); 
+router.post(
+    '/donate',
+    upload.single('image'),
+    donationsController.createDonation
+);
 
 
 

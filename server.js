@@ -3,8 +3,8 @@
 // path - specifies the location of our .env file.
 require('dotenv').config({ path: './config/.env' }); 
 
-const express = require('express'); // this imports our express package. 
-const app = express(); //this creates my application for when we store it in the app-variable. 
+const express = require('express'); // Imports our express package. 
+const app = express(); //Creates my application for when we store it in the app-variable. 
 const mainRoutes = require('./routes/main'); //require() - imports from another file. './routes/main' - this points to your routes/main.js file. and mainRoutes - stores the router we exported using module.exports. 
 const connectDB = require('./config/database'); 
 
