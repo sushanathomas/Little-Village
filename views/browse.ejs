@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Village | Browse Items</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <main>
+        <section class="browse">
+            <h2>Find What Your Little One Needs</h2>
+
+            <p>
+                Explore free newborn and infant essentials
+                donated by members of our community.
+            </p>
+
+            <!-- Search and filter available donations -->
+            <form action="/browse" method="GET" class="search-form">
+
+                <input 
+                type="search" 
+                name="search" 
+                placeholder="Search for newborn essentials..."
+                aria-label="Search donations" 
+                maxlength="100"
+                value="<%= search %>">
+
+                <!-- Filter by category -->
+                <label for="category">Category</label>
+
+                <select name="category" id="category">
+                    <option value="">All categories</option>
+                    <option value="Books">Books</option>
+                    <option value="Baby Clothing">Baby Clothing</option>
+                    <option value="Bath & Hygiene">Bath & Hygiene</option>
+                    <option value="Baby gear">Baby Gear</option>
+                    <option value="Diapers & Wipes">Diapers & Wipes</option>
+                    <option value="Feeding Essentials">Feeding Essentials</option>
+                    <option value="Maternity & Postpartum">Maternity & Postpartum</option>
+                    <option value="Sleep Essentials">Sleep Essentials</option>
+                    <option value="Toys & Development">Toys & Development</option>
+                    <option value="Other Essentials">Other Essentials</option>
+                </select>
+
+                <!-- Filter by condition -->
+                <label for="condition">Condition</label>
+
+                <select name="condition" id="condition">
+                    <option value="">All conditions</option>
+                    <option value="New">New</option>
+                    <option value="Like new">Like new</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                </select>
+                <!-- submit the search form fgrom the backend | -->
+                <button type="submit">Search</button>
+                <!-- onclick: Executes JavaScript when clicked. Then return the marketplace without any seach parameters -->
+                <button type="button" onclick="window.location.href='/browse'">
+                    Clear Search
+                </button>
+            </form>
+
+            <div class="items-container">
+
+                <!-- Check if there are any matching donations -->
+                <% if (donations.length===0) { %>
+                    <p>No matching donations found. Please try another search.</p>
+                    <% } %>
+
+                        <!-- Loop through donations and display each item -->
+                        <% donations.forEach(donation=> { %>
+
+                            <article class="item-card">
+                                <h3>
+                                    <%= donation.title %>
+                                </h3>
+                                <p>Description: <%= donation.description %>
+                                </p>
+                                <p>Category: <%= donation.category %>
+                                </p>
+                                <p>Condition: <%= donation.condition %>
+                                </p>
+                                <p>Location: <%= donation.location %>
+                                </p>
+                                <p>ZIP Code: <%= donation.zipCode %>
+                                </p>
+                                <p>Availability: Available</p>
+                            </article>
+
+                            <% }); %>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

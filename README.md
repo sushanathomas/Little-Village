@@ -7,16 +7,19 @@ Little Village is a full-stack community marketplace designed to help families f
 
 The goal is to connect parents and caregivers with community members who want to donate items such as baby clothing, strollers, toys, and other necessities.
 
+Little Village is a community-driven marketplace that connects new and expecting parents in low-income communities with free newborn and infant essentials, making the transition into parenthood more accessible and affordable.
+
 In the future, Little Village may also support nonprofit organizations and community resource programs.
 
 ## Technologies
 
-- HTML5
+- EJS
 - CSS3
 - JavaScript
 - Node.js
 - Express.js
-- MongoDB (planned)
+- MongoDB 
+- Mongoose
 
 ## MVP Features
 
