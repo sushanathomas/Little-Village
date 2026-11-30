@@ -3,6 +3,7 @@ updating, and deleting donation records (CRUD). */
 
 //Import our exported model. Move up one directory, and matched our folder and filename. 
 const Donation = require('../models/Donation');
+const Comment = require('../models/Comment');
 const cloudinary = require('../middleware/cloudinary');
 const fs = require('node:fs/promises');
 const mongoose = require('mongoose');
@@ -223,7 +224,7 @@ const updateDonation = async (req, res) => {
     }
 };
 
-// DELETE - Remove an existing donation and its associated image
+// DELETE - Remove a donation, its comments, and associated image
 const deleteDonation = async (req, res) => {
     try {
         // Validate the donation ID
@@ -240,6 +241,11 @@ const deleteDonation = async (req, res) => {
         if (!donation) {
             return res.status(404).send("Donation not found.");
         }
+
+        // Remove all comments associated with the donation
+        await Comment.deleteMany({
+            donation: donation._id
+        });
 
         // Remove the associated image from Cloudinary
         if (donation.cloudinaryId) {
@@ -293,6 +299,48 @@ const markAsClaimed = async (req, res) => {
     }
 };
 
+// Retrieve an individual donation, its donor, and associated comments
+const getDonationDetails = async (req, res) => {
+    try {
+        // Validate the donation ID
+        if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+            return res.status(400).render('error', {
+                message: 'Invalid donation ID.'
+            });
+        }
+
+        // Retrieve the donation and donor information
+        const donation = await Donation.findById(req.params.id)
+            .populate('user', 'userName');
+
+        if (!donation) {
+            return res.status(404).render('error', {
+                message: 'Donation not found.'
+            });
+        }
+
+        // Retrieve comments and their authors
+        const comments = await Comment.find({
+            donation: req.params.id
+        })
+            .populate('user', 'userName profileImage')
+            .sort({ createdAt: -1 });
+
+        // Render the donation and its comments
+        res.render('donationDetails', {
+            donation,
+            comments
+        });
+
+    } catch (err) {
+        console.error(err);
+
+        res.status(500).render('error', {
+            message: 'Unable to retrieve donation details.'
+        });
+    }
+};
+
 // Export donation controller functions
 module.exports = {
     createDonation,
@@ -301,5 +349,6 @@ module.exports = {
     getEditDonation,
     updateDonation,
     deleteDonation,
-    markAsClaimed
+    markAsClaimed,
+    getDonationDetails
 };

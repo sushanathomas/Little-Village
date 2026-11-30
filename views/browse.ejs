@@ -75,33 +75,41 @@
 
                             <!-- Loop through donations and display each item -->
                             <% donations.forEach(donation=> { %>
-
+                            
                                 <article class="item-card">
-
+                            
                                     <!-- Display donation image when available -->
                                     <% if (donation.image) { %>
-                                        <img src="<%= donation.image %>" alt="<%= donation.title %>"
-                                            class="donation-image" loading="lazy">
+                                        <img src="<%= donation.image %>" alt="<%= donation.title %>" class="donation-image" loading="lazy">
                                         <% } %>
-
+                            
                                             <h3>
                                                 <%= donation.title %>
                                             </h3>
-
-                                            <p>Description: <%= donation.description %>
+                            
+                                            <p>
+                                                <%= donation.description %>
                                             </p>
+                                            
                                             <p>Category: <%= donation.category %>
                                             </p>
+                                            
                                             <p>Condition: <%= donation.condition %>
                                             </p>
+                                            
                                             <p>Location: <%= donation.location %>
                                             </p>
+                                            
                                             <p>ZIP Code: <%= donation.zipCode %>
                                             </p>
                                             <p>Availability: Available</p>
-
+                            
+                                            <!-- View individual donation -->
+                                            <a href="/donations/<%= donation._id %>" class="view-details-button">
+                                                View Details
+                                            </a>
                                 </article>
-
+                            
                                 <% }); %>
 
                 </div>

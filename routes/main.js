@@ -6,6 +6,7 @@ const router = express.Router();
 const donationsController = require('../controllers/donations');
 const authController = require('../controllers/auth');
 const profileController = require('../controllers/profile');
+const commentsController = require('../controllers/comments');
 
 // Import authentication and image upload middleware
 const { ensureAuth, ensureGuest } = require('../middleware/auth');
@@ -22,6 +23,9 @@ router.get('/', (req, res) => {
 
 // Display available donations, including search and filters
 router.get('/browse', donationsController.getDonations);
+
+// Individual donation details
+router.get('/donations/:id', donationsController.getDonationDetails);
 
 // ===== AUTHENTICATION ROUTES =====
 
@@ -75,6 +79,14 @@ router.put('/profile', ensureAuth, upload.single('profileImage'), profileControl
 
 // Remove the authenticated user's profile picture
 router.delete('/profile/image', ensureAuth, profileController.removeProfilePicture);
+
+// ===== COMMENT ROUTES =====
+
+// Create a comment on a donation
+router.post('/donations/:id/comments', ensureAuth, commentsController.createComment);
+
+// Delete an authenticated user's comment
+router.delete('/comments/:id', ensureAuth, commentsController.deleteComment);
 
 
 
