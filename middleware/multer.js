@@ -10,7 +10,7 @@ module.exports = multer({
 
     // Limit uploaded images to 5 MB.
     limits: {
-        fileSize: 5 * 1024 * 1024
+        fileSize: 10 * 1024 * 1024
     },
 
     // Only accept supported image types.

@@ -8,6 +8,8 @@ const passport = require('passport');
 const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 const flash = require('express-flash');
+const methodOverride = require('method-override');
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -31,6 +33,9 @@ app.set('view engine', 'ejs');
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// Enable PUT and DELETE requests from HTML forms
+app.use(methodOverride('_method'));
 
 // Trust Render's proxy in production
 if (process.env.NODE_ENV === 'production') {
@@ -78,6 +83,9 @@ app.use((req, res, next) => {
 
 // Register routes
 app.use('/', mainRoutes);
+
+// Global error-handling middleware
+app.use(errorHandler);
 
 // Start server
 app.listen(PORT, () => {

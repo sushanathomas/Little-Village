@@ -173,6 +173,14 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #A8BFA3;
+}
+
 /* ===================================
    RESPONSIVE DESIGN
 =================================== */

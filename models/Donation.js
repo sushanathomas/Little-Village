@@ -2,6 +2,11 @@
 const mongoose = require('mongoose');
 // Creates a Mongoose schema that defines the structure of a donation.
 const DonationSchema = new mongoose.Schema({
+    // Reference the user who created the donation
+    user: {
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'User'
+    },
     title: {
         type: String,
         required: true

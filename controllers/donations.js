@@ -2,16 +2,17 @@
 updating, and deleting donation records (CRUD). */
 
 //Import our exported model. Move up one directory, and matched our folder and filename. 
-const Donation = require('../models/Donation'); 
+const Donation = require('../models/Donation');
 const cloudinary = require('../middleware/cloudinary');
 const fs = require('node:fs/promises');
+const mongoose = require('mongoose');
 
-// CREATE - Upload an image and save a new donation.
+// CREATE - Upload an image and save a new donation
 const createDonation = async (req, res) => {
     let result;
 
     try {
-        // Upload the image to Cloudinary if one was provided.
+        // Upload donation image to Cloudinary
         if (req.file) {
             result = await cloudinary.uploader.upload(req.file.path, {
                 folder: "little-village",
@@ -20,8 +21,9 @@ const createDonation = async (req, res) => {
             });
         }
 
-        // Create and save the donation in MongoDB.
+        // Create a donation associated with the authenticated user
         await Donation.create({
+            user: req.user._id,
             title: req.body.title,
             description: req.body.description,
             category: req.body.category,
@@ -32,13 +34,12 @@ const createDonation = async (req, res) => {
             cloudinaryId: result ? result.public_id : ""
         });
 
-        // Redirect after successfully saving the donation.
         res.redirect('/browse');
 
     } catch (err) {
         console.error(err);
 
-        // Remove the uploaded image if saving the donation fails.
+        // Remove uploaded image if donation creation fails
         if (result) {
             try {
                 await cloudinary.uploader.destroy(result.public_id);
@@ -50,7 +51,7 @@ const createDonation = async (req, res) => {
         res.status(500).send("Unable to create donation. Please try again.");
 
     } finally {
-        // Remove the temporary file from our server.
+        // Remove the temporary image file
         if (req.file) {
             try {
                 await fs.unlink(req.file.path);
@@ -133,7 +134,172 @@ const getDonations = async (req, res) => {
     }
 };
 
+// READ - Retrieve donations belonging to the authenticated user
+const getDashboard = async (req, res) => {
+    try {
+        // Find donations owned by the logged-in user
+        const donations = await Donation.find({
+            user: req.user._id
+        }).sort({ createdAt: -1 });
+
+        // Render the personal dashboard
+        res.render('dashboard', { donations });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Unable to retrieve your donations.");
+    }
+};
+
+// READ - Retrieve a donation for editing
+const getEditDonation = async (req, res) => {
+    try {
+        // Validate the donation ID
+        if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+            return res.status(400).send("Invalid donation ID.");
+        }
+
+        // Find the donation and verify ownership
+        const donation = await Donation.findOne({
+            _id: req.params.id,
+            user: req.user._id
+        });
+
+        if (!donation) {
+            return res.status(404).send("Donation not found.");
+        }
+
+        res.render('edit', { donation });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Unable to retrieve donation.");
+    }
+};
+
+// UPDATE - Modify an existing donation
+const updateDonation = async (req, res) => {
+    try {
+        // Validate the donation ID
+        if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+            return res.status(400).send("Invalid donation ID.");
+        }
+
+        // Update the donation only if the user owns it
+        const donation = await Donation.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user._id
+            },
+            {
+                $set: {
+                    title: req.body.title,
+                    description: req.body.description,
+                    category: req.body.category,
+                    condition: req.body.condition,
+                    location: req.body.location,
+                    zipCode: req.body.zipCode
+                }
+            },
+            {
+                runValidators: true,
+                new: true
+            }
+        );
+
+        if (!donation) {
+            return res.status(404).send("Donation not found.");
+        }
+
+        res.redirect('/dashboard');
+
+    } catch (err) {
+        if (err.name === 'ValidationError' || err.name === 'CastError') {
+            return res.status(400).send("Please provide valid donation information.");
+        }
+
+        console.error(err);
+        res.status(500).send("Unable to update donation.");
+    }
+};
+
+// DELETE - Remove an existing donation and its associated image
+const deleteDonation = async (req, res) => {
+    try {
+        // Validate the donation ID
+        if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+            return res.status(400).send("Invalid donation ID.");
+        }
+
+        // Delete the donation only if the user owns it
+        const donation = await Donation.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user._id
+        });
+
+        if (!donation) {
+            return res.status(404).send("Donation not found.");
+        }
+
+        // Remove the associated image from Cloudinary
+        if (donation.cloudinaryId) {
+            try {
+                await cloudinary.uploader.destroy(donation.cloudinaryId);
+            } catch (cleanupErr) {
+                console.error("Cloudinary cleanup failed:", cleanupErr);
+            }
+        }
+
+        res.redirect('/dashboard');
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Unable to delete donation.");
+    }
+};
+
+// UPDATE - Mark an existing donation as claimed
+const markAsClaimed = async (req, res) => {
+    try {
+        // Validate the donation ID
+        if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+            return res.status(400).send("Invalid donation ID.");
+        }
+
+        // Update availability only if the user owns the donation
+        const donation = await Donation.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user._id
+            },
+            {
+                $set: { available: false }
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!donation) {
+            return res.status(404).send("Donation not found.");
+        }
+
+        res.redirect('/dashboard');
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Unable to update donation availability.");
+    }
+};
+
+// Export donation controller functions
 module.exports = {
     createDonation,
-    getDonations
-}; 
+    getDonations,
+    getDashboard,
+    getEditDonation,
+    updateDonation,
+    deleteDonation,
+    markAsClaimed
+};

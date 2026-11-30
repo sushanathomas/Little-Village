@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Village | Something Went Wrong</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <main>
+
+        <section class="error-container">
+
+            <h2>Oops! Something Went Wrong.</h2>
+
+            <p class="error-message"><%= message %></p>
+
+            <div class="error-actions">
+
+                <button type="button" onclick="window.history.back()">
+                    Try Again
+                </button>
+
+                <a href="/">Return Home</a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

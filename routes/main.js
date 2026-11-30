@@ -5,10 +5,13 @@ const router = express.Router();
 // Import controllers
 const donationsController = require('../controllers/donations');
 const authController = require('../controllers/auth');
+const profileController = require('../controllers/profile');
 
 // Import authentication and image upload middleware
 const { ensureAuth, ensureGuest } = require('../middleware/auth');
 const upload = require('../middleware/multer');
+
+
 
 // ===== PUBLIC ROUTES =====
 
@@ -39,6 +42,9 @@ router.post('/logout', ensureAuth, authController.logout);
 
 // ===== PROTECTED DONATION ROUTES =====
 
+// Display the authenticated user's personal dashboard
+router.get('/dashboard', ensureAuth, donationsController.getDashboard);
+
 // Display donation form for authenticated users
 router.get('/donate', ensureAuth, (req, res) => {
     res.render('donate');
@@ -46,6 +52,33 @@ router.get('/donate', ensureAuth, (req, res) => {
 
 // Verify authentication, process image upload, and create donation
 router.post('/donate', ensureAuth, upload.single('image'), donationsController.createDonation);
+
+// Display the edit form for an owned donation
+router.get('/donations/:id/edit', ensureAuth, donationsController.getEditDonation);
+
+// Update an existing donation
+router.put('/donations/:id', ensureAuth, donationsController.updateDonation);
+
+// Delete an existing donation
+router.delete('/donations/:id', ensureAuth, donationsController.deleteDonation);
+
+// Mark an existing donation as claimed
+router.put('/donations/:id/claim', ensureAuth, donationsController.markAsClaimed);
+
+// ===== PROTECTED PROFILE ROUTES =====
+
+// Display the profile editing page
+router.get('/profile/edit', ensureAuth, profileController.getEditProfile);
+
+// Update profile information and process profile image uploads
+router.put('/profile', ensureAuth, upload.single('profileImage'), profileController.updateProfile);
+
+// Remove the authenticated user's profile picture
+router.delete('/profile/image', ensureAuth, profileController.removeProfilePicture);
+
+
+
+
 
 // Export router
 module.exports = router;

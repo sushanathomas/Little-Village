@@ -19,6 +19,28 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    // Optional user profile information
+    location: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+    bio: {
+        type: String,
+        trim: true,
+        maxlength: 250,
+        default: ""
+    },
+
+    // Profile image information
+    profileImage: {
+        type: String,
+        default: ""
+    },
+    profileCloudinaryId: {
+        type: String,
+        default: ""
+    },
     createdAt: {
         type: Date,
         default: Date.now
