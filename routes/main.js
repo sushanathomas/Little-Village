@@ -7,6 +7,7 @@ const donationsController = require('../controllers/donations');
 const authController = require('../controllers/auth');
 const profileController = require('../controllers/profile');
 const commentsController = require('../controllers/comments');
+const requestsController = require('../controllers/requests');
 
 // Import authentication and image upload middleware
 const { ensureAuth, ensureGuest } = require('../middleware/auth');
@@ -88,9 +89,18 @@ router.post('/donations/:id/comments', ensureAuth, commentsController.createComm
 // Delete an authenticated user's comment
 router.delete('/comments/:id', ensureAuth, commentsController.deleteComment);
 
+// Donation request routes
+router.post('/donations/:id/requests', ensureAuth, requestsController.createRequest);
 
+router.put('/requests/:id/accept', ensureAuth, requestsController.acceptRequest);
 
+router.put('/requests/:id/decline', ensureAuth, requestsController.declineRequest);
 
+router.put('/requests/:id/cancel', ensureAuth, requestsController.cancelRequest);
+
+router.put('/requests/:id/complete', ensureAuth, requestsController.completeRequest);
+
+router.put('/requests/:id/pickup', ensureAuth, requestsController.updatePickupInstructions);
 
 // Export router
 module.exports = router;

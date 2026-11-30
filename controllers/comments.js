@@ -2,20 +2,17 @@ const Comment = require('../models/Comment');
 const Donation = require('../models/Donation');
 const mongoose = require('mongoose');
 
-// CREATE - Add a comment to an existing donation
+// CREATE - Add a comment to a donation
 const createComment = async (req, res) => {
     try {
-        const donationId = req.params.id;
-        const comment = req.body.comment;
-
-        // Validate the donation ID
-        if (!mongoose.isObjectIdOrHexString(donationId)) {
+        if (!mongoose.isObjectIdOrHexString(req.params.id)) {
             return res.status(400).render('error', {
                 message: 'Invalid donation ID.'
             });
         }
 
-        // Validate the comment
+        const { comment } = req.body;
+
         if (
             typeof comment !== 'string' ||
             !comment.trim() ||
@@ -26,29 +23,42 @@ const createComment = async (req, res) => {
             });
         }
 
-        // Verify that the donation exists
-        const donation = await Donation.findById(donationId);
+        await mongoose.connection.transaction(async (session) => {
 
-        if (!donation) {
-            return res.status(404).render('error', {
-                message: 'Donation not found.'
-            });
-        }
+            // Verify the donation exists and protect concurrent deletion
+            const donation = await Donation.findOneAndUpdate(
+                { _id: req.params.id },
+                { $inc: { requestVersion: 1 } },
+                { new: true, session }
+            );
 
-        // Save the comment with its associated user and donation
-        await Comment.create({
-            donation: donationId,
-            user: req.user._id,
-            comment: comment.trim()
+            if (!donation) {
+                throw Object.assign(
+                    new Error('Donation not found.'),
+                    { status: 404 }
+                );
+            }
+
+            await Comment.create(
+                [{
+                    donation: donation._id,
+                    user: req.user._id,
+                    comment: comment.trim()
+                }],
+                { session }
+            );
+
         });
 
-        res.redirect(`/donations/${donationId}`);
+        res.redirect(`/donations/${req.params.id}`);
 
     } catch (err) {
         console.error(err);
 
-        res.status(500).render('error', {
-            message: 'Unable to post your comment.'
+        res.status(err.status || 500).render('error', {
+            message: err.status
+                ? err.message
+                : 'Unable to add your comment.'
         });
     }
 };

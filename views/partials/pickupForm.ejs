@@ -1,0 +1,28 @@
+<!-- Private pickup coordination form -->
+<% if (request.status==='Accepted' && request.donation && request.donation.status==='Reserved' ) { %>
+
+    <div class="pickup-coordination">
+
+        <h4>Pickup Instructions</h4>
+
+        <p>Only you and the accepted recipient can view these instructions.</p>
+
+        <form action="/requests/<%= request._id %>/pickup?_method=PUT" method="POST">
+
+            <label for="pickup-<%= request._id %>">
+                Pickup arrangements
+            </label>
+
+            <textarea id="pickup-<%= request._id %>" name="pickupInstructions" maxlength="500"
+                placeholder="Suggest a public meeting location and pickup time."
+                required><%= request.pickupInstructions || '' %></textarea>
+
+            <button type="submit">
+                Save Pickup Instructions
+            </button>
+
+        </form>
+
+    </div>
+
+    <% } %>

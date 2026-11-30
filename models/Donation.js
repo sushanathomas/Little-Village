@@ -1,10 +1,10 @@
-// Imports Mongoose to work with MongoDB.
 const mongoose = require('mongoose');
-// Creates a Mongoose schema that defines the structure of a donation.
+
+// Defines the structure and validation rules for donations.
 const DonationSchema = new mongoose.Schema({
-    // Reference the user who created the donation
+    // References the user who created the donation.
     user: {
-        type: mongoose.Schema.Types.ObjectId, 
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
     },
     title: {
@@ -16,9 +16,9 @@ const DonationSchema = new mongoose.Schema({
         required: true
     },
     category: {
-        type: String, //The catergory must be text. 
-        required: true, //A catergory must be provided. 
-        enum: [ //enum stands for enumeration. It restricts a field to a predefined set of acceptable values. 
+        type: String,
+        required: true,
+        enum: [
             "Books",
             "Baby Clothing",
             "Bath & Hygiene",
@@ -73,37 +73,42 @@ const DonationSchema = new mongoose.Schema({
     zipCode: {
         type: String,
         required: true,
-        match: /^[0-9]{5}$/, // Validates that the ZIP code contains exactly five digits. 
+        match: /^[0-9]{5}$/
     },
-    // URL of the uploaded donation image.
+    // Stores the uploaded image URL.
     image: {
         type: String,
         default: ""
     },
-    // Cloudinary identifier for managing the uploaded image.
+    // Stores the Cloudinary image identifier.
     cloudinaryId: {
         type: String,
         default: ""
     },
+    // Maintains compatibility with existing marketplace functionality.
     available: {
         type: Boolean,
         default: true
     },
-    createdAt: { // Automatically records the date and time a donation is created.
+    // Tracks the donation throughout the request lifecycle.
+    status: {
+        type: String,
+        enum: ['Available', 'Reserved', 'Claimed']
+    },
+    // References the request accepted by the donor.
+    acceptedRequest: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Request',
+        default: null
+    },
+    createdAt: {
         type: Date,
         default: Date.now
+    },
+    requestVersion: {
+        type: Number,
+        default: 0
     }
-}); // Closes our DonationSchema.
+});
 
 module.exports = mongoose.model('Donation', DonationSchema);
-// Creates and exports the Donation model.
-
-/* What i've buildt
-Step 1 - Donation Form: User enters information. 
-
-Step 2 - Donation Controller: Processes the submitted data. 
-
-Step 3 - Donation.js : Defines and validate data. 
-
-Step 4 - MongoDB: Stores the donation document. 
-*/

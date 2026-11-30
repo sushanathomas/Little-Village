@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village 🧸| My Dashboard</title>
-
+    <title>Little Village 🧸 | My Dashboard</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -24,7 +23,6 @@
                 <!-- User profile information -->
                 <div class="profile-container">
 
-                    <!-- Display profile picture or default user initial -->
                     <div class="profile-picture">
 
                         <% if (user.profileImage) { %>
@@ -74,8 +72,6 @@
 
                 </div>
 
-                </div>
-
                 <!-- Donation statistics -->
                 <div class="dashboard-stats">
 
@@ -89,39 +85,49 @@
                     <div class="stat-card">
                         <h3>Available</h3>
                         <p>
-                            <%= donations.filter(donation=> donation.available).length %>
+                            <%= donations.filter(donation=> donation.status === 'Available').length %>
+                        </p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Reserved</h3>
+                        <p>
+                            <%= donations.filter(donation=> donation.status === 'Reserved').length %>
                         </p>
                     </div>
 
                     <div class="stat-card">
                         <h3>Claimed</h3>
                         <p>
-                            <%= donations.filter(donation=> !donation.available).length %>
+                            <%= donations.filter(donation=> donation.status === 'Claimed').length %>
                         </p>
                     </div>
 
                 </div>
 
+                <!-- User's donations -->
                 <h2>My Donations</h2>
 
                 <a href="/donate">Donate an Item</a>
 
-                <!-- Display a message when the user has no donations -->
                 <% if (donations.length===0) { %>
+
                     <p>You haven't donated any items yet.</p>
                     <p>Make your first contribution to our community!</p>
+
                     <% } %>
 
                         <div class="items-container">
 
-                            <!-- Display donations belonging to the user -->
                             <% donations.forEach(donation=> { %>
 
                                 <article class="item-card">
 
                                     <% if (donation.image) { %>
+
                                         <img src="<%= donation.image %>" alt="<%= donation.title %>"
                                             class="donation-image" loading="lazy">
+
                                         <% } %>
 
                                             <h3>
@@ -141,7 +147,8 @@
 
                                             <p>
                                                 Availability:
-                                                <%= donation.available ? 'Available' : 'Claimed' %>
+                                                <%= donation.status || (donation.available ? 'Available' : 'Claimed' )
+                                                    %>
                                             </p>
 
                                             <!-- Donation management actions -->
@@ -151,33 +158,267 @@
                                                     Edit Donation
                                                 </a>
 
-                                                <!-- Mark an available donation as claimed -->
-                                                <% if (donation.available) { %>
+                                                <!-- Manually claim available donations -->
+                                                <% if (donation.available && donation.status==='Available' &&
+                                                    !donation.acceptedRequest) { %>
 
                                                     <form action="/donations/<%= donation._id %>/claim?_method=PUT"
                                                         method="POST"
                                                         onsubmit="return confirm('Mark this donation as claimed?');">
-                                                        <button type="submit">Mark as Claimed</button>
+
+                                                        <button type="submit">
+                                                            Mark as Claimed
+                                                        </button>
+
                                                     </form>
 
                                                     <% } %>
 
-                                                        <!-- Delete donation with user confirmation -->
-                                                        <form action="/donations/<%= donation._id %>?_method=DELETE"
-                                                            method="POST"
-                                                            onsubmit="return confirm('Are you sure you want to delete this donation?');">
-                                                            <button type="submit">Delete Donation</button>
-                                                        </form>
+                                                        <!-- Prevent deletion of reserved donations -->
+                                                        <% if (donation.status !=='Reserved' ) { %>
+
+                                                            <form action="/donations/<%= donation._id %>?_method=DELETE"
+                                                                method="POST"
+                                                                onsubmit="return confirm('Delete this donation and its associated comments and requests?');">
+
+                                                                <button type="submit">
+                                                                    Delete Donation
+                                                                </button>
+
+                                                            </form>
+
+                                                            <% } else { %>
+
+                                                                <p>This donation has an active reservation.</p>
+
+                                                                <% } %>
 
                                             </div>
 
+                                </article>
+
+                                <% }); %>
+
                         </div>
 
-                        </article>
+                        <!-- Incoming donation requests -->
+                        <section class="incoming-requests">
 
-                        <% }); %>
+                            <h2>Incoming Requests</h2>
 
-                            </div>
+                            <p>View requests submitted for your donations.</p>
+
+                            <% if (incomingRequests.length===0) { %>
+
+                                <p>You haven't received any donation requests yet.</p>
+
+                                <% } %>
+
+                                    <div class="requests-container">
+
+                                        <% incomingRequests.forEach(request=> { %>
+
+                                            <article class="request-card">
+
+                                                <h3>
+                                                    <%= request.donation ? request.donation.title
+                                                        : 'Donation unavailable' %>
+                                                </h3>
+
+                                                <div class="requester-information">
+
+                                                    <% if (request.requester && request.requester.profileImage) { %>
+
+                                                        <img src="<%= request.requester.profileImage %>"
+                                                            alt="Requester's profile picture"
+                                                            class="requester-profile-image">
+
+                                                        <% } %>
+
+                                                            <p>
+                                                                <strong>Requested by:</strong>
+                                                                <%= request.requester ? request.requester.userName
+                                                                    : 'Community Member' %>
+                                                            </p>
+
+                                                </div>
+
+                                                <p>
+                                                    <strong>Status:</strong>
+                                                    <%= request.status %>
+                                                </p>
+
+                                                <p>
+                                                    <strong>Date requested:</strong>
+                                                    <%= new Date(request.createdAt).toLocaleDateString('en-US') %>
+                                                </p>
+
+                                                <% if (request.donation) { %>
+
+                                                    <a href="/donations/<%= request.donation._id %>">
+                                                        View Donation
+                                                    </a>
+
+                                                    <!-- Pending request actions -->
+                                                    <% if (request.status==='Pending' &&
+                                                        request.donation.status==='Available' && request.requester) { %>
+
+                                                        <div class="request-actions">
+
+                                                            <form
+                                                                action="/requests/<%= request._id %>/accept?_method=PUT"
+                                                                method="POST"
+                                                                onsubmit="return confirm('Accept this request and reserve the donation?');">
+
+                                                                <button type="submit" class="accept-request-button">
+                                                                    Accept Request
+                                                                </button>
+
+                                                            </form>
+
+                                                            <form
+                                                                action="/requests/<%= request._id %>/decline?_method=PUT"
+                                                                method="POST"
+                                                                onsubmit="return confirm('Decline this donation request?');">
+
+                                                                <button type="submit" class="decline-request-button">
+                                                                    Decline Request
+                                                                </button>
+
+                                                            </form>
+
+                                                        </div>
+
+                                                        <% } %>
+
+                                                            <!-- Complete an accepted donation -->
+                                                            <% if (request.status==='Accepted' &&
+                                                                request.donation.status==='Reserved' ) { %>
+
+                                                                <form
+                                                                    action="/requests/<%= request._id %>/complete?_method=PUT"
+                                                                    method="POST"
+                                                                    onsubmit="return confirm('Confirm that this donation has been received?');">
+
+                                                                    <button type="submit"
+                                                                        class="complete-request-button">
+                                                                        Complete Handoff
+                                                                    </button>
+
+                                                                </form>
+
+                                                                <% } %>
+
+                                                                    <% } %>
+
+                                                                        <!-- Private pickup coordination for the donor -->
+                                                                        <%- include('partials/pickupForm', { request })
+                                                                            %>
+
+                                            </article>
+
+                                            <% }); %>
+
+                                    </div>
+
+                        </section>
+
+                        <!-- Outgoing donation requests -->
+                        <section class="outgoing-requests">
+
+                            <h2>My Requests</h2>
+
+                            <p>Track the donations you have requested.</p>
+
+                            <% if (outgoingRequests.length===0) { %>
+
+                                <p>You haven't requested any donations yet.</p>
+
+                                <a href="/browse">Browse Available Donations</a>
+
+                                <% } %>
+
+                                    <div class="requests-container">
+
+                                        <% outgoingRequests.forEach(request=> { %>
+
+                                            <article class="request-card">
+
+                                                <% if (request.donation) { %>
+
+                                                    <% if (request.donation.image) { %>
+
+                                                        <img src="<%= request.donation.image %>"
+                                                            alt="<%= request.donation.title %>" class="donation-image"
+                                                            loading="lazy">
+
+                                                        <% } %>
+
+                                                            <h3>
+                                                                <%= request.donation.title %>
+                                                            </h3>
+
+                                                            <p>
+                                                                <strong>Location:</strong>
+                                                                <%= request.donation.location %>
+                                                            </p>
+
+                                                            <% } else { %>
+
+                                                                <h3>Donation no longer available</h3>
+
+                                                                <% } %>
+
+                                                                    <p>
+                                                                        <strong>Request Status:</strong>
+                                                                        <%= request.status %>
+                                                                    </p>
+
+                                                                    <p>
+                                                                        <strong>Date requested:</strong>
+                                                                        <%= new
+                                                                            Date(request.createdAt).toLocaleDateString('en-US')
+                                                                            %>
+                                                                    </p>
+
+                                                                    <% if (request.donation) { %>
+
+                                                                        <a
+                                                                            href="/donations/<%= request.donation._id %>">
+                                                                            View Donation
+                                                                        </a>
+
+                                                                        <% } %>
+
+                                                                            <!-- Private pickup instructions for the recipient -->
+                                                                            <%- include('partials/pickupDetails', {
+                                                                                request }) %>
+
+                                                                                <!-- Allow recipients to cancel active requests -->
+                                                                                <% if (request.status==='Pending' ||
+                                                                                    request.status==='Accepted' ) { %>
+
+                                                                                    <form
+                                                                                        action="/requests/<%= request._id %>/cancel?_method=PUT"
+                                                                                        method="POST"
+                                                                                        onsubmit="return confirm('Are you sure you want to cancel this request?');">
+
+                                                                                        <button type="submit"
+                                                                                            class="cancel-request-button">
+                                                                                            Cancel Request
+                                                                                        </button>
+
+                                                                                    </form>
+
+                                                                                    <% } %>
+
+                                            </article>
+
+                                            <% }); %>
+
+                                    </div>
+
+                        </section>
 
             </section>
         </main>

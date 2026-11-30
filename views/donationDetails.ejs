@@ -43,7 +43,7 @@
                     <p class="donation-price">FREE</p>
 
                     <p class="donation-status">
-                        <%= donation.available ? 'Available' : 'Claimed' %>
+                    <%= donation.status || (donation.available ? 'Available' : 'Claimed' ) %>
                     </p>
 
                     <p>
@@ -87,7 +87,41 @@
                     <%= donation.description %>
                 </p>
             </section>
-
+            
+            <!-- Donation request actions -->
+            <section class="donation-request">
+            
+                <% if (donation.available && donation.status==='Available' && !donation.acceptedRequest && donation.user) { %>
+            
+                    <% if (!user) { %>
+            
+                        <p>Please log in to request this item.</p>
+            
+                        <a href="/login">Log In</a>
+            
+                        <% } else if (user._id.toString()===donation.user._id.toString()) { %>
+            
+                            <p>This is your donation.</p>
+            
+                            <% } else { %>
+            
+                                <form action="/donations/<%= donation._id %>/requests" method="POST">
+            
+                                    <button type="submit" class="request-button">
+                                        Request This Item
+                                    </button>
+            
+                                </form>
+            
+                                <% } %>
+            
+                                    <% } else { %>
+            
+                                        <p>This donation is not currently available for requests.</p>
+            
+                                        <% } %>
+            
+            </section>
             <!-- Community comments -->
             <section class="comments-section">
             

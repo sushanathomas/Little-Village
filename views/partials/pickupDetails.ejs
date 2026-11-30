@@ -1,0 +1,22 @@
+<!-- Private pickup instructions for the recipient -->
+<% if (request.status==='Accepted' && request.donation && request.donation.status==='Reserved' ) { %>
+
+    <div class="pickup-coordination">
+
+        <h4>Pickup Instructions</h4>
+
+        <% if (request.pickupInstructions) { %>
+
+            <p class="pickup-instructions">
+                <%= request.pickupInstructions %>
+            </p>
+
+            <% } else { %>
+
+                <p>The donor has not provided pickup instructions yet.</p>
+
+                <% } %>
+
+    </div>
+
+    <% } %>
