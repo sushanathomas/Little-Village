@@ -45,6 +45,28 @@
                         <option value="Toys & Development">Toys & Development</option>
                         <option value="Other Essentials">Other Essentials</option>
                     </select>
+                            
+                            <!-- Filter donations by age range -->
+                            <label for="ageRange">Age Range</label>
+                            
+                            <select id="ageRange" name="ageRange">
+                            
+                                <option value="">All Age Ranges</option>
+                            
+                                <% const ageRanges=[ '0-3 Months' , '3-6 Months' , '6-12 Months' , '12-24 Months' , '24-36 Months' , 'All Ages'
+                                    , 'Not Specified' ]; %>
+                            
+                                    <% ageRanges.forEach(age=> { %>
+                            
+                                        <option value="<%= age %>" <%=ageRange===age ? 'selected' : '' %>>
+                            
+                                            <%= age %>
+                            
+                                        </option>
+                            
+                                        <% }); %>
+                            
+                            </select>
 
                     <!-- Filter by condition -->
                     <label for="condition">Condition</label>
@@ -94,6 +116,8 @@
                                             <p>Category: <%= donation.category %>
                                             </p>
                                             
+                                            <p>Age Range: <%= donation.ageRange || 'Not Specified' %>
+                                            </p>
                                             <p>Condition: <%= donation.condition %>
                                             </p>
                                             

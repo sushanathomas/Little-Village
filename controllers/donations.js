@@ -32,6 +32,7 @@ const createDonation = async (req, res) => {
             title: req.body.title,
             description: req.body.description,
             category: req.body.category,
+            ageRange: req.body.ageRange,
             condition: req.body.condition,
             location: req.body.location,
             zipCode: req.body.zipCode,
@@ -72,78 +73,94 @@ const createDonation = async (req, res) => {
     }
 };
 
-// READ - Retrieve, search, and filter available donations.
+// READ - Retrieve available donations with search and filters
 const getDonations = async (req, res) => {
     try {
-        // Retrieve the search term from the URL.
-        const search = typeof req.query.search === "string"
+        const search = typeof req.query.search === 'string'
             ? req.query.search.trim().slice(0, 100)
-            : "";
+            : '';
 
-        // Only retrieve donations available for requests.
+        const category = typeof req.query.category === 'string'
+            ? req.query.category
+            : '';
+
+        const condition = typeof req.query.condition === 'string'
+            ? req.query.condition
+            : '';
+
+        const ageRange = typeof req.query.ageRange === 'string'
+            ? req.query.ageRange
+            : '';
+
+        // Only display available donations
         const filter = {
             available: true,
             status: 'Available'
         };
 
-        // Retrieve the selected category and condition.
-        const category = typeof req.query.category === "string"
-            ? req.query.category : "";
-
-        const condition = typeof req.query.condition === "string"
-            ? req.query.condition : "";
-
-        // Filter donations by category.
+        // Apply selected filters
         if (category) {
             filter.category = category;
         }
 
-        // Filter donations by condition.
         if (condition) {
             filter.condition = condition;
         }
 
-        // Check if the user entered a search term.
+        if (ageRange) {
+            filter.ageRange = ageRange;
+        }
+
+        // Search across donation information
         if (search) {
-            const words = search.split(/\s+/);
+            const searchWords = search.split(/\s+/);
 
-            filter.$and = words.map(word => {
+            filter.$and = searchWords.map(word => {
 
-                // Match new items by their exact condition.
-                if (word.toLowerCase() === "new") {
-                    return { condition: "New" };
+                const escapedWord = word.replace(
+                    /[.*+?^${}()|[\]\\]/g,
+                    '\\$&'
+                );
+
+                const searchPattern = new RegExp(escapedWord, 'i');
+
+                if (word.toLowerCase() === 'new') {
+                    return {
+                        condition: 'New'
+                    };
                 }
-
-                // Escape special characters for safe keyword matching.
-                const keyword = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
                 return {
                     $or: [
-                        { title: { $regex: keyword, $options: "i" } },
-                        { description: { $regex: keyword, $options: "i" } },
-                        { category: { $regex: keyword, $options: "i" } },
-                        { condition: { $regex: keyword, $options: "i" } },
-                        { location: { $regex: keyword, $options: "i" } },
-                        { zipCode: { $regex: keyword, $options: "i" } }
+                        { title: searchPattern },
+                        { description: searchPattern },
+                        { category: searchPattern },
+                        { condition: searchPattern },
+                        { ageRange: searchPattern },
+                        { location: searchPattern },
+                        { zipCode: searchPattern }
                     ]
                 };
             });
         }
 
-        // Retrieve donations matching our filters.
-        const donations = await Donation.find(filter);
+        const donations = await Donation.find(filter)
+            .sort({ createdAt: -1 });
 
-        // Render the marketplace with the matching donations.
-        res.render("browse", {
+        res.render('browse', {
             donations,
             search,
             category,
-            condition
+            condition,
+            ageRange
         });
 
     } catch (err) {
         console.error(err);
-        res.status(500).send("Unable to retrieve donations. Please try again.");
+
+        res.status(500).render('error', {
+            message: 'Unable to retrieve donations.'
+        });
     }
 };
 
@@ -231,6 +248,7 @@ const updateDonation = async (req, res) => {
                     title: req.body.title,
                     description: req.body.description,
                     category: req.body.category,
+                    ageRange: req.body.ageRange,
                     condition: req.body.condition,
                     location: req.body.location,
                     zipCode: req.body.zipCode

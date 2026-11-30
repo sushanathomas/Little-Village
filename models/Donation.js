@@ -31,6 +31,19 @@ const DonationSchema = new mongoose.Schema({
             "Other Essentials"
         ]
     },
+    ageRange: {
+        type: String,
+        enum: [
+            '0-3 Months',
+            '3-6 Months',
+            '6-12 Months',
+            '12-24 Months',
+            '24-36 Months',
+            'All Ages',
+            'Not Specified'
+        ],
+        default: 'Not Specified'
+    },
     condition: {
         type: String,
         required: true,

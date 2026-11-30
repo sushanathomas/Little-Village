@@ -43,6 +43,26 @@
 
                     </select>
 
+                    <!-- Edit donation age range -->
+                    <label for="ageRange">Age Range</label>
+                    
+                    <select id="ageRange" name="ageRange" required>
+                    
+                        <% const ageRanges=[ '0-3 Months' , '3-6 Months' , '6-12 Months' , '12-24 Months' , '24-36 Months' , 'All Ages'
+                            , 'Not Specified' ]; %>
+                    
+                            <% ageRanges.forEach(age=> { %>
+                    
+                                <option value="<%= age %>" <%=(donation.ageRange || 'Not Specified' )===age ? 'selected' : '' %>>
+                    
+                                    <%= age %>
+                    
+                                </option>
+                    
+                                <% }); %>
+                    
+                    </select>
+                    
                     <!-- Display the donation's current condition -->
                     <label for="condition">Condition</label>
                     <select id="condition" name="condition" required>

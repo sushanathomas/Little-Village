@@ -52,6 +52,10 @@
                     </p>
 
                     <p>
+                        <strong>Age Range:</strong>
+                        <%= donation.ageRange || 'Not Specified' %>
+                    </p>
+                    <p>
                         <strong>Condition:</strong>
                         <%= donation.condition %>
                     </p>
@@ -75,7 +79,6 @@
                         <strong>Date posted:</strong>
                         <%= new Date(donation.createdAt).toLocaleDateString('en-US') %>
                     </p>
-
                 </div>
 
             </section>
