@@ -4,70 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Little Village 🧸| Log In</title>
-    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/auth.css">
 </head>
 
-<body>
-    <%- include('partials/header') %>
+<body class="auth-page login-page">
 
-        <main>
-            <section class="auth-container">
+    <main class="auth-layout">
 
-                <h2>Welcome Back!</h2>
+        <!-- Family photography -->
+        <%- include('partials/authCarousel') %>
 
-                <p>Log in to continue being part of our community.</p>
+            <!-- Login content -->
+            <section class="auth-content">
 
-                <!-- Display success messages -->
-                <% if (messages.success) { %>
-                    <% messages.success.forEach(message=> { %>
-                        <p class="success-message">
-                            <%= message %>
+                <div class="auth-container">
+
+                    <%- include('partials/authBrand') %>
+
+                        <h1>Welcome back.</h1>
+
+                        <p class="auth-intro">
+                            Your village is waiting for you.
+                            Log in to reconnect with your community.
                         </p>
-                        <% }); %>
-                            <% } %>
 
-                                <!-- Display authentication errors -->
-                                <% if (messages.error) { %>
-                                    <% messages.error.forEach(error=> { %>
-                                        <p class="error-message">
-                                            <%= error %>
-                                        </p>
-                                        <% }); %>
-                                            <% } %>
+                        <%- include('partials/authMessages') %>
 
-                                                <!-- Display protected route messages -->
-                                                <% if (messages.errors) { %>
-                                                    <% messages.errors.forEach(error=> { %>
-                                                        <p class="error-message">
-                                                            <%= error %>
-                                                        </p>
-                                                        <% }); %>
-                                                            <% } %>
+                            <!-- Login form -->
+                            <form action="/login" method="POST" class="auth-form">
 
-                                                                <!-- Login form -->
-                                                                <form action="/login" method="POST" class="auth-form">
+                                <div class="form-group">
 
-                                                                    <label for="email">Email Address</label>
-                                                                    <input type="email" id="email" name="email"
-                                                                        autocomplete="email" required>
+                                    <label for="email">Email Address</label>
 
-                                                                    <label for="password">Password</label>
-                                                                    <input type="password" id="password" name="password"
-                                                                        autocomplete="current-password" required>
+                                    <input type="email" id="email" name="email" placeholder="Enter your email"
+                                        autocomplete="email" required>
 
-                                                                    <button type="submit">Log In</button>
+                                </div>
 
-                                                                </form>
+                                <div class="form-group">
 
-                                                                <!-- New user registration -->
-                                                                <p>
-                                                                    Don't have an account?
-                                                                    <a href="/signup">Sign Up</a>
-                                                                </p>
+                                    <label for="password">Password</label>
+
+                                    <div class="password-wrapper">
+
+                                        <input type="password" id="password" name="password"
+                                            placeholder="Enter your password" autocomplete="current-password" required>
+
+                                        <button type="button" class="password-toggle" data-target="password"
+                                            aria-label="Show password" aria-controls="password" hidden>
+                                            Show
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="auth-submit">
+                                    Log In
+                                </button>
+
+                            </form>
+
+                            <!-- Registration link -->
+                            <p class="auth-switch">
+                                New to Little Village?
+                                <a href="/signup">Join the Village</a>
+                            </p>
+
+                            <a href="/" class="auth-back">
+                                &larr; Back to Homepage
+                            </a>
+
+                </div>
 
             </section>
-        </main>
+
+    </main>
+
+    <script src="/js/auth.js" defer></script>
 
 </body>
 

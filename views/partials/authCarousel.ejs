@@ -1,0 +1,61 @@
+<!-- Family photography carousel -->
+<section class="auth-visual" aria-label="Little Village families">
+
+    <% const slides=[ { 
+        image: 'motherhood.jpeg' , alt: 'A mother lovingly holding her sleeping newborn' ,
+        title: 'It takes a village.' , description: 'Supporting growing families through kindness and community.' 
+        }, 
+        {
+        image: 'fatherhood.jpg' , alt: 'A father and child sharing a joyful moment outdoors' ,
+        title: 'Every parent deserves support.' , description: 'A welcoming community for every parent and caregiver.' 
+        }
+        ]; %>
+
+        <!-- Carousel images -->
+        <div class="auth-carousel">
+
+            <% slides.forEach((slide, index)=> { %>
+
+                <div class="auth-slide <%= index === 0 ? 'active' : '' %>" data-title="<%= slide.title %>"
+                    data-description="<%= slide.description %>" aria-hidden="<%= index !== 0 %>">
+
+                    <img src="/imgs/auth/<%= slide.image %>" alt="<%= slide.alt %>"
+                        loading="<%= index === 0 ? 'eager' : 'lazy' %>">
+
+                </div>
+
+                <% }); %>
+
+        </div>
+
+        <!-- Carousel captions and controls -->
+        <div class="auth-visual-content">
+
+            <h2 id="carousel-title">
+                <%= slides[0].title %>
+            </h2>
+
+            <p id="carousel-description">
+                <%= slides[0].description %>
+            </p>
+
+            <div class="carousel-controls" hidden>
+
+                <% slides.forEach((slide, index)=> { %>
+
+                    <button type="button" class="carousel-dot <%= index === 0 ? 'active' : '' %>"
+                        data-slide="<%= index %>" aria-label="Show image <%= index + 1 %>"
+                        aria-pressed="<%= index === 0 %>">
+                    </button>
+
+                    <% }); %>
+
+                        <button type="button" class="carousel-pause" aria-label="Pause slideshow">
+                            Pause
+                        </button>
+
+            </div>
+
+        </div>
+
+</section>

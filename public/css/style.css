@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 /* ===================================
    LITTLE VILLAGE - MAIN STYLESHEET
 =================================== */
@@ -268,5 +269,607 @@ nav a:hover {
         width: 100%;
         max-width: 260px;
         text-align: center;
+    }
+}
+/* ===================================
+   BRAND COLORS AND TYPOGRAPHY
+=================================== */
+
+:root {
+    --forest: #293B2C;
+    --sage: #A8BFA3;
+    --light-sage: #E7EEE4;
+    --rose: #EBC5C5;
+    --ivory: #FFFDF9;
+    --muted: #59665B;
+    --border: #D5DDD2;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--forest);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 4px;
+}
+
+
+/* ===================================
+   SHARED NAVIGATION
+=================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-nav {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 5%;
+    background: var(--ivory);
+}
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.site-brand img {
+    width: 48px;
+    height: 48px;
+}
+
+.site-brand span {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    color: var(--forest);
+}
+
+.site-brand:hover {
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--forest);
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.nav-links .nav-button {
+    display: inline-block;
+    padding: 11px 22px;
+    background: var(--forest);
+    color: var(--ivory);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nav-links .nav-button:hover {
+    background: #405A45;
+    color: var(--ivory);
+    text-decoration: none;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+
+/* ===================================
+   REUSABLE BUTTONS
+=================================== */
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.primary-button {
+    background: var(--forest);
+    color: var(--ivory);
+}
+
+.secondary-button {
+    background: var(--rose);
+    color: var(--forest);
+}
+
+.primary-button:hover {
+    background: #405A45;
+    transform: translateY(-2px);
+}
+
+.secondary-button:hover {
+    background: #DDAAAA;
+    transform: translateY(-2px);
+}
+
+
+/* ===================================
+   HOMEPAGE
+=================================== */
+
+.home-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px 5% 60px;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--light-sage);
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px;
+}
+
+.section-label {
+    display: inline-block;
+    color: #405A45;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 460px;
+    margin: 0 0 30px;
+}
+
+.home-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-image {
+    position: relative;
+    min-height: 500px;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-image-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    background: var(--ivory);
+    color: var(--forest);
+    padding: 15px 22px;
+    border-radius: 12px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+}
+
+
+/* ===================================
+   HOMEPAGE SECTIONS
+=================================== */
+
+.home-section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.community-content h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.section-action {
+    text-align: center;
+    margin-top: 30px;
+}
+
+
+/* ===================================
+   CATEGORY CARDS
+=================================== */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    display: block;
+    background: var(--light-sage);
+    color: var(--forest);
+    text-align: center;
+    text-decoration: none;
+    border-radius: 18px;
+    padding: 30px 20px;
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.category-card:nth-child(odd) {
+    background: #F5E3E3;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(41, 59, 44, 0.10);
+}
+
+.category-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ===================================
+   HOW IT WORKS
+=================================== */
+
+.how-it-works {
+    background: #F5F3EE;
+    border-radius: 24px;
+    padding: 50px 30px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.step-card h3 {
+    font-size: 20px;
+    margin: 20px 0 10px;
+}
+
+.step-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+
+/* ===================================
+   COMMUNITY SECTION
+=================================== */
+
+.community-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #F5E3E3;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 60px;
+}
+
+.community-image {
+    min-height: 360px;
+    position: relative;
+}
+
+.community-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.community-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 45px;
+}
+
+.community-content p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* ===================================
+   FOOTER
+=================================== */
+
+.site-footer {
+    background: var(--forest);
+    color: var(--ivory);
+    text-align: center;
+    padding: 40px 20px 25px;
+}
+
+.footer-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-brand img {
+    width: 45px;
+    height: 45px;
+}
+
+.footer-brand h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: var(--ivory);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 13px;
+    color: #D5DDD2;
+}
+
+
+/* ===================================
+   HOMEPAGE RESPONSIVE DESIGN
+=================================== */
+
+@media screen and (max-width: 1024px) {
+
+    .hero-content {
+        padding: 35px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .community-content {
+        padding: 30px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .site-nav {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .home-page {
+        padding: 20px 4% 40px;
+    }
+
+    .home-hero,
+    .community-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 35px 25px;
+    }
+
+    .hero-image {
+        min-height: 350px;
+    }
+
+    .home-section {
+        padding: 40px 0;
+    }
+
+    .section-heading h2,
+    .community-content h2 {
+        font-size: 29px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .how-it-works {
+        padding: 35px 20px;
+    }
+
+    .community-section {
+        margin-top: 40px;
+    }
+
+    .community-image {
+        min-height: 280px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+
+    .site-brand span {
+        font-size: 23px;
+    }
+
+    .nav-links a,
+    .nav-links button {
+        font-size: 13px;
+    }
+
+    .home-hero {
+        border-radius: 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .home-hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-image {
+        min-height: 280px;
+    }
+
+    .category-grid {
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 20px 12px;
+    }
+
+    .category-card h3 {
+        font-size: 16px;
+    }
+
+    .category-card p {
+        font-size: 13px;
+    }
+
+    .community-content {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .primary-button,
+    .secondary-button,
+    .category-card,
+    .item-card {
+        transition: none;
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover,
+    .category-card:hover,
+    .item-card:hover {
+        transform: none;
     }
 }

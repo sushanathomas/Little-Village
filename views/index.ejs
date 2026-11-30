@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village 🧸| Home</title>
-    <!-- External files -->
 
+    <title>Little Village | Home</title>
+
+    <link rel="icon" href="/imgs/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -14,21 +15,206 @@
 
     <%- include('partials/header') %>
 
-        <main>
-            <section class="hero">
-                <h2>Every Little Thing Makes a Difference.</h2>
+        <main class="home-page">
 
-                <p>
-                    Connecting families with free children's essentials
-                    through the power of community.
-                </p>
+            <!-- Hero section -->
+            <section class="home-hero">
 
-                <div class="hero-buttons">
-                    <a href="/browse">Find Essentials</a>
-                    <a href="/browse">Give an Item</a>
+                <div class="hero-content">
+
+                    <span class="section-label">
+                        Built on kindness & community
+                    </span>
+
+                    <h1>Little essentials.<br>Big beginnings.</h1>
+
+                    <p>
+                        Connecting new and expecting parents with free
+                        children's essentials through the power of community.
+                        Because every family deserves a little support.
+                    </p>
+
+                    <div class="home-hero-buttons">
+                        <a href="/browse" class="primary-button">
+                            Find Essentials
+                        </a>
+
+                        <a href="/donate" class="secondary-button">
+                            Give an Item
+                        </a>
+                    </div>
+
                 </div>
+
+                <div class="hero-image">
+                    <img src="/imgs/auth/motherhood.jpeg" alt="A mother holding her sleeping newborn">
+
+                    <div class="hero-image-caption">
+                        It takes a village.
+                    </div>
+                </div>
+
             </section>
+
+            <!-- Browse by category -->
+            <section class="home-section">
+
+                <div class="section-heading">
+                    <span class="section-label">Explore the village</span>
+
+                    <h2>Find what your little one needs</h2>
+
+                    <p>
+                        Discover essentials shared by your community.
+                    </p>
+                </div>
+
+                <div class="category-grid">
+
+                    <a href="/browse?category=Baby%20Clothing" class="category-card">
+                        <span class="category-icon" aria-hidden="true">👕</span>
+                        <h3>Baby Clothing</h3>
+                        <p>Little outfits for growing babies.</p>
+                    </a>
+
+                    <a href="/browse?category=Baby%20gear" class="category-card">
+                        <span class="category-icon" aria-hidden="true">🧸</span>
+                        <h3>Baby Gear</h3>
+                        <p>Essentials for everyday adventures.</p>
+                    </a>
+
+                    <a href="/browse?category=Diapers%20%26%20Wipes" class="category-card">
+                        <span class="category-icon" aria-hidden="true">🧺</span>
+                        <h3>Diapers & Wipes</h3>
+                        <p>Support for everyday care.</p>
+                    </a>
+
+                    <a href="/browse?category=Books" class="category-card">
+                        <span class="category-icon" aria-hidden="true">📚</span>
+                        <h3>Books</h3>
+                        <p>Little stories and big imaginations.</p>
+                    </a>
+
+                </div>
+
+                <div class="section-action">
+                    <a href="/browse" class="primary-button">
+                        Explore All Essentials
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- How Little Village works -->
+            <section class="how-it-works home-section">
+
+                <div class="section-heading">
+                    <span class="section-label">Simple. Free. Community-driven.</span>
+
+                    <h2>It takes a village.</h2>
+
+                    <p>
+                        Small acts of kindness can make a meaningful difference.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+                        <span class="step-number">01</span>
+                        <h3>Find Essentials</h3>
+                        <p>
+                            Browse free children's items shared by
+                            members of your community.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-number">02</span>
+                        <h3>Give What You Can</h3>
+                        <p>
+                            Create an account and donate items
+                            your family no longer needs.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-number">03</span>
+                        <h3>Grow Together</h3>
+                        <p>
+                            Help make the journey into parenthood
+                            more accessible and affordable.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Community call to action -->
+            <section class="community-section">
+
+                <div class="community-image">
+                    <img src="/imgs/auth/fatherhood.jpg" alt="A father and child sharing a joyful moment"
+                        loading="lazy">
+                </div>
+
+                <div class="community-content">
+
+                    <span class="section-label">Our community</span>
+
+                    <h2>Every family deserves a village.</h2>
+
+                    <p>
+                        Little Village is a welcoming space for parents,
+                        caregivers and community members to give, share
+                        and support one another.
+                    </p>
+
+                    <% if (user) { %>
+
+                        <a href="/donate" class="primary-button">
+                            Make a Difference
+                        </a>
+
+                        <% } else { %>
+
+                            <a href="/signup" class="primary-button">
+                                Join the Village
+                            </a>
+
+                            <% } %>
+
+                </div>
+
+            </section>
+
         </main>
+
+        <!-- Homepage footer -->
+        <footer class="site-footer">
+
+            <div class="footer-brand">
+                <img src="/imgs/logo.svg" alt="">
+                <h2>Little Village</h2>
+            </div>
+
+            <p>
+                Little essentials. Big beginnings.
+            </p>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/browse">Browse Items</a>
+                <a href="/donate">Donate Items</a>
+            </div>
+
+            <p class="copyright">
+                &copy; <%= new Date().getFullYear() %> Little Village.
+                    Built for community.
+            </p>
+
+        </footer>
 
 </body>
 

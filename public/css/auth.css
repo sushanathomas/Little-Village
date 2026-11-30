@@ -1,0 +1,622 @@
+/* ===================================
+   LITTLE VILLAGE - AUTHENTICATION
+=================================== */
+
+/* BRAND COLORS */
+
+:root {
+    --dusty-rose: #EBC5C5;
+    --soft-ivory: #FFFDF9;
+    --sage-green: #A8BFA3;
+    --forest-green: #293B2C;
+    --muted-text: #59665B;
+    --border-color: #D5DDD2;
+}
+
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--soft-ivory);
+    color: var(--forest-green);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.auth-page a {
+    color: var(--forest-green);
+    font-weight: 600;
+}
+
+.auth-page button,
+.auth-page input {
+    font: inherit;
+}
+
+/* ===================================
+   AUTHENTICATION LAYOUT
+=================================== */
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    padding: 20px;
+    gap: 20px;
+}
+
+.auth-visual {
+    position: relative;
+    min-height: 650px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--sage-green);
+}
+
+/* Mirror the signup layout */
+
+.signup-page .auth-visual {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.signup-page .auth-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* ===================================
+   FAMILY PHOTOGRAPHY
+=================================== */
+
+.auth-carousel {
+    position: absolute;
+    inset: 0;
+}
+
+.auth-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.auth-slide.active {
+    opacity: 1;
+}
+
+.auth-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Improve text readability over images */
+
+.auth-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(20, 35, 24, 0.85),
+            rgba(20, 35, 24, 0.05) 70%);
+    pointer-events: none;
+}
+
+/* IMAGE CAPTIONS */
+
+.auth-visual-content {
+    position: absolute;
+    bottom: 45px;
+    left: 40px;
+    right: 40px;
+    z-index: 2;
+    color: var(--soft-ivory);
+}
+
+.auth-visual-content h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+.auth-visual-content p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 450px;
+    margin: 0 0 25px;
+}
+
+/* CAROUSEL CONTROLS */
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.carousel-dot {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.carousel-dot::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transition: width 0.3s ease;
+}
+
+.carousel-dot.active::before {
+    width: 28px;
+    border-radius: 20px;
+    background: var(--soft-ivory);
+}
+
+.carousel-pause {
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid var(--soft-ivory);
+    border-radius: 20px;
+    color: var(--soft-ivory);
+    background: rgba(41, 59, 44, 0.5);
+    cursor: pointer;
+}
+
+/* ===================================
+   AUTHENTICATION CONTENT
+=================================== */
+
+.auth-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 40px 8%;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    animation: formEntrance 0.6s ease;
+}
+
+/* LITTLE VILLAGE LOGO */
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    text-decoration: none;
+}
+
+.auth-brand img {
+    width: 52px;
+    height: 52px;
+}
+
+.auth-brand span {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* AUTHENTICATION HEADINGS */
+
+.auth-container h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.auth-intro {
+    color: var(--muted-text);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 30px;
+}
+
+/* ===================================
+   FORM STYLING
+=================================== */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--soft-ivory);
+    color: var(--forest-green);
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #737C73;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--forest-green);
+    outline-offset: 2px;
+    border-color: var(--forest-green);
+}
+
+/* PASSWORD VISIBILITY */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-height: 44px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: var(--forest-green);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.password-toggle[hidden] {
+    display: none;
+}
+
+.password-hint {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* SUBMIT BUTTON */
+
+.auth-submit {
+    width: 100%;
+    min-height: 52px;
+    padding: 15px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background: var(--forest-green);
+    color: var(--soft-ivory);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.auth-submit:hover {
+    background: #405A45;
+    transform: translateY(-2px);
+}
+
+/* AUTHENTICATION LINKS */
+
+.auth-switch {
+    text-align: center;
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.auth-switch a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.auth-back {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    text-decoration: none;
+}
+
+.auth-back:hover {
+    text-decoration: underline;
+}
+
+/* ===================================
+   FLASH MESSAGES
+=================================== */
+
+.success-message,
+.error-message {
+    padding: 14px 16px;
+    margin: 0 0 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.success-message {
+    background: #E3EDDF;
+    color: var(--forest-green);
+    border-left: 4px solid var(--sage-green);
+}
+
+.error-message {
+    background: #F8E5E5;
+    color: #842D2D;
+    border-left: 4px solid #B65D5D;
+}
+
+/* ===================================
+   ANIMATIONS & ACCESSIBILITY
+=================================== */
+
+@keyframes formEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-page button:focus-visible,
+.auth-page a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Hide carousel controls until JavaScript is ready */
+
+.carousel-controls[hidden] {
+    display: none;
+}
+
+/* Individual family photograph positioning */
+
+.auth-slide img[src$="motherhood.jpeg"] {
+    object-position: 60% center;
+}
+
+.auth-slide img[src$="fatherhood.jpg"] {
+    object-position: 45% center;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+/* TABLETS - 1024px */
+
+@media screen and (max-width: 1024px) {
+
+    .auth-layout {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .auth-content {
+        padding: 35px 6%;
+    }
+
+    .auth-container h1 {
+        font-size: 36px;
+    }
+
+    .auth-visual-content {
+        left: 25px;
+        right: 25px;
+        bottom: 30px;
+    }
+
+    .auth-visual-content p {
+        font-size: 15px;
+    }
+
+}
+
+/* SMALL TABLETS - 768px */
+
+@media screen and (max-width: 768px) {
+
+    .auth-slide img[src$="motherhood.jpeg"] {
+        object-position: center 35%;
+    }
+
+    .auth-slide img[src$="fatherhood.jpg"] {
+        object-position: center 25%;
+    }
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 15px;
+    }
+
+    .auth-visual,
+    .signup-page .auth-visual {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 300px;
+        border-radius: 20px;
+    }
+
+    .auth-content,
+    .signup-page .auth-content {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 40px 25px;
+    }
+
+    .auth-container {
+        max-width: 460px;
+    }
+
+    .auth-visual-content h2 {
+        font-size: 32px;
+    }
+
+    .auth-visual-content p {
+        margin-bottom: 10px;
+    }
+
+    .auth-brand {
+        margin-bottom: 25px;
+    }
+
+}
+
+/* MOBILE PHONES - 500px */
+
+@media screen and (max-width: 500px) {
+
+    .auth-layout {
+        padding: 10px;
+    }
+
+    .auth-visual,
+    .signup-page .auth-visual {
+        min-height: 250px;
+        border-radius: 16px;
+    }
+
+    .auth-content,
+    .signup-page .auth-content {
+        padding: 30px 15px;
+    }
+
+    .auth-container h1 {
+        font-size: 30px;
+    }
+
+    .auth-visual-content {
+        left: 20px;
+        right: 20px;
+        bottom: 15px;
+    }
+
+    .auth-visual-content h2 {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .auth-visual-content p {
+        display: none;
+    }
+
+    .auth-brand span {
+        font-size: 24px;
+    }
+
+    .auth-form {
+        gap: 15px;
+    }
+
+    .carousel-controls {
+        gap: 2px;
+    }
+
+}
+
+/* SMALL MOBILE PHONES - 400px */
+
+@media screen and (max-width: 400px) {
+
+    .auth-layout {
+        padding: 8px;
+    }
+
+    .auth-visual,
+    .signup-page .auth-visual {
+        min-height: 220px;
+    }
+
+    .auth-content,
+    .signup-page .auth-content {
+        padding: 25px 10px;
+    }
+
+    .auth-container h1 {
+        font-size: 27px;
+    }
+
+    .auth-brand img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .auth-brand span {
+        font-size: 22px;
+    }
+
+    .auth-intro {
+        font-size: 14px;
+    }
+
+    .auth-visual-content h2 {
+        font-size: 23px;
+    }
+
+    .carousel-dot {
+        width: 36px;
+    }
+
+}
+
+/* Respect users' motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-page *,
+    .auth-page *::before,
+    .auth-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
