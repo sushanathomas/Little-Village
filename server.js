@@ -26,6 +26,8 @@ const connectDB = require('./config/database');
 const mainRoutes = require('./routes/main');
 const apiRoutes = require('./routes/api');
 const errorHandler = require('./middleware/errorHandler');
+const { apiLimiter } = require('./middleware/rateLimiter');
+const { generateToken } = require('./middleware/csrf');
 
 
 // ===================================
@@ -48,7 +50,6 @@ app.set('view engine', 'ejs');
 if (process.env.NODE_ENV === 'production') {
    app.set('trust proxy', 1);
 }
-
 
 // ===================================
 // GENERAL MIDDLEWARE
@@ -118,7 +119,10 @@ app.use((req, res, next) => {
 // ===================================
 
 // REST API routes
-app.use('/api', apiRoutes);
+app.use('/api', apiLimiter, apiRoutes);
+
+// Generate security tokens for website forms
+app.use(generateToken);
 
 // Website routes
 app.use('/', mainRoutes);

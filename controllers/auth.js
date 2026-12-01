@@ -36,9 +36,10 @@ const postSignup = async (req, res, next) => {
                 'Please complete all fields.', '/signup');
         }
 
-        if (!userName.trim()) {
+        // Validate username
+        if (!userName.trim() || userName.trim().length > 80) {
             return flashRedirect(req, res, next, 'errors',
-                'Please enter your name.', '/signup');
+                'Please enter a name between 1 and 80 characters.', '/signup');
         }
 
         if (!validator.isEmail(email.trim())) {
@@ -97,6 +98,23 @@ const getLogin = (req, res) => {
 
 // Authenticate user and handle login results
 const postLogin = (req, res, next) => {
+    const { email, password } = req.body || {};
+
+    // Validate login information
+    if (
+        typeof email !== 'string' ||
+        typeof password !== 'string' ||
+        !validator.isEmail(email.trim()) ||
+        !password ||
+        Buffer.byteLength(password, 'utf8') > 72
+    ) {
+        return flashRedirect(req, res, next, 'error',
+            'Invalid email or password.', '/login');
+    }
+
+    // Normalize email before authentication
+    req.body.email = email.trim().toLowerCase();
+
     passport.authenticate('local', (err, user, info) => {
 
         // Handle unexpected authentication errors
@@ -106,16 +124,8 @@ const postLogin = (req, res, next) => {
 
         // Handle invalid login credentials
         if (!user) {
-            req.flash('error', info?.message || 'Invalid email or password.');
-
-            // Save the flash message before redirecting
-            return req.session.save((err) => {
-                if (err) {
-                    return next(err);
-                }
-
-                return res.redirect('/login');
-            });
+            return flashRedirect(req, res, next, 'error',
+                'Invalid email or password.', '/login');
         }
 
         // Establish an authenticated session

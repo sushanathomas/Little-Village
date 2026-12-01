@@ -169,6 +169,7 @@
                                                     <form action="/donations/<%= donation._id %>/claim?_method=PUT"
                                                         method="POST"
                                                         onsubmit="return confirm('Mark this donation as claimed?');">
+                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                                                         <button type="submit">
                                                             Mark as Claimed
@@ -184,6 +185,7 @@
                                                             <form action="/donations/<%= donation._id %>?_method=DELETE"
                                                                 method="POST"
                                                                 onsubmit="return confirm('Delete this donation and its associated comments and requests?');">
+                                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                                                                 <button type="submit">
                                                                     Delete Donation
@@ -273,6 +275,7 @@
                                                                 action="/requests/<%= request._id %>/accept?_method=PUT"
                                                                 method="POST"
                                                                 onsubmit="return confirm('Accept this request and reserve the donation?');">
+                                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                                                                 <button type="submit" class="accept-request-button">
                                                                     Accept Request
@@ -284,6 +287,7 @@
                                                                 action="/requests/<%= request._id %>/decline?_method=PUT"
                                                                 method="POST"
                                                                 onsubmit="return confirm('Decline this donation request?');">
+                                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                                                                 <button type="submit" class="decline-request-button">
                                                                     Decline Request
@@ -303,6 +307,7 @@
                                                                     action="/requests/<%= request._id %>/complete?_method=PUT"
                                                                     method="POST"
                                                                     onsubmit="return confirm('Confirm that this donation has been received?');">
+                                                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                                                                     <button type="submit"
                                                                         class="complete-request-button">
@@ -406,6 +411,7 @@
                                                                                         action="/requests/<%= request._id %>/cancel?_method=PUT"
                                                                                         method="POST"
                                                                                         onsubmit="return confirm('Are you sure you want to cancel this request?');">
+                                                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                                                                                         <button type="submit"
                                                                                             class="cancel-request-button">

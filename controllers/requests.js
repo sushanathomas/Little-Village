@@ -418,7 +418,7 @@ const updatePickupInstructions = async (req, res) => {
             });
         }
 
-        const { pickupInstructions } = req.body;
+        const { pickupInstructions } = req.body || {};
 
         if (
             typeof pickupInstructions !== 'string' ||

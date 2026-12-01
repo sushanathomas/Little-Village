@@ -18,6 +18,13 @@ const productsController = require('../controllers/products');
 
 const { ensureAuth, ensureGuest } = require('../middleware/auth');
 const upload = require('../middleware/multer');
+const { verifyToken } = require('../middleware/csrf');
+
+const {
+    loginLimiter,
+    signupLimiter,
+    productLimiter
+} = require('../middleware/rateLimiter');
 
 
 // ===== GET - PUBLIC ROUTES =====
@@ -34,7 +41,7 @@ router.get('/browse', donationsController.getDonations);
 router.get('/donations/:id', donationsController.getDonationDetails);
 
 // Display external product catalog
-router.get('/products', productsController.getProducts);
+router.get('/products', productLimiter, productsController.getProducts);
 
 
 // ===== GET - GUEST ROUTES =====
@@ -66,70 +73,70 @@ router.get('/profile/edit', ensureAuth, profileController.getEditProfile);
 // ===== POST - AUTHENTICATION =====
 
 // Register a new user
-router.post('/signup', ensureGuest, authController.postSignup);
+router.post('/signup', ensureGuest, signupLimiter, verifyToken, authController.postSignup);
 
 // Authenticate user and establish session
-router.post('/login', ensureGuest, authController.postLogin);
+router.post('/login', ensureGuest, loginLimiter, verifyToken, authController.postLogin);
 
 // Log out user and destroy session
-router.post('/logout', ensureAuth, authController.logout);
+router.post('/logout', ensureAuth, verifyToken, authController.logout);
 
 
 // ===== POST - CREATE =====
 
 // Create a donation with optional image upload
-router.post('/donate', ensureAuth, upload.single('image'), donationsController.createDonation);
+router.post('/donate', ensureAuth, upload.single('image'), verifyToken, donationsController.createDonation);
 
 // Create a comment
-router.post('/donations/:id/comments', ensureAuth, commentsController.createComment);
+router.post('/donations/:id/comments', ensureAuth, verifyToken, commentsController.createComment);
 
 // Create a donation request
-router.post('/donations/:id/requests', ensureAuth, requestsController.createRequest);
+router.post('/donations/:id/requests', ensureAuth, verifyToken, requestsController.createRequest);
 
 
 // ===== PUT - UPDATE DONATIONS =====
 
 // Update an existing donation
-router.put('/donations/:id', ensureAuth, donationsController.updateDonation);
+router.put('/donations/:id', ensureAuth, verifyToken, donationsController.updateDonation);
 
 // Mark donation as claimed
-router.put('/donations/:id/claim', ensureAuth, donationsController.markAsClaimed);
+router.put('/donations/:id/claim', ensureAuth, verifyToken, donationsController.markAsClaimed);
 
 
 // ===== PUT - UPDATE PROFILE =====
 
 // Update profile information and image
-router.put('/profile', ensureAuth, upload.single('profileImage'), profileController.updateProfile);
+router.put('/profile', ensureAuth, upload.single('profileImage'), verifyToken, profileController.updateProfile);
 
 
 // ===== PUT - UPDATE REQUESTS =====
 
 // Accept donation request
-router.put('/requests/:id/accept', ensureAuth, requestsController.acceptRequest);
+router.put('/requests/:id/accept', ensureAuth, verifyToken, requestsController.acceptRequest);
 
 // Decline donation request
-router.put('/requests/:id/decline', ensureAuth, requestsController.declineRequest);
+router.put('/requests/:id/decline', ensureAuth, verifyToken, requestsController.declineRequest);
 
 // Cancel donation request
-router.put('/requests/:id/cancel', ensureAuth, requestsController.cancelRequest);
+router.put('/requests/:id/cancel', ensureAuth, verifyToken, requestsController.cancelRequest);
 
 // Complete donation request
-router.put('/requests/:id/complete', ensureAuth, requestsController.completeRequest);
+router.put('/requests/:id/complete', ensureAuth, verifyToken, requestsController.completeRequest);
 
 // Update private pickup instructions
-router.put('/requests/:id/pickup', ensureAuth, requestsController.updatePickupInstructions);
+router.put('/requests/:id/pickup', ensureAuth, verifyToken, requestsController.updatePickupInstructions);
 
 
 // ===== DELETE - REMOVE =====
 
 // Delete an existing donation
-router.delete('/donations/:id', ensureAuth, donationsController.deleteDonation);
+router.delete('/donations/:id', ensureAuth, verifyToken, donationsController.deleteDonation);
 
 // Delete a comment
-router.delete('/comments/:id', ensureAuth, commentsController.deleteComment);
+router.delete('/comments/:id', ensureAuth, verifyToken, commentsController.deleteComment);
 
 // Remove profile picture
-router.delete('/profile/image', ensureAuth, profileController.removeProfilePicture);
+router.delete('/profile/image', ensureAuth, verifyToken, profileController.removeProfilePicture);
 
 
 // ===== EXPORT ROUTER =====

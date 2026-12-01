@@ -8,6 +8,7 @@
         <p>Only you and the accepted recipient can view these instructions.</p>
 
         <form action="/requests/<%= request._id %>/pickup?_method=PUT" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
             <label for="pickup-<%= request._id %>">
                 Pickup arrangements

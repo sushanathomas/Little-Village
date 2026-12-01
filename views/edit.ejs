@@ -20,6 +20,7 @@
 
                 <!-- Update an existing donation -->
                 <form action="/donations/<%= donation._id %>?_method=PUT" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                     <label for="title">Item Title</label>
                     <input type="text" id="title" name="title" value="<%= donation.title %>" required>
@@ -62,7 +63,7 @@
                                 <% }); %>
                     
                     </select>
-                    
+
                     <!-- Display the donation's current condition -->
                     <label for="condition">Condition</label>
                     <select id="condition" name="condition" required>

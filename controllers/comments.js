@@ -11,7 +11,7 @@ const createComment = async (req, res) => {
             });
         }
 
-        const { comment } = req.body;
+        const { comment } = req.body || {};
 
         if (
             typeof comment !== 'string' ||

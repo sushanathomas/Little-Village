@@ -10,6 +10,44 @@ const cloudinary = require('../middleware/cloudinary');
 const fs = require('node:fs/promises');
 
 
+// Validate required donation information
+const validateDonation = (body) => {
+    if (!body) {
+        return 'Please provide donation information.';
+    }
+
+    const fields = [
+        'title',
+        'description',
+        'category',
+        'ageRange',
+        'condition',
+        'location',
+        'zipCode'
+    ];
+
+    for (let i = 0; i < fields.length; i++) {
+        const field = fields[i];
+
+        if (typeof body[field] !== 'string' || body[field].trim() === '') {
+            return 'Please complete all required fields.';
+        }
+    }
+
+    if (body.title.trim().length > 100) {
+        return 'The title cannot exceed 100 characters.';
+    }
+
+    if (body.description.trim().length > 1000) {
+        return 'The description cannot exceed 1000 characters.';
+    }
+
+    if (!/^[0-9]{5}$/.test(body.zipCode.trim())) {
+        return 'Please enter a valid five-digit ZIP code.';
+    }
+
+    return null;
+};
 
 // CREATE - Upload an image and save a new donation
 const createDonation = async (req, res) => {
@@ -17,31 +55,47 @@ const createDonation = async (req, res) => {
     let donationCreated = false;
 
     try {
-        // Upload donation image to Cloudinary
-        if (req.file) {
-            result = await cloudinary.uploader.upload(req.file.path, {
-                folder: "little-village",
-                resource_type: "image",
-                allowed_formats: ["jpg", "jpeg", "png", "webp"]
+        // Validate donation information
+        const validationError = validateDonation(req.body);
+
+        if (validationError) {
+            return res.status(400).render('error', {
+                message: validationError
             });
         }
 
-        // Create a donation associated with the authenticated user
-        await Donation.create({
+        // Prepare donation information
+        const donation = new Donation({
             user: req.user._id,
-            title: req.body.title,
-            description: req.body.description,
-            category: req.body.category,
-            ageRange: req.body.ageRange,
-            condition: req.body.condition,
-            location: req.body.location,
-            zipCode: req.body.zipCode,
-            image: result ? result.secure_url : "",
-            cloudinaryId: result ? result.public_id : "",
+            title: req.body.title.trim(),
+            description: req.body.description.trim(),
+            category: req.body.category.trim(),
+            ageRange: req.body.ageRange.trim(),
+            condition: req.body.condition.trim(),
+            location: req.body.location.trim(),
+            zipCode: req.body.zipCode.trim(),
             available: true,
             status: 'Available',
             acceptedRequest: null
         });
+
+        // Validate the donation against the Mongoose schema
+        await donation.validate();
+
+        // Upload donation image to Cloudinary
+        if (req.file) {
+            result = await cloudinary.uploader.upload(req.file.path, {
+                folder: 'little-village',
+                resource_type: 'image',
+                allowed_formats: ['jpg', 'jpeg', 'png', 'webp']
+            });
+
+            donation.image = result.secure_url;
+            donation.cloudinaryId = result.public_id;
+        }
+
+        // Save the donation to MongoDB
+        await donation.save();
 
         donationCreated = true;
 
@@ -59,7 +113,15 @@ const createDonation = async (req, res) => {
             }
         }
 
-        res.status(500).send("Unable to create donation. Please try again.");
+        if (err.name === 'ValidationError' || err.name === 'CastError') {
+            return res.status(400).render('error', {
+                message: 'Please provide valid donation information.'
+            });
+        }
+
+        res.status(500).render('error', {
+            message: 'Unable to create donation. Please try again.'
+        });
 
     } finally {
         // Remove the temporary image file
@@ -234,7 +296,18 @@ const updateDonation = async (req, res) => {
     try {
         // Validate the donation ID
         if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-            return res.status(400).send("Invalid donation ID.");
+            return res.status(400).render('error', {
+                message: 'Invalid donation ID.'
+            });
+        }
+
+        // Validate donation information
+        const validationError = validateDonation(req.body);
+
+        if (validationError) {
+            return res.status(400).render('error', {
+                message: validationError
+            });
         }
 
         // Update the donation only if the user owns it
@@ -245,13 +318,13 @@ const updateDonation = async (req, res) => {
             },
             {
                 $set: {
-                    title: req.body.title,
-                    description: req.body.description,
-                    category: req.body.category,
-                    ageRange: req.body.ageRange,
-                    condition: req.body.condition,
-                    location: req.body.location,
-                    zipCode: req.body.zipCode
+                    title: req.body.title.trim(),
+                    description: req.body.description.trim(),
+                    category: req.body.category.trim(),
+                    ageRange: req.body.ageRange.trim(),
+                    condition: req.body.condition.trim(),
+                    location: req.body.location.trim(),
+                    zipCode: req.body.zipCode.trim()
                 }
             },
             {
@@ -261,18 +334,25 @@ const updateDonation = async (req, res) => {
         );
 
         if (!donation) {
-            return res.status(404).send("Donation not found.");
+            return res.status(404).render('error', {
+                message: 'Donation not found.'
+            });
         }
 
         res.redirect('/dashboard');
 
     } catch (err) {
         if (err.name === 'ValidationError' || err.name === 'CastError') {
-            return res.status(400).send("Please provide valid donation information.");
+            return res.status(400).render('error', {
+                message: 'Please provide valid donation information.'
+            });
         }
 
         console.error(err);
-        res.status(500).send("Unable to update donation.");
+
+        res.status(500).render('error', {
+            message: 'Unable to update donation.'
+        });
     }
 };
 

@@ -20,6 +20,7 @@
 
                 <!-- Update user profile information -->
                 <form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                     <!-- Display the current profile picture -->
                     <div class="profile-picture">
@@ -73,6 +74,7 @@
 
                     <form action="/profile/image?_method=DELETE" method="POST" class="remove-profile-form"
                         onsubmit="return confirm('Are you sure you want to remove your profile picture?');">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                         <button type="submit" class="remove-profile-button">
                             Remove Profile Picture
