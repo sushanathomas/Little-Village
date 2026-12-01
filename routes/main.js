@@ -1,106 +1,137 @@
-// Import Express and initialize router
+// ===== EXPRESS ROUTER =====
+
 const express = require('express');
 const router = express.Router();
 
-// Import controllers
-const donationsController = require('../controllers/donations');
+
+// ===== CONTROLLERS =====
+
 const authController = require('../controllers/auth');
+const donationsController = require('../controllers/donations');
 const profileController = require('../controllers/profile');
 const commentsController = require('../controllers/comments');
 const requestsController = require('../controllers/requests');
+const productsController = require('../controllers/products');
 
-// Import authentication and image upload middleware
+
+// ===== MIDDLEWARE =====
+
 const { ensureAuth, ensureGuest } = require('../middleware/auth');
 const upload = require('../middleware/multer');
 
 
-
-// ===== PUBLIC ROUTES =====
+// ===== GET - PUBLIC ROUTES =====
 
 // Display homepage
 router.get('/', (req, res) => {
     res.render('index');
 });
 
-// Display available donations, including search and filters
+// Display available donations, search and filters
 router.get('/browse', donationsController.getDonations);
 
-// Individual donation details
+// Display individual donation details
 router.get('/donations/:id', donationsController.getDonationDetails);
 
-// ===== AUTHENTICATION ROUTES =====
+// Display external product catalog
+router.get('/products', productsController.getProducts);
 
-// Display signup page for guests
+
+// ===== GET - GUEST ROUTES =====
+
+// Display signup page
 router.get('/signup', ensureGuest, authController.getSignup);
 
-// Validate registration information and create a new account
-router.post('/signup', ensureGuest, authController.postSignup);
-
-// Display login page for guests
+// Display login page
 router.get('/login', ensureGuest, authController.getLogin);
 
-// Authenticate user credentials and establish a session
-router.post('/login', ensureGuest, authController.postLogin);
 
-// Log out the authenticated user and destroy their session
-router.post('/logout', ensureAuth, authController.logout);
+// ===== GET - PROTECTED ROUTES =====
 
-// ===== PROTECTED DONATION ROUTES =====
-
-// Display the authenticated user's personal dashboard
+// Display user dashboard
 router.get('/dashboard', ensureAuth, donationsController.getDashboard);
 
-// Display donation form for authenticated users
+// Display donation form
 router.get('/donate', ensureAuth, (req, res) => {
     res.render('donate');
 });
 
-// Verify authentication, process image upload, and create donation
+// Display donation editing form
+router.get('/donations/:id/edit', ensureAuth, donationsController.getEditDonation);
+
+// Display profile editing form
+router.get('/profile/edit', ensureAuth, profileController.getEditProfile);
+
+
+// ===== POST - AUTHENTICATION =====
+
+// Register a new user
+router.post('/signup', ensureGuest, authController.postSignup);
+
+// Authenticate user and establish session
+router.post('/login', ensureGuest, authController.postLogin);
+
+// Log out user and destroy session
+router.post('/logout', ensureAuth, authController.logout);
+
+
+// ===== POST - CREATE =====
+
+// Create a donation with optional image upload
 router.post('/donate', ensureAuth, upload.single('image'), donationsController.createDonation);
 
-// Display the edit form for an owned donation
-router.get('/donations/:id/edit', ensureAuth, donationsController.getEditDonation);
+// Create a comment
+router.post('/donations/:id/comments', ensureAuth, commentsController.createComment);
+
+// Create a donation request
+router.post('/donations/:id/requests', ensureAuth, requestsController.createRequest);
+
+
+// ===== PUT - UPDATE DONATIONS =====
 
 // Update an existing donation
 router.put('/donations/:id', ensureAuth, donationsController.updateDonation);
 
+// Mark donation as claimed
+router.put('/donations/:id/claim', ensureAuth, donationsController.markAsClaimed);
+
+
+// ===== PUT - UPDATE PROFILE =====
+
+// Update profile information and image
+router.put('/profile', ensureAuth, upload.single('profileImage'), profileController.updateProfile);
+
+
+// ===== PUT - UPDATE REQUESTS =====
+
+// Accept donation request
+router.put('/requests/:id/accept', ensureAuth, requestsController.acceptRequest);
+
+// Decline donation request
+router.put('/requests/:id/decline', ensureAuth, requestsController.declineRequest);
+
+// Cancel donation request
+router.put('/requests/:id/cancel', ensureAuth, requestsController.cancelRequest);
+
+// Complete donation request
+router.put('/requests/:id/complete', ensureAuth, requestsController.completeRequest);
+
+// Update private pickup instructions
+router.put('/requests/:id/pickup', ensureAuth, requestsController.updatePickupInstructions);
+
+
+// ===== DELETE - REMOVE =====
+
 // Delete an existing donation
 router.delete('/donations/:id', ensureAuth, donationsController.deleteDonation);
 
-// Mark an existing donation as claimed
-router.put('/donations/:id/claim', ensureAuth, donationsController.markAsClaimed);
-
-// ===== PROTECTED PROFILE ROUTES =====
-
-// Display the profile editing page
-router.get('/profile/edit', ensureAuth, profileController.getEditProfile);
-
-// Update profile information and process profile image uploads
-router.put('/profile', ensureAuth, upload.single('profileImage'), profileController.updateProfile);
-
-// Remove the authenticated user's profile picture
-router.delete('/profile/image', ensureAuth, profileController.removeProfilePicture);
-
-// ===== COMMENT ROUTES =====
-
-// Create a comment on a donation
-router.post('/donations/:id/comments', ensureAuth, commentsController.createComment);
-
-// Delete an authenticated user's comment
+// Delete a comment
 router.delete('/comments/:id', ensureAuth, commentsController.deleteComment);
 
-// Donation request routes
-router.post('/donations/:id/requests', ensureAuth, requestsController.createRequest);
+// Remove profile picture
+router.delete('/profile/image', ensureAuth, profileController.removeProfilePicture);
 
-router.put('/requests/:id/accept', ensureAuth, requestsController.acceptRequest);
 
-router.put('/requests/:id/decline', ensureAuth, requestsController.declineRequest);
+// ===== EXPORT ROUTER =====
 
-router.put('/requests/:id/cancel', ensureAuth, requestsController.cancelRequest);
-
-router.put('/requests/:id/complete', ensureAuth, requestsController.completeRequest);
-
-router.put('/requests/:id/pickup', ensureAuth, requestsController.updatePickupInstructions);
-
-// Export router
 module.exports = router;
