@@ -4,117 +4,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village 🧸| Edit Donation</title>
+    <title>Little Village 🧸 | Edit Donation</title>
+
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/donationForms.css">
 </head>
 
 <body>
 
     <%- include('partials/header') %>
 
-        <main>
-            <section class="donate">
+        <main class="donation-form-page">
+
+            <!-- Edit donation introduction -->
+
+            <section class="form-heading">
+
+                <p class="form-label">Give with Love</p>
 
                 <h2>Edit Donation</h2>
-                <p>Update the information for your donated item.</p>
-
-                <!-- Update an existing donation -->
-                <form action="/donations/<%= donation._id %>?_method=PUT" method="POST">
-                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-
-                    <label for="title">Item Title</label>
-                    <input type="text" id="title" name="title" value="<%= donation.title %>" required>
-
-                    <label for="description">Description</label>
-                    <textarea id="description" name="description" required><%= donation.description %></textarea>
-
-                    <!-- Display the donation's current category -->
-                    <label for="category">Category</label>
-                    <select id="category" name="category" required>
-
-                        <% const categories=[ "Books" , "Baby Clothing" , "Bath & Hygiene" , "Baby gear"
-                            , "Diapers & Wipes" , "Feeding Essentials" , "Maternity & Postpartum" , "Sleep Essentials"
-                            , "Toys & Development" , "Other Essentials" ]; %>
-
-                            <% categories.forEach(category=> { %>
-                                <option value="<%= category %>" <%=donation.category===category ? 'selected' : '' %>>
-                                    <%= category %>
-                                </option>
-                                <% }); %>
-
-                    </select>
-
-                    <!-- Edit donation age range -->
-                    <label for="ageRange">Age Range</label>
-                    
-                    <select id="ageRange" name="ageRange" required>
-                    
-                        <% const ageRanges=[ '0-3 Months' , '3-6 Months' , '6-12 Months' , '12-24 Months' , '24-36 Months' , 'All Ages'
-                            , 'Not Specified' ]; %>
-                    
-                            <% ageRanges.forEach(age=> { %>
-                    
-                                <option value="<%= age %>" <%=(donation.ageRange || 'Not Specified' )===age ? 'selected' : '' %>>
-                    
-                                    <%= age %>
-                    
-                                </option>
-                    
-                                <% }); %>
-                    
-                    </select>
-
-                    <!-- Display the donation's current condition -->
-                    <label for="condition">Condition</label>
-                    <select id="condition" name="condition" required>
-
-                        <% const conditions=[ "New" , "Like new" , "Good" , "Fair" ]; %>
-
-                            <% conditions.forEach(condition=> { %>
-                                <option value="<%= condition %>" <%=donation.condition===condition ? 'selected' : '' %>>
-                                    <%= condition %>
-                                </option>
-                                <% }); %>
-
-                    </select>
-
-                    <!-- Display the donation's current location -->
-                    <label for="location">Location</label>
-                    <select id="location" name="location" required>
-
-                        <% const locations=[ "Boston" , "Roslindale" , "Roxbury" , "Dorchester" , "Mattapan"
-                            , "Downtown" , "Charlestown" , "West Roxbury" , "Hyde Park" , "Jamaica Plain" , "Brighton"
-                            , "Allston" , "Mission Hill" , "South Boston" , "East Boston" , "Chinatown" , "North End"
-                            , "West End" , "Fenway" , "Back Bay" , "Beacon Hill" , "Kenmore" , "Central Boston" ]; %>
-
-                            <% locations.forEach(location=> { %>
-                                <option value="<%= location %>" <%=donation.location===location ? 'selected' : '' %>>
-                                    <%= location %>
-                                </option>
-                                <% }); %>
-
-                    </select>
-
-                    <label for="zipCode">ZIP Code</label>
-                    <input type="text" id="zipCode" name="zipCode" value="<%= donation.zipCode %>" pattern="[0-9]{5}"
-                        inputmode="numeric" maxlength="5" required>
-
-                    <!-- Display the existing donation image -->
-                    <% if (donation.image) { %>
-                        <p>Current Donation Image</p>
-
-                        <img src="<%= donation.image %>" alt="<%= donation.title %>" class="donation-image">
-                        <% } %>
-
-                            <!-- Donation actions -->
-                            <button type="submit">Save Changes</button>
-
-                            <a href="/dashboard">Cancel</a>
-
-                </form>
+                <p>
+                    Keep your donation information up to date
+                    for families in your community.
+                </p>
 
             </section>
+
+
+            <!-- Update an existing donation -->
+            <form action="/donations/<%= donation._id %>?_method=PUT" method="POST" class="donation-form">
+
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <h3>Item Information</h3>
+
+                <p class="required-note">Fields marked with * are required.</p>
+
+
+                <!-- Item title -->
+
+                <div class="form-group">
+
+                    <label for="title">Item Title *</label>
+
+                    <input type="text" id="title" name="title" value="<%= donation.title %>" maxlength="100" required>
+
+                </div>
+
+
+                <!-- Item description -->
+
+                <div class="form-group">
+
+                    <label for="description">Description *</label>
+
+                    <textarea id="description" name="description" rows="4" maxlength="1000"
+                        required><%= donation.description %></textarea>
+
+                    <p class="field-help">Maximum 1,000 characters.</p>
+
+                </div>
+
+
+                <!-- Category and age range -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="category">Category *</label>
+
+                        <select id="category" name="category" required>
+
+                            <% const categories=[ 'Books' , 'Baby Clothing' , 'Baby gear' , 'Bath & Hygiene'
+                                , 'Diapers & Wipes' , 'Feeding Essentials' , 'Maternity & Postpartum'
+                                , 'Sleep Essentials' , 'Toys & Development' , 'Other Essentials' ]; %>
+
+                                <% categories.forEach(category=> { %>
+                                    <option value="<%= category %>" <%=donation.category===category ? 'selected' : '' %>
+                                        >
+
+                                        <%= category==='Baby gear' ? 'Baby Gear' : category %>
+
+                                    </option>
+
+                                    <% }); %>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="ageRange">Age Range *</label>
+
+                        <select id="ageRange" name="ageRange" required>
+
+                            <% const ageRanges=[ '0-3 Months' , '3-6 Months' , '6-12 Months' , '12-24 Months'
+                                , '24-36 Months' , 'All Ages' , 'Not Specified' ]; %>
+
+                                <% ageRanges.forEach(age=> { %>
+
+                                    <option value="<%= age %>" <%=(donation.ageRange || 'Not Specified' )===age
+                                        ? 'selected' : '' %>>
+
+                                        <%= age %>
+
+                                    </option>
+
+                                    <% }); %>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Item condition -->
+
+                <div class="form-group">
+
+                    <label for="condition">Condition *</label>
+
+                    <select id="condition" name="condition" required>
+
+                        <% const conditions=[ 'New' , 'Like new' , 'Good' , 'Fair' ]; %>
+
+                            <% conditions.forEach(condition=> { %>
+
+                                <option value="<%= condition %>" <%=donation.condition===condition ? 'selected' : '' %>>
+
+                                    <%= condition %>
+
+                                </option>
+
+                                <% }); %>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Pickup information -->
+
+                <div class="form-section">
+
+                    <h3>Pickup Information</h3>
+
+                    <p class="section-help">
+                        Update the general area where your item
+                        can be collected.
+                    </p>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Pickup Neighborhood *
+                            </label>
+
+                            <select id="location" name="location" required>
+
+                                <% const locations=[ 'Boston' , 'Roslindale' , 'Roxbury' , 'Dorchester' , 'Mattapan'
+                                    , 'Downtown' , 'Charlestown' , 'West Roxbury' , 'Hyde Park' , 'Jamaica Plain'
+                                    , 'Brighton' , 'Allston' , 'Mission Hill' , 'South Boston' , 'East Boston'
+                                    , 'Chinatown' , 'North End' , 'West End' , 'Fenway' , 'Back Bay' , 'Beacon Hill'
+                                    , 'Kenmore' , 'Central Boston' ]; %>
+
+                                    <option value="" disabled <%=!locations.includes(donation.location) ? 'selected'
+                                        : '' %>>
+                                        Select a neighborhood
+                                    </option>
+
+                                    <% locations.forEach(location=> { %>
+                                        <option value="<%= location %>" <%=donation.location===location ? 'selected'
+                                            : '' %>>
+
+                                            <%= location %>
+
+                                        </option>
+
+                                        <% }); %>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="zipCode">ZIP Code *</label>
+
+                            <input type="text" id="zipCode" name="zipCode" value="<%= donation.zipCode %>"
+                                pattern="[0-9]{5}" inputmode="numeric" maxlength="5" required>
+
+                        </div>
+
+                    </div>
+
+                    <p class="field-help">
+                        Please keep personal addresses and private
+                        pickup instructions out of your public listing.
+                    </p>
+
+                </div>
+
+
+                <!-- Display the existing donation photograph -->
+
+                <div class="form-section">
+
+                    <h3>Current Donation Photograph</h3>
+
+                    <% if (donation.image) { %>
+                        <div class="current-image">
+
+                            <img src="<%= donation.image %>" alt="<%= donation.title %>">
+
+                        </div>
+
+                        <p class="field-help">
+                            Your existing photograph will be preserved.
+                        </p>
+
+                        <% } else { %>
+
+                            <div class="form-image-placeholder">
+
+                                <span aria-hidden="true">🧸</span>
+
+                                <p>No photograph available.</p>
+
+                            </div>
+
+                            <% } %>
+
+                </div>
+
+                <!-- Donation actions -->
+                <div class="form-actions">
+
+                    <button type="submit" class="form-submit">
+                        Save Changes
+                    </button>
+
+                    <a href="/dashboard" class="form-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
         </main>
+
+        <!-- Footer -->
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+        </footer>
 
 </body>
 

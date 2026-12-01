@@ -1,0 +1,416 @@
+/* ===================================
+   LITTLE VILLAGE - BROWSE DONATIONS
+=================================== */
+
+/* Marketplace container */
+
+.browse {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 60px 30px;
+    text-align: left;
+}
+
+
+/* Marketplace introduction */
+
+.browse-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.browse-heading .browse-label {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.browse-heading h2 {
+    font-size: 44px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.browse-heading p {
+    color: #75665B;
+    font-size: 16px;
+}
+
+
+/* Search bar */
+
+.browse-search {
+    display: flex;
+    gap: 12px;
+    max-width: 800px;
+    margin: 0 auto 40px;
+}
+
+.browse-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 20px;
+    background-color: #FFFDF7;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 30px;
+}
+
+.browse-search button {
+    padding: 14px 30px;
+    background-color: #40271F;
+    color: #FAFBE8;
+    border: none;
+    border-radius: 30px;
+}
+
+.browse-search button:hover {
+    background-color: #5C3D30;
+}
+
+
+/* Marketplace layout */
+
+.marketplace-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* Filter sidebar */
+
+.filter-panel {
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.filter-panel h3 {
+    font-size: 24px;
+    margin: 0 0 25px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    background-color: #FAFBE8;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.apply-filters {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #40271F;
+    color: #FAFBE8;
+    border: none;
+    border-radius: 30px;
+}
+
+.apply-filters:hover {
+    background-color: #5C3D30;
+}
+
+.clear-filters {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+
+/* Donation results */
+
+.donation-results {
+    min-width: 0;
+}
+
+.browse .results-count {
+    font-size: 14px;
+    color: #75665B;
+    margin: 0 0 18px;
+}
+
+
+/* Donation grid */
+
+.items-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* Donation cards */
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    text-align: left;
+}
+
+
+/* Donation photographs */
+
+.donation-image {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #D8C7B5;
+    border-radius: 0;
+    margin: 0;
+}
+
+.donation-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 170px;
+    background-color: #D8C7B5;
+    color: #40271F;
+    text-align: center;
+    padding: 10px;
+}
+
+.donation-placeholder span {
+    font-size: 40px;
+}
+
+.donation-placeholder p {
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+
+/* Donation content */
+
+.item-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+}
+
+.item-content h3 {
+    font-size: 20px;
+    margin: 12px 0 8px;
+}
+
+
+/* Limit description previews to two lines */
+
+.item-content .item-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 14px;
+    color: #75665B;
+    margin: 0 0 14px;
+}
+
+
+/* Price and availability */
+
+.item-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.free-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #40271F;
+}
+
+.available-label {
+    background-color: #A4AC86;
+    color: #293B2C;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+
+/* Donation information */
+
+.item-information {
+    border-top: 1px solid #D8C7B5;
+    padding-top: 10px;
+    margin-bottom: 16px;
+}
+
+.item-information p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+
+/* View details button */
+
+.view-details-button {
+    display: block;
+    margin-top: auto;
+    padding: 10px 16px;
+    background-color: #40271F;
+    color: #FAFBE8;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.view-details-button:hover {
+    background-color: #5C3D30;
+}
+
+
+/* Empty search results */
+
+.empty-results {
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.empty-results span {
+    font-size: 48px;
+}
+
+.empty-results h3 {
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+.empty-results p {
+    color: #75665B;
+}
+
+.empty-results a {
+    display: inline-block;
+    background-color: #40271F;
+    color: #FAFBE8;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.empty-results a:hover {
+    background-color: #5C3D30;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+/* Large desktop screens */
+
+@media screen and (min-width: 1440px) {
+
+    .items-container {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* Tablets and smaller screens */
+
+@media screen and (max-width: 1024px) {
+
+    .marketplace-layout {
+        gap: 20px;
+    }
+
+    .filter-panel {
+        padding: 18px;
+    }
+
+    .items-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Small tablets */
+
+@media screen and (max-width: 768px) {
+
+    .browse {
+        padding: 40px 20px;
+    }
+
+    .browse-heading h2 {
+        font-size: 34px;
+    }
+
+    .marketplace-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-panel {
+        padding: 20px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media screen and (max-width: 600px) {
+
+    .browse {
+        padding: 35px 15px;
+    }
+
+    .browse-heading h2 {
+        font-size: 30px;
+    }
+
+    .browse-search {
+        flex-direction: column;
+        margin-bottom: 25px;
+    }
+
+    .items-container {
+        grid-template-columns: 1fr;
+    }
+
+    .donation-image,
+    .donation-placeholder {
+        height: 200px;
+    }
+}

@@ -4,76 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village 🧸| Edit Profile</title>
+    <title>Little Village 🧸 | Edit Profile</title>
+    
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/profile.css">
 </head>
 
 <body>
 
     <%- include('partials/header') %>
 
-        <main>
-            <section class="edit-profile">
+        <main class="edit-profile">
+        
+            <!-- Profile introduction -->
+        
+            <section class="profile-heading">
+        
+                <p class="profile-label">Your Little Village</p>
 
                 <h2>Edit Profile</h2>
+
                 <p>Personalize your Little Village account.</p>
 
+            </section>
+            
+            
+            <section class="profile-form-container">
+
                 <!-- Update user profile information -->
-                <form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data">
+<form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data" class="profile-form">
+
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
-                    <!-- Display the current profile picture -->
-                    <div class="profile-picture">
+<!-- Current profile photograph -->
 
-                        <% if (user.profileImage) { %>
+<div class="profile-photo-section">
 
-                            <img src="<%= user.profileImage %>" alt="Profile picture" class="profile-image">
+    <div class="profile-picture">
 
-                            <% } else { %>
+                            <% if (user.profileImage) { %>
 
-                                <span>
-                                    <%= user.userName.charAt(0).toUpperCase() %>
-                                </span>
+                                <img src="<%= user.profileImage %>" alt="Your profile picture" class="profile-image">
 
-                                <% } %>
+                                <% } else { %>
+
+                                    <span>
+                                        <%= user.userName.charAt(0).toUpperCase() %>
+                                    </span>
+
+                                    <% } %>
+
+                        </div>
+
+                        <label for="profileImage">
+                            Profile Photograph
+                        </label>
+
+                        <input type="file" id="profileImage" name="profileImage" accept="image/jpeg,image/png,image/webp">
+
+                        <p class="profile-help">
+                            Accepted formats: JPEG, PNG and WebP.
+                            Maximum size: 10 MB.
+                        </p>
+
+                    </div>
+                    
+                    
+                    <!-- Personal information -->
+                    
+                    <div class="profile-information-section">
+                    
+                        <h3>Personal Information</h3>
+                    
+                        <div class="profile-field">
+                    
+                            <label for="userName">Name *</label>
+                    
+                            <input type="text" id="userName" name="userName" value="<%= user.userName %>" maxlength="80" required>
+
+                        </div>
+                        
+                        <div class="profile-field">
+
+                            <label for="email">Email Address</label>
+
+                            <input type="email" id="email" value="<%= user.email %>" readonly>
+
+                            <p class="profile-help">
+                                Your account email cannot be changed here.
+                            </p>
+                            
+                            </div>
+                            
+                            <div class="profile-field">
+
+                            <label for="location">Neighborhood</label>
+
+                            <input type="text" id="location" name="location" value="<%= user.location || '' %>"
+                                placeholder="Enter your neighborhood" maxlength="100">
+
+                        </div>
+                        
+                        <div class="profile-field">
+
+                            <label for="bio">About Me</label>
+<textarea id="bio" name="bio" rows="4" maxlength="250"
+    placeholder="Tell us a little about yourself"><%= user.bio || '' %></textarea>
+
+                            <p class="profile-help">
+                                Maximum 250 characters.
+                            </p>
+                            
+                            </div>
+                            
+                            </div>
+                            
+                            
+                            <!-- Profile actions -->
+                            
+                            <div class="profile-form-actions">
+                            
+                                <button type="submit" class="save-profile-button">
+                                    Save Changes
+                                </button>
+
+                        <a href="/dashboard" class="cancel-profile-button">
+                            Cancel
+                        </a>
 
                     </div>
 
-                    <!-- Upload a new profile picture -->
-                    <label for="profileImage">Profile Picture</label>
-
-                    <input type="file" id="profileImage" name="profileImage" accept="image/jpeg,image/png,image/webp">
-
-                    <p>Accepted formats: JPEG, PNG and WebP. Maximum size: 10 MB.</p>
-
-                    <label for="userName">Name</label>
-                    <input type="text" id="userName" name="userName" value="<%= user.userName %>" maxlength="80"
-                        required>
-
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" value="<%= user.email %>" readonly>
-
-                    <label for="location">Neighborhood</label>
-                    <input type="text" id="location" name="location" value="<%= user.location || '' %>"
-                        placeholder="Enter your neighborhood" maxlength="100">
-
-                    <label for="bio">About Me</label>
-                    <textarea id="bio" name="bio" maxlength="250"
-                        placeholder="Tell us a little about yourself"><%= user.bio || '' %></textarea>
-
-                    <p>Maximum 250 characters.</p>
-
-                    <button type="submit">Save Changes</button>
-
-                    <a href="/dashboard">Cancel</a>
-
                 </form>
 
-                <!-- Remove the current profile picture -->
+<!-- Remove the current profile photograph -->
+
                 <% if (user.profileImage) { %>
 
                     <form action="/profile/image?_method=DELETE" method="POST" class="remove-profile-form"
                         onsubmit="return confirm('Are you sure you want to remove your profile picture?');">
+
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                         <button type="submit" class="remove-profile-button">
@@ -85,7 +155,14 @@
                     <% } %>
 
             </section>
+
         </main>
+
+<!-- Footer -->
+
+<footer class="site-footer">
+    <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+</footer>
 
 </body>
 

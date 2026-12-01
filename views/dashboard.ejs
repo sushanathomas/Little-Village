@@ -5,201 +5,306 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Little Village 🧸 | My Dashboard</title>
+
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 
 <body>
 
     <%- include('partials/header') %>
 
-        <main>
-            <section class="dashboard">
+        <main class="dashboard">
 
-                <!-- Personalized welcome message -->
-                <h2>Welcome back, <%= user.userName %>!</h2>
+            <!-- User profile and welcome section -->
 
-                <p>View and manage your contributions to Little Village.</p>
+            <section class="profile-container">
 
-                <!-- User profile information -->
-                <div class="profile-container">
+                <div class="profile-picture">
 
-                    <div class="profile-picture">
+                    <% if (user.profileImage) { %>
 
-                        <% if (user.profileImage) { %>
+                        <img src="<%= user.profileImage %>" alt="Profile picture" class="profile-image">
 
-                            <img src="<%= user.profileImage %>" alt="Profile picture" class="profile-image">
+                        <% } else { %>
 
-                            <% } else { %>
+                            <span>
+                                <%= user.userName.charAt(0).toUpperCase() %>
+                            </span>
 
-                                <span>
-                                    <%= user.userName.charAt(0).toUpperCase() %>
-                                </span>
-
-                                <% } %>
-
-                    </div>
-
-                    <div class="profile-information">
-
-                        <h3>
-                            <%= user.userName %>
-                        </h3>
-
-                        <p>Community Member</p>
-
-                        <p>Email: <%= user.email %>
-                        </p>
-
-                        <p>
-                            Neighborhood:
-                            <%= user.location || 'Not provided' %>
-                        </p>
-
-                        <p>
-                            About Me:
-                            <%= user.bio || 'No biography added yet.' %>
-                        </p>
-
-                        <p>
-                            Member Since:
-                            <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long' , year: 'numeric'
-                                }) %>
-                        </p>
-
-                        <a href="/profile/edit">Edit Profile</a>
-
-                    </div>
+                            <% } %>
 
                 </div>
 
-                <!-- Donation statistics -->
-                <div class="dashboard-stats">
+                <div class="profile-information">
 
-                    <div class="stat-card">
-                        <h3>Total Donations</h3>
-                        <p>
-                            <%= donations.length %>
-                        </p>
-                    </div>
+                    <p class="dashboard-label">Your Little Village</p>
 
-                    <div class="stat-card">
-                        <h3>Available</h3>
-                        <p>
-                            <%= donations.filter(donation=> donation.status === 'Available').length %>
-                        </p>
-                    </div>
+                    <h2>Welcome back, <%= user.userName %>!</h2>
 
-                    <div class="stat-card">
-                        <h3>Reserved</h3>
-                        <p>
-                            <%= donations.filter(donation=> donation.status === 'Reserved').length %>
-                        </p>
-                    </div>
+                    <p>Community Member</p>
 
-                    <div class="stat-card">
-                        <h3>Claimed</h3>
-                        <p>
-                            <%= donations.filter(donation=> donation.status === 'Claimed').length %>
-                        </p>
-                    </div>
+                    <p>
+                        <strong>Email:</strong>
+                        <%= user.email %>
+                    </p>
+
+                    <p>
+                        <strong>Neighborhood:</strong>
+                        <%= user.location || 'Not provided' %>
+                    </p>
+
+                    <p>
+                        <strong>About Me:</strong>
+                        <%= user.bio || 'No biography added yet.' %>
+                    </p>
+
+                    <p>
+                        <strong>Member Since:</strong>
+                        <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long' , year: 'numeric' }) %>
+                    </p>
 
                 </div>
 
-                <!-- User's donations -->
-                <h2>My Donations</h2>
+                <div class="profile-actions">
 
-                <a href="/donate">Donate an Item</a>
+                    <a href="/profile/edit" class="edit-profile-button">
+                        Edit Profile
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Donation statistics -->
+
+            <section class="dashboard-stats" aria-label="Donation statistics">
+
+                <div class="stat-card">
+
+                    <p>
+                        <%= donations.length %>
+                    </p>
+
+                    <h3>Total Donations</h3>
+
+                </div>
+
+                <div class="stat-card available-stat">
+
+                    <p>
+                        <%= donations.filter(donation=>
+                            donation.status === 'Available').length %>
+                    </p>
+
+                    <h3>Available</h3>
+
+                </div>
+
+                <div class="stat-card reserved-stat">
+
+                    <p>
+                        <%= donations.filter(donation=>
+                            donation.status === 'Reserved').length %>
+                    </p>
+
+                    <h3>Reserved</h3>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>
+                        <%= donations.filter(donation=>
+                            donation.status === 'Claimed').length %>
+                    </p>
+
+                    <h3>Claimed</h3>
+
+                </div>
+
+            </section>
+
+
+            <!-- User's donations -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>My Donations</h2>
+
+                        <p>View and manage your contributions to our community.</p>
+
+                    </div>
+
+                    <a href="/donate" class="dashboard-primary">
+                        + Donate an Item
+                    </a>
+
+                </div>
 
                 <% if (donations.length===0) { %>
 
-                    <p>You haven't donated any items yet.</p>
-                    <p>Make your first contribution to our community!</p>
+                    <div class="dashboard-empty">
 
-                    <% } %>
+                        <span aria-hidden="true">🧸</span>
 
-                        <div class="items-container">
+                        <h3>No Donations Yet</h3>
+
+                        <p>Make your first contribution to our community!</p>
+
+                        <a href="/donate" class="dashboard-primary">
+                            Donate an Item
+                        </a>
+
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="dashboard-donations">
 
                             <% donations.forEach(donation=> { %>
 
-                                <article class="item-card">
+                                <article class="dashboard-donation-card">
+
+                                    <!-- Donation photograph -->
 
                                     <% if (donation.image) { %>
 
                                         <img src="<%= donation.image %>" alt="<%= donation.title %>"
-                                            class="donation-image" loading="lazy">
+                                            class="dashboard-donation-image" loading="lazy">
 
-                                        <% } %>
+                                        <% } else { %>
 
-                                            <h3>
-                                                <%= donation.title %>
-                                            </h3>
+                                            <div class="dashboard-image-placeholder">
 
-                                            <p>Description: <%= donation.description %>
-                                            </p>
-                                            <p>Category: <%= donation.category %>
-                                            </p>
+                                                <span aria-hidden="true">🧸</span>
 
-                                            <p>Age Range: <%= donation.ageRange || 'Not Specified' %>
-                                            </p>
+                                                <p>No photograph available</p>
 
-                                            <p>Condition: <%= donation.condition %>
-                                            </p>
-                                            <p>Location: <%= donation.location %>
-                                            </p>
-                                            <p>ZIP Code: <%= donation.zipCode %>
-                                            </p>
+                                            </div>
 
-                                            <p>
-                                                Availability:
-                                                <%= donation.status || (donation.available ? 'Available' : 'Claimed' )
-                                                    %>
-                                            </p>
+                                            <% } %>
 
-                                            <!-- Donation management actions -->
-                                            <div class="donation-actions">
+                                                <div class="dashboard-card-content">
 
-                                                <a href="/donations/<%= donation._id %>/edit">
-                                                    Edit Donation
-                                                </a>
+                                                    <!-- Donation status -->
 
-                                                <!-- Manually claim available donations -->
-                                                <% if (donation.available && donation.status==='Available' &&
-                                                    !donation.acceptedRequest) { %>
+                                                    <span class="status-badge <%= (
+                                    donation.status ||
+                                    (donation.available ? 'Available' : 'Claimed')
+                                ).toLowerCase() %>">
 
-                                                    <form action="/donations/<%= donation._id %>/claim?_method=PUT"
-                                                        method="POST"
-                                                        onsubmit="return confirm('Mark this donation as claimed?');">
-                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                        <%= donation.status || (donation.available ? 'Available'
+                                                            : 'Claimed' ) %>
 
-                                                        <button type="submit">
-                                                            Mark as Claimed
-                                                        </button>
+                                                    </span>
 
-                                                    </form>
+                                                    <h3>
+                                                        <%= donation.title %>
+                                                    </h3>
 
-                                                    <% } %>
+                                                    <p class="dashboard-description">
+                                                        <%= donation.description %>
+                                                    </p>
 
-                                                        <!-- Prevent deletion of reserved donations -->
-                                                        <% if (donation.status !=='Reserved' ) { %>
+                                                    <div class="dashboard-item-information">
 
-                                                            <form action="/donations/<%= donation._id %>?_method=DELETE"
+                                                        <p>
+                                                            <strong>Category:</strong>
+                                                            <%= donation.category %>
+                                                        </p>
+
+                                                        <p>
+                                                            <strong>Age Range:</strong>
+                                                            <%= donation.ageRange || 'Not Specified' %>
+                                                        </p>
+
+                                                        <p>
+                                                            <strong>Condition:</strong>
+                                                            <%= donation.condition %>
+                                                        </p>
+
+                                                        <p>
+                                                            <strong>Location:</strong>
+                                                            <%= donation.location %>,
+                                                                <%= donation.zipCode %>
+                                                        </p>
+
+                                                    </div>
+
+
+                                                    <!-- Donation management actions -->
+
+                                                    <div class="donation-actions">
+
+                                                        <a href="/donations/<%= donation._id %>"
+                                                            class="dashboard-secondary">
+                                                            View Donation
+                                                        </a>
+
+                                                        <a href="/donations/<%= donation._id %>/edit"
+                                                            class="dashboard-primary">
+                                                            Edit Donation
+                                                        </a>
+
+
+                                                        <!-- Manually claim available donations -->
+
+                                                        <% if (donation.available && donation.status==='Available' &&
+                                                            !donation.acceptedRequest) { %>
+
+                                                            <form
+                                                                action="/donations/<%= donation._id %>/claim?_method=PUT"
                                                                 method="POST"
-                                                                onsubmit="return confirm('Delete this donation and its associated comments and requests?');">
-                                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                                onsubmit="return confirm('Mark this donation as claimed?');">
 
-                                                                <button type="submit">
-                                                                    Delete Donation
+                                                                <input type="hidden" name="_csrf"
+                                                                    value="<%= csrfToken %>">
+
+                                                                <button type="submit" class="dashboard-olive">
+                                                                    Mark as Claimed
                                                                 </button>
 
                                                             </form>
 
-                                                            <% } else { %>
+                                                            <% } %>
 
-                                                                <p>This donation has an active reservation.</p>
 
-                                                                <% } %>
+                                                                <!-- Prevent deletion of reserved donations -->
 
-                                            </div>
+                                                                <% if (donation.status !=='Reserved' ) { %>
+
+                                                                    <form
+                                                                        action="/donations/<%= donation._id %>?_method=DELETE"
+                                                                        method="POST"
+                                                                        onsubmit="return confirm('Delete this donation and its associated comments and requests?');">
+
+                                                                        <input type="hidden" name="_csrf"
+                                                                            value="<%= csrfToken %>">
+
+                                                                        <button type="submit" class="dashboard-danger">
+                                                                            Delete Donation
+                                                                        </button>
+
+                                                                    </form>
+
+                                                                    <% } else { %>
+
+                                                                        <p class="reservation-note">
+                                                                            This donation has an active reservation.
+                                                                        </p>
+
+                                                                        <% } %>
+
+                                                    </div>
+
+                                                </div>
 
                                 </article>
 
@@ -207,231 +312,320 @@
 
                         </div>
 
-                        <!-- Incoming donation requests -->
-                        <section class="incoming-requests">
+                        <% } %>
 
-                            <h2>Incoming Requests</h2>
+            </section>
 
-                            <p>View requests submitted for your donations.</p>
 
-                            <% if (incomingRequests.length===0) { %>
+            <!-- Incoming donation requests -->
 
-                                <p>You haven't received any donation requests yet.</p>
+            <section class="dashboard-section incoming-requests">
 
-                                <% } %>
+                <div class="section-heading">
 
-                                    <div class="requests-container">
+                    <div>
 
-                                        <% incomingRequests.forEach(request=> { %>
+                        <h2>Incoming Requests</h2>
 
-                                            <article class="request-card">
+                        <p>View requests submitted for your donations.</p>
+
+                    </div>
+
+                    <span class="request-count">
+                        <%= incomingRequests.length %> Requests
+                    </span>
+
+                </div>
+
+                <% if (incomingRequests.length===0) { %>
+
+                    <div class="dashboard-empty">
+
+                        <span aria-hidden="true">🤝</span>
+
+                        <h3>No Incoming Requests</h3>
+
+                        <p>You haven't received any donation requests yet.</p>
+
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="requests-container">
+
+                            <% incomingRequests.forEach(request=> { %>
+
+                                <article class="request-card">
+
+                                    <div class="request-card-heading">
+
+                                        <h3>
+                                            <%= request.donation ? request.donation.title : 'Donation unavailable' %>
+                                        </h3>
+
+                                        <span class="status-badge <%= request.status.toLowerCase() %>">
+                                            <%= request.status %>
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- Requester information -->
+
+                                    <div class="requester-information">
+
+                                        <% if (request.requester && request.requester.profileImage) { %>
+
+                                            <img src="<%= request.requester.profileImage %>"
+                                                alt="Requester's profile picture" class="requester-profile-image">
+
+                                            <% } else { %>
+
+                                                <span class="requester-initial">
+
+                                                    <%= request.requester ?
+                                                        request.requester.userName.charAt(0).toUpperCase() : 'C' %>
+
+                                                </span>
+
+                                                <% } %>
+
+                                                    <div>
+
+                                                        <p class="request-label">Requested by</p>
+
+                                                        <p>
+                                                            <strong>
+                                                                <%= request.requester ? request.requester.userName
+                                                                    : 'Community Member' %>
+                                                            </strong>
+                                                        </p>
+
+                                                    </div>
+
+                                    </div>
+
+                                    <p class="request-date">
+
+                                        Requested on
+                                        <%= new Date(request.createdAt) .toLocaleDateString('en-US') %>
+
+                                    </p>
+
+                                    <% if (request.donation) { %>
+
+                                        <a href="/donations/<%= request.donation._id %>" class="dashboard-secondary">
+                                            View Donation
+                                        </a>
+
+
+                                        <!-- Pending request actions -->
+
+                                        <% if (request.status==='Pending' && request.donation.status==='Available' &&
+                                            request.requester) { %>
+
+                                            <div class="request-actions">
+
+                                                <form action="/requests/<%= request._id %>/accept?_method=PUT"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Accept this request and reserve the donation?');">
+
+                                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                                    <button type="submit" class="dashboard-olive">
+                                                        Accept Request
+                                                    </button>
+
+                                                </form>
+
+                                                <form action="/requests/<%= request._id %>/decline?_method=PUT"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Decline this donation request?');">
+
+                                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                                    <button type="submit" class="dashboard-danger">
+                                                        Decline Request
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                            <% } %>
+
+
+                                                <!-- Complete an accepted donation -->
+
+                                                <% if (request.status==='Accepted' &&
+                                                    request.donation.status==='Reserved' ) { %>
+
+                                                    <form action="/requests/<%= request._id %>/complete?_method=PUT"
+                                                        method="POST" class="handoff-form"
+                                                        onsubmit="return confirm('Confirm that this donation has been received?');">
+
+                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                                        <button type="submit" class="dashboard-olive">
+                                                            Complete Handoff
+                                                        </button>
+
+                                                    </form>
+
+                                                    <% } %>
+
+                                                        <% } %>
+
+
+                                                            <!-- Private pickup coordination -->
+
+                                                            <%- include('partials/pickupForm', { request }) %>
+
+                                </article>
+
+                                <% }); %>
+
+                        </div>
+
+                        <% } %>
+
+            </section>
+
+
+            <!-- Outgoing donation requests -->
+
+            <section class="dashboard-section outgoing-requests">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>My Requests</h2>
+
+                        <p>Track the donations you have requested.</p>
+
+                    </div>
+
+                    <span class="request-count">
+                        <%= outgoingRequests.length %> Requests
+                    </span>
+
+                </div>
+
+                <% if (outgoingRequests.length===0) { %>
+
+                    <div class="dashboard-empty">
+
+                        <span aria-hidden="true">💛</span>
+
+                        <h3>No Requests Yet</h3>
+
+                        <p>You haven't requested any donations yet.</p>
+
+                        <a href="/browse" class="dashboard-primary">
+                            Browse Available Donations
+                        </a>
+
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="requests-container">
+
+                            <% outgoingRequests.forEach(request=> { %>
+
+                                <article class="request-card">
+
+                                    <% if (request.donation && request.donation.image) { %>
+
+                                        <img src="<%= request.donation.image %>" alt="<%= request.donation.title %>"
+                                            class="request-donation-image" loading="lazy">
+
+                                        <% } %>
+
+                                            <div class="request-card-heading">
 
                                                 <h3>
                                                     <%= request.donation ? request.donation.title
-                                                        : 'Donation unavailable' %>
+                                                        : 'Donation no longer available' %>
                                                 </h3>
 
-                                                <div class="requester-information">
-
-                                                    <% if (request.requester && request.requester.profileImage) { %>
-
-                                                        <img src="<%= request.requester.profileImage %>"
-                                                            alt="Requester's profile picture"
-                                                            class="requester-profile-image">
-
-                                                        <% } %>
-
-                                                            <p>
-                                                                <strong>Requested by:</strong>
-                                                                <%= request.requester ? request.requester.userName
-                                                                    : 'Community Member' %>
-                                                            </p>
-
-                                                </div>
-
-                                                <p>
-                                                    <strong>Status:</strong>
+                                                <span class="status-badge <%= request.status.toLowerCase() %>">
                                                     <%= request.status %>
-                                                </p>
+                                                </span>
+
+                                            </div>
+
+                                            <% if (request.donation) { %>
 
                                                 <p>
-                                                    <strong>Date requested:</strong>
-                                                    <%= new Date(request.createdAt).toLocaleDateString('en-US') %>
+                                                    <strong>Location:</strong>
+                                                    <%= request.donation.location %>
                                                 </p>
 
-                                                <% if (request.donation) { %>
+                                                <% } %>
 
-                                                    <a href="/donations/<%= request.donation._id %>">
-                                                        View Donation
-                                                    </a>
+                                                    <p class="request-date">
 
-                                                    <!-- Pending request actions -->
-                                                    <% if (request.status==='Pending' &&
-                                                        request.donation.status==='Available' && request.requester) { %>
+                                                        Requested on
+                                                        <%= new Date(request.createdAt) .toLocaleDateString('en-US') %>
 
-                                                        <div class="request-actions">
+                                                    </p>
 
-                                                            <form
-                                                                action="/requests/<%= request._id %>/accept?_method=PUT"
-                                                                method="POST"
-                                                                onsubmit="return confirm('Accept this request and reserve the donation?');">
-                                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                    <% if (request.donation) { %>
 
-                                                                <button type="submit" class="accept-request-button">
-                                                                    Accept Request
-                                                                </button>
-
-                                                            </form>
-
-                                                            <form
-                                                                action="/requests/<%= request._id %>/decline?_method=PUT"
-                                                                method="POST"
-                                                                onsubmit="return confirm('Decline this donation request?');">
-                                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-
-                                                                <button type="submit" class="decline-request-button">
-                                                                    Decline Request
-                                                                </button>
-
-                                                            </form>
-
-                                                        </div>
+                                                        <a href="/donations/<%= request.donation._id %>"
+                                                            class="dashboard-secondary">
+                                                            View Donation
+                                                        </a>
 
                                                         <% } %>
 
-                                                            <!-- Complete an accepted donation -->
-                                                            <% if (request.status==='Accepted' &&
-                                                                request.donation.status==='Reserved' ) { %>
 
-                                                                <form
-                                                                    action="/requests/<%= request._id %>/complete?_method=PUT"
-                                                                    method="POST"
-                                                                    onsubmit="return confirm('Confirm that this donation has been received?');">
-                                                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                            <!-- Private pickup instructions for recipient -->
 
-                                                                    <button type="submit"
-                                                                        class="complete-request-button">
-                                                                        Complete Handoff
-                                                                    </button>
+                                                            <%- include('partials/pickupDetails', { request }) %>
 
-                                                                </form>
 
-                                                                <% } %>
+                                                                <!-- Allow recipients to cancel active requests -->
+
+                                                                <% if (request.status==='Pending' ||
+                                                                    request.status==='Accepted' ) { %>
+
+                                                                    <form
+                                                                        action="/requests/<%= request._id %>/cancel?_method=PUT"
+                                                                        method="POST" class="cancel-request-form"
+                                                                        onsubmit="return confirm('Are you sure you want to cancel this request?');">
+
+                                                                        <input type="hidden" name="_csrf"
+                                                                            value="<%= csrfToken %>">
+
+                                                                        <button type="submit" class="dashboard-danger">
+                                                                            Cancel Request
+                                                                        </button>
+
+                                                                    </form>
 
                                                                     <% } %>
 
-                                                                        <!-- Private pickup coordination for the donor -->
-                                                                        <%- include('partials/pickupForm', { request })
-                                                                            %>
+                                </article>
 
-                                            </article>
+                                <% }); %>
 
-                                            <% }); %>
+                        </div>
 
-                                    </div>
-
-                        </section>
-
-                        <!-- Outgoing donation requests -->
-                        <section class="outgoing-requests">
-
-                            <h2>My Requests</h2>
-
-                            <p>Track the donations you have requested.</p>
-
-                            <% if (outgoingRequests.length===0) { %>
-
-                                <p>You haven't requested any donations yet.</p>
-
-                                <a href="/browse">Browse Available Donations</a>
-
-                                <% } %>
-
-                                    <div class="requests-container">
-
-                                        <% outgoingRequests.forEach(request=> { %>
-
-                                            <article class="request-card">
-
-                                                <% if (request.donation) { %>
-
-                                                    <% if (request.donation.image) { %>
-
-                                                        <img src="<%= request.donation.image %>"
-                                                            alt="<%= request.donation.title %>" class="donation-image"
-                                                            loading="lazy">
-
-                                                        <% } %>
-
-                                                            <h3>
-                                                                <%= request.donation.title %>
-                                                            </h3>
-
-                                                            <p>
-                                                                <strong>Location:</strong>
-                                                                <%= request.donation.location %>
-                                                            </p>
-
-                                                            <% } else { %>
-
-                                                                <h3>Donation no longer available</h3>
-
-                                                                <% } %>
-
-                                                                    <p>
-                                                                        <strong>Request Status:</strong>
-                                                                        <%= request.status %>
-                                                                    </p>
-
-                                                                    <p>
-                                                                        <strong>Date requested:</strong>
-                                                                        <%= new
-                                                                            Date(request.createdAt).toLocaleDateString('en-US')
-                                                                            %>
-                                                                    </p>
-
-                                                                    <% if (request.donation) { %>
-
-                                                                        <a
-                                                                            href="/donations/<%= request.donation._id %>">
-                                                                            View Donation
-                                                                        </a>
-
-                                                                        <% } %>
-
-                                                                            <!-- Private pickup instructions for the recipient -->
-                                                                            <%- include('partials/pickupDetails', {
-                                                                                request }) %>
-
-                                                                                <!-- Allow recipients to cancel active requests -->
-                                                                                <% if (request.status==='Pending' ||
-                                                                                    request.status==='Accepted' ) { %>
-
-                                                                                    <form
-                                                                                        action="/requests/<%= request._id %>/cancel?_method=PUT"
-                                                                                        method="POST"
-                                                                                        onsubmit="return confirm('Are you sure you want to cancel this request?');">
-                                                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-
-                                                                                        <button type="submit"
-                                                                                            class="cancel-request-button">
-                                                                                            Cancel Request
-                                                                                        </button>
-
-                                                                                    </form>
-
-                                                                                    <% } %>
-
-                                            </article>
-
-                                            <% }); %>
-
-                                    </div>
-
-                        </section>
+                        <% } %>
 
             </section>
+
         </main>
+
+
+        <!-- Footer -->
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+        </footer>
 
 </body>
 

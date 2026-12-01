@@ -4,114 +4,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village 🧸| Donate</title>
-    <!-- External Link -->
+    <title>Little Village 🧸 | Donate</title>
+
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/donationForms.css">
 </head>
 
 <body>
+
     <%- include('partials/header') %>
 
-        <main>
-            <h2>Donate an Item</h2>
-            <form action="/donate" method="POST" enctype="multipart/form-data">
+        <main class="donation-form-page">
+
+            <!-- Donation introduction -->
+
+            <section class="form-heading">
+
+                <p class="form-label">Give with Love</p>
+
+                <h2>Donate an Item</h2>
+
+                <p>
+                    Give your little one's essentials a second home
+                    and make a difference for another family.
+                </p>
+
+            </section>
+
+
+            <!-- Create a new donation -->
+
+            <form action="/donate" method="POST" enctype="multipart/form-data" class="donation-form">
+
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <!-- Donation fields go here -->
-                <label for="title">Item title*</label>
-                <input type="text" id="title" name="title" placeholder="e.g Baby stroller" required>
 
-                <label for="description">Description*</label>
-                <textarea name="description" id="description" rows="4"
-                    placeholder="Tell us a little about your donated item..." required></textarea>
+                <h3>Item Information</h3>
 
-                <label for="category">Category *</label>
-                <select name="category" id="category" required>
-                    <option value="" disabled selected>Select a category</option>
-                    <option value="Books">Books</option>
-                    <option value="Baby Clothing">Baby Clothing</option>
-                    <option value="Baby gear">Baby Gear</option>
-                    <option value="Bath & Hygiene">Bath & Hygiene</option>
-                    <option value="Diapers & Wipes">Diapers & Wipes</option>
-                    <option value="Feeding Essentials">Feeding Essentials</option>
-                    <option value="Maternity & Postpartum">Maternity & Postpartum</option>
-                    <option value="Sleep Essentials">Sleep Essentials</option>
-                    <option value="Toys & Development">Toys & Development</option>
-                    <option value="Other Essentials">Other Essentials</option>
-                </select>
-
-                <!-- Age range selection -->
-                <label for="ageRange">Age Range</label>
-                
-                <select id="ageRange" name="ageRange" required>
-                
-                    <option value="" disabled selected>
-                        Select an age range
-                    </option>
-                
-                    <option value="0-3 Months">0-3 Months</option>
-                    <option value="3-6 Months">3-6 Months</option>
-                    <option value="6-12 Months">6-12 Months</option>
-                    <option value="12-24 Months">12-24 Months</option>
-                    <option value="24-36 Months">24-36 Months</option>
-                    <option value="All Ages">All Ages</option>
-                    <option value="Not Specified">Not Specified</option>
-                
-                </select>
+                <p class="required-note">Fields marked with * are required.</p>
 
 
-                <label for="condition">Condition*</label>
-                <select name="condition" id="condition" required>
-                    <option value="" disabled selected>Select a condition</option>
-                    <option value="New">New</option>
-                    <option value="Like new">Like new</option>
-                    <option value="Good">Good</option>
-                    <option value="Fair">Fair</option>
-                </select>
+                <!-- Item title -->
 
-                <label for="location">Pickup neighborhood*</label>
-                <select name="location" id="location" required>
-                    <option value="" disabled selected>Select a neighborhood</option>
-                    <option value="Boston">Boston </option>
-                    <option value="Roslindale">Roslindale</option>
-                    <option value="Roxbury">Roxbury</option>
-                    <option value="Dorchester">Dorchester</option>
-                    <option value="Mattapan">Mattapan</option>
-                    <option value="Downtown-Boston">Downtown-Boston</option>
-                    <option value="Charlestown">Charlestown</option>
-                    <option value="Hyde Park">Hyde Park</option>
-                    <option value="Jamaica Plain">Jamaica Plain</option>
-                    <option value="Brighton">Brighton</option>
-                    <option value="AllstonA">Allston</option>
-                    <option value="Mission Hill">Mission Hill</option>
-                    <option value="South Boston">South Boston</option>
-                    <option value="East Boston">East Boston</option>
-                    <option value="West End">West End</option>
-                    <option value="Chinatown">Chinatown</option>
-                    <option value="North End">North End</option>
-                    <option value="West End">West End</option>
-                    <option value="Fenway">Fenway</option>
-                    <option value="Back Bay">Back Bay</option>
-                    <option value="Beacon Hill">Beacon Hill</option>
-                    <option value="Kenmore">Kenmore</option>
-                    <option value="Central Boston">Central Boston</option>
-                </select>
+                <div class="form-group">
 
-                <label for="zipCode">ZIP code*</label>
-                <input type="text" id="zipCode" name="zipCode" placeholder="e.g 02124" pattern="[0-9]{5}"
-                    inputmode="numeric" maxlength="5" required>
+                    <label for="title">Item Title *</label>
 
-                <!-- Upload a donation picture -->
-                <label for="image">Donation Picture</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. Baby stroller" maxlength="100"
+                        required>
 
-                <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp">
+                </div>
 
-                <p>Accepted formats: JPEG, PNG and WebP. Maximum size: 10 MB.</p>
 
-                <button type="submit">Submit</button>
+                <!-- Item description -->
 
-                <!-- <label for="submit-button">Submit button</label> -->
+                <div class="form-group">
+
+                    <label for="description">Description *</label>
+
+                    <textarea name="description" id="description" rows="4" maxlength="1000"
+                        placeholder="Tell us a little about your donated item..." required></textarea>
+
+                    <p class="field-help">Maximum 1,000 characters.</p>
+
+                </div>
+
+
+                <!-- Category and age range -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="category">Category *</label>
+
+                        <select name="category" id="category" required>
+
+                            <option value="" disabled selected>
+                                Select a category
+                            </option>
+
+                            <option value="Books">Books</option>
+                            <option value="Baby Clothing">Baby Clothing</option>
+                            <option value="Baby gear">Baby Gear</option>
+                            <option value="Bath & Hygiene">Bath &amp; Hygiene</option>
+                            <option value="Diapers & Wipes">Diapers &amp; Wipes</option>
+                            <option value="Feeding Essentials">Feeding Essentials</option>
+                            <option value="Maternity & Postpartum">Maternity &amp; Postpartum</option>
+                            <option value="Sleep Essentials">Sleep Essentials</option>
+                            <option value="Toys & Development">Toys &amp; Development</option>
+                            <option value="Other Essentials">Other Essentials</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="ageRange">Age Range *</label>
+
+                        <select name="ageRange" id="ageRange" required>
+
+                            <option value="" disabled selected>
+                                Select an age range
+                            </option>
+
+                            <option value="0-3 Months">0-3 Months</option>
+                            <option value="3-6 Months">3-6 Months</option>
+                            <option value="6-12 Months">6-12 Months</option>
+                            <option value="12-24 Months">12-24 Months</option>
+                            <option value="24-36 Months">24-36 Months</option>
+                            <option value="All Ages">All Ages</option>
+                            <option value="Not Specified">Not Specified</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Item condition -->
+
+                <div class="form-group">
+
+                    <label for="condition">Condition *</label>
+
+                    <select name="condition" id="condition" required>
+
+                        <option value="" disabled selected>
+                            Select a condition
+                        </option>
+
+                        <option value="New">New</option>
+                        <option value="Like new">Like new</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Pickup information -->
+
+                <div class="form-section">
+
+                    <h3>Pickup Information</h3>
+
+                    <p class="section-help">
+                        Let families know the general area where
+                        your item can be collected.
+                    </p>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Pickup Neighborhood *
+                            </label>
+
+                            <select name="location" id="location" required>
+
+                                <option value="" disabled selected>
+                                    Select a neighborhood
+                                </option>
+
+                                <option value="Boston">Boston</option>
+                                <option value="Roslindale">Roslindale</option>
+                                <option value="Roxbury">Roxbury</option>
+                                <option value="Dorchester">Dorchester</option>
+                                <option value="Mattapan">Mattapan</option>
+                                <option value="Downtown">Downtown</option>
+                                <option value="Charlestown">Charlestown</option>
+                                <option value="West Roxbury">West Roxbury</option>
+                                <option value="Hyde Park">Hyde Park</option>
+                                <option value="Jamaica Plain">Jamaica Plain</option>
+                                <option value="Brighton">Brighton</option>
+                                <option value="Allston">Allston</option>
+                                <option value="Mission Hill">Mission Hill</option>
+                                <option value="South Boston">South Boston</option>
+                                <option value="East Boston">East Boston</option>
+                                <option value="Chinatown">Chinatown</option>
+                                <option value="North End">North End</option>
+                                <option value="West End">West End</option>
+                                <option value="Fenway">Fenway</option>
+                                <option value="Back Bay">Back Bay</option>
+                                <option value="Beacon Hill">Beacon Hill</option>
+                                <option value="Kenmore">Kenmore</option>
+                                <option value="Central Boston">Central Boston</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="zipCode">ZIP Code *</label>
+
+                            <input type="text" id="zipCode" name="zipCode" placeholder="e.g. 02124" pattern="[0-9]{5}"
+                                inputmode="numeric" maxlength="5" required>
+
+                        </div>
+
+                    </div>
+
+                    <p class="field-help">
+                        Please do not include your personal address.
+                        Pickup details can be shared privately after
+                        accepting a request.
+                    </p>
+
+                </div>
+
+
+                <!-- Donation photograph -->
+
+                <div class="form-section">
+
+                    <h3>Donation Photograph</h3>
+
+                    <p class="section-help">
+                        Help families see the actual item you are donating.
+                    </p>
+
+                    <div class="upload-area">
+
+                        <span class="upload-icon" aria-hidden="true">📷</span>
+
+                        <label for="image">Upload a Photograph (Optional)</label>
+
+                        <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp">
+
+                        <p class="field-help">
+                            Accepted formats: JPEG, PNG and WebP.
+                            Maximum size: 10 MB.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Donation actions -->
+
+                <div class="form-actions">
+
+                    <button type="submit" class="form-submit">
+                        Donate Item
+                    </button>
+
+                    <a href="/dashboard" class="form-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
             </form>
+
         </main>
+
+
+        <!-- Footer -->
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+        </footer>
 
 </body>
 

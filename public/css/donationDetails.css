@@ -1,0 +1,504 @@
+/* ===================================
+   LITTLE VILLAGE - DONATION DETAILS
+=================================== */
+
+/* Page container */
+
+.donation-details-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 60px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Donation layout */
+
+.donation-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+
+/* Donation photograph */
+
+.donation-details-image {
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.donation-details-image img {
+    display: block;
+    width: 100%;
+    height: 480px;
+    object-fit: contain;
+}
+
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 480px;
+    background-color: #D8C7B5;
+}
+
+.image-placeholder span {
+    font-size: 64px;
+}
+
+.image-placeholder p {
+    font-size: 14px;
+}
+
+
+/* Donation information */
+
+.donation-details-info {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.donation-details-info h2 {
+    font-size: 42px;
+    font-weight: 500;
+    margin: 15px 0 10px;
+}
+
+.donation-price {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.donation-information {
+    border-top: 1px solid #D8C7B5;
+    border-bottom: 1px solid #D8C7B5;
+    padding: 15px 0;
+}
+
+.donation-information p {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.donation-information strong {
+    font-weight: 600;
+}
+
+
+/* Donation availability */
+
+.donation-status {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.donation-status.available {
+    background-color: #A4AC86;
+    color: #293B2C;
+}
+
+.donation-status.reserved {
+    background-color: #D8C7B5;
+    color: #40271F;
+}
+
+.donation-status.claimed {
+    background-color: #B67C58;
+    color: #26170F;
+}
+
+
+/* Donation request actions */
+
+.donation-request {
+    margin-top: 25px;
+}
+
+.donation-request form {
+    margin: 0;
+}
+
+.request-button {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    background-color: #40271F;
+    color: #FAFBE8;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+}
+
+.request-button:hover {
+    background-color: #5C3D30;
+}
+
+.request-help {
+    font-size: 13px;
+    color: #75665B;
+    text-align: center;
+    margin: 12px 0 0;
+}
+
+.request-notice {
+    padding: 15px 20px;
+    background-color: #D8C7B5;
+    border-radius: 10px;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* Donation description */
+
+.donation-description {
+    margin-top: 40px;
+    padding: 30px;
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+}
+
+.donation-description h3 {
+    font-size: 28px;
+    margin: 0 0 15px;
+}
+
+.donation-description p {
+    margin: 0;
+    color: #75665B;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+
+/* ===================================
+   COMMUNITY COMMENTS
+=================================== */
+
+.comments-section {
+    margin-top: 30px;
+    padding: 30px;
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+}
+
+.comments-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.comments-heading h3 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.comment-count {
+    color: #75665B;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* Comment form */
+
+.comment-form {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #D8C7B5;
+}
+
+.comment-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.comment-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    background-color: #FAFBE8;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.comment-help {
+    color: #75665B;
+    font-size: 12px;
+    margin: 8px 0 15px;
+}
+
+.comment-form button {
+    padding: 12px 25px;
+    background-color: #40271F;
+    color: #FAFBE8;
+    border: none;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+.comment-form button:hover {
+    background-color: #5C3D30;
+}
+
+
+/* Guest comment message */
+
+.comment-login {
+    background-color: #FAFBE8;
+    padding: 15px 20px;
+    border: 1px solid #D8C7B5;
+    border-radius: 10px;
+}
+
+.comment-login p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.comment-login a {
+    font-weight: 600;
+}
+
+
+/* Comment cards */
+
+.comments-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.comment-card {
+    background-color: #FAFBE8;
+    border: 1px solid #D8C7B5;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-wrap: break-word;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Comment profile photograph */
+
+.comment-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background-color: #D8C7B5;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.comment-avatar span {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.comment-profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Comment author */
+
+.comment-author {
+    min-width: 0;
+}
+
+.comment-author strong {
+    font-size: 15px;
+}
+
+.comment-date {
+    color: #75665B;
+    font-size: 12px;
+    margin: 3px 0 0;
+}
+
+.donor-label {
+    display: inline-block;
+    background-color: #A4AC86;
+    color: #293B2C;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+
+/* Comment message */
+
+.comment-text {
+    font-size: 15px;
+    margin: 15px 0;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+
+/* Delete comment button */
+
+.delete-comment-button {
+    padding: 7px 14px;
+    background-color: transparent;
+    color: #8B3E35;
+    border: 1px solid #8B3E35;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.delete-comment-button:hover {
+    background-color: #8B3E35;
+    color: #FFFFFF;
+}
+
+
+/* Empty comments */
+
+.empty-comments {
+    padding: 25px 15px;
+    text-align: center;
+    color: #75665B;
+}
+
+.empty-comments p {
+    margin: 5px 0;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+/* Tablets */
+
+@media screen and (max-width: 1024px) {
+
+    .donation-details {
+        gap: 25px;
+    }
+
+    .donation-details-image img,
+    .image-placeholder {
+        height: 400px;
+    }
+
+    .donation-details-info h2 {
+        font-size: 36px;
+    }
+}
+
+
+/* Small tablets */
+
+@media screen and (max-width: 768px) {
+
+    .donation-details-container {
+        padding: 30px 20px 40px;
+    }
+
+    .donation-details {
+        grid-template-columns: 1fr;
+    }
+
+    .donation-details-image img,
+    .image-placeholder {
+        height: 350px;
+    }
+
+    .donation-details-info h2 {
+        font-size: 34px;
+    }
+
+    .donation-description,
+    .comments-section {
+        padding: 24px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media screen and (max-width: 480px) {
+
+    .donation-details-container {
+        padding: 25px 15px 35px;
+    }
+
+    .donation-details-image img,
+    .image-placeholder {
+        height: 280px;
+    }
+
+    .donation-details-info h2 {
+        font-size: 30px;
+    }
+
+    .donation-description,
+    .comments-section {
+        padding: 18px;
+        margin-top: 25px;
+    }
+
+    .donation-description h3,
+    .comments-heading h3 {
+        font-size: 24px;
+    }
+
+    .comment-card {
+        padding: 15px;
+    }
+
+    .comment-form button {
+        width: 100%;
+    }
+
+    .comment-avatar {
+        width: 40px;
+        height: 40px;
+    }
+}

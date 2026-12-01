@@ -4,10 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>
-        <%= donation.title %> 🧸| Little Village
+        <%= donation.title %> 🧸 | Little Village
     </title>
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/donationDetails.css">
 </head>
 
 <body>
@@ -22,234 +25,322 @@
 
             <section class="donation-details">
 
-                <!-- Donation image -->
+                <!-- Donation photograph -->
+
                 <div class="donation-details-image">
+
                     <% if (donation.image) { %>
+
                         <img src="<%= donation.image %>" alt="<%= donation.title %>">
+
                         <% } else { %>
+
                             <div class="image-placeholder">
-                                <p>No image available</p>
+                                <span aria-hidden="true">🧸</span>
+                                <p>No photograph available</p>
                             </div>
+
                             <% } %>
+
                 </div>
 
+
                 <!-- Donation information -->
+
                 <div class="donation-details-info">
 
-                    <h2>
-                        <%= donation.title %>
-                    </h2>
+                    <% const status=donation.status || (donation.available ? 'Available' : 'Claimed' ); %>
 
-                    <p class="donation-price">FREE</p>
+                        <span class="donation-status <%= status.toLowerCase() %>">
+                            <%= status %>
+                        </span>
 
-                    <p class="donation-status">
-                    <%= donation.status || (donation.available ? 'Available' : 'Claimed' ) %>
-                    </p>
+                        <h2>
+                            <%= donation.title %>
+                        </h2>
 
-                    <p>
-                        <strong>Category:</strong>
-                        <%= donation.category %>
-                    </p>
+                        <p class="donation-price">FREE</p>
 
-                    <p>
-                        <strong>Age Range:</strong>
-                        <%= donation.ageRange || 'Not Specified' %>
-                    </p>
-                    <p>
-                        <strong>Condition:</strong>
-                        <%= donation.condition %>
-                    </p>
+                        <div class="donation-information">
 
-                    <p>
-                        <strong>Location:</strong>
-                        <%= donation.location %>
-                    </p>
+                            <p>
+                                <strong>Category:</strong>
+                                <%= donation.category %>
+                            </p>
 
-                    <p>
-                        <strong>ZIP Code:</strong>
-                        <%= donation.zipCode %>
-                    </p>
+                            <p>
+                                <strong>Age Range:</strong>
+                                <%= donation.ageRange || 'Not Specified' %>
+                            </p>
 
-                    <p>
-                        <strong>Donated by:</strong>
-                        <%= donation.user ? donation.user.userName : 'Community Member' %>
-                    </p>
+                            <p>
+                                <strong>Condition:</strong>
+                                <%= donation.condition %>
+                            </p>
 
-                    <p>
-                        <strong>Date posted:</strong>
-                        <%= new Date(donation.createdAt).toLocaleDateString('en-US') %>
-                    </p>
+                            <p>
+                                <strong>Location:</strong>
+                                <%= donation.location %>
+                            </p>
+
+                            <p>
+                                <strong>ZIP Code:</strong>
+                                <%= donation.zipCode %>
+                            </p>
+
+                            <p>
+                                <strong>Donated by:</strong>
+                                <%= donation.user ? donation.user.userName : 'Community Member' %>
+                            </p>
+
+                            <p>
+                                <strong>Date posted:</strong>
+                                <%= new Date(donation.createdAt) .toLocaleDateString('en-US') %>
+                            </p>
+
+                        </div>
+
+                        <!-- Donation request actions -->
+
+                        <section class="donation-request">
+
+                            <% if (donation.available && donation.status==='Available' && !donation.acceptedRequest &&
+                                donation.user) { %>
+
+                                <% if (!user) { %>
+
+                                    <p>Please log in to request this item.</p>
+
+                                    <a href="/login" class="request-button">
+                                        Log In to Request
+                                    </a>
+
+                                    <% } else if (user._id.toString()===donation.user._id.toString()) { %>
+
+                                        <p class="request-notice">
+                                            This is your donation.
+                                        </p>
+
+                                        <% } else { %>
+
+                                            <form action="/donations/<%= donation._id %>/requests" method="POST">
+
+                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                                <button type="submit" class="request-button">
+                                                    Request This Item
+                                                </button>
+
+                                            </form>
+
+                                            <p class="request-help">
+                                                Coordinate a pickup once your request
+                                                has been accepted by the donor.
+                                            </p>
+
+                                            <% } %>
+
+                                                <% } else { %>
+
+                                                    <p class="request-notice">
+                                                        This donation is not currently available
+                                                        for requests.
+                                                    </p>
+
+                                                    <% } %>
+
+                        </section>
                 </div>
 
             </section>
 
+
             <!-- Donation description -->
+
             <section class="donation-description">
+
                 <h3>About This Donation</h3>
+
                 <p>
                     <%= donation.description %>
                 </p>
+
             </section>
-            
-            <!-- Donation request actions -->
-            <section class="donation-request">
-            
-                <% if (donation.available && donation.status==='Available' && !donation.acceptedRequest && donation.user) { %>
-            
-                    <% if (!user) { %>
-            
-                        <p>Please log in to request this item.</p>
-            
-                        <a href="/login">Log In</a>
-            
-                        <% } else if (user._id.toString()===donation.user._id.toString()) { %>
-            
-                            <p>This is your donation.</p>
-            
-                            <% } else { %>
-            
-                                <form action="/donations/<%= donation._id %>/requests" method="POST">
-                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            
-                                    <button type="submit" class="request-button">
-                                        Request This Item
-                                    </button>
-            
-                                </form>
-            
-                                <% } %>
-            
-                                    <% } else { %>
-            
-                                        <p>This donation is not currently available for requests.</p>
-            
-                                        <% } %>
-            
-            </section>
+
             <!-- Community comments -->
+
             <section class="comments-section">
-            
-                <h3>Community Questions & Comments</h3>
-            
-                <p>
-                    <%= comments.length %> Comments
-                </p>
-            
+
+                <div class="comments-heading">
+
+                    <h3>Community Questions &amp; Comments</h3>
+
+                    <p class="comment-count">
+                        <%= comments.length %>
+                            <%= comments.length===1 ? 'Comment' : 'Comments' %>
+                    </p>
+
+                </div>
+
                 <!-- Allow authenticated users to post comments -->
+
                 <% if (user) { %>
-            
+
                     <form action="/donations/<%= donation._id %>/comments" method="POST" class="comment-form">
+
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            
-                        <label for="comment">Leave a question or comment</label>
-            
-                        <textarea name="comment" id="comment" placeholder="Write a question or comment..." maxlength="500" rows="4"
-                            required></textarea>
-            
-                        <p>Maximum 500 characters.</p>
-            
-                        <button type="submit">Post Comment</button>
-            
-                    </form>
-            
-                    <% } else { %>
-            
-                        <p>
-                            <a href="/login">Log in</a>
-                            or
-                            <a href="/signup">Sign up</a>
-                            to join the conversation.
+
+                        <label for="comment">
+                            Leave a question or comment
+                        </label>
+
+                        <textarea name="comment" id="comment" placeholder="Write a question or comment..."
+                            maxlength="500" rows="4" required></textarea>
+
+                        <p class="comment-help">
+                            Maximum 500 characters.
+                            Please keep personal contact information private.
                         </p>
-            
+
+                        <button type="submit">
+                            Post Comment
+                        </button>
+
+                    </form>
+
+                    <% } else { %>
+
+                        <div class="comment-login">
+
+                            <p>
+                                <a href="/login">Log in</a>
+                                or
+                                <a href="/signup">sign up</a>
+                                to join the conversation.
+                            </p>
+
+                        </div>
+
                         <% } %>
-            
+
+
                             <!-- Display existing comments -->
+
                             <div class="comments-container">
-            
+
                                 <% if (comments.length===0) { %>
-            
-                                    <p>No comments yet. Be the first to start the conversation!</p>
-            
+
+                                    <div class="empty-comments">
+
+                                        <p>No comments yet.</p>
+
+                                        <p>Be the first to start the conversation!</p>
+
+                                    </div>
+
                                     <% } %>
-            
+
                                         <% comments.forEach(comment=> { %>
-            
+
                                             <article class="comment-card">
-            
+
                                                 <div class="comment-header">
-            
-                                                    <!-- Commenter's profile picture -->
+
+                                                    <!-- Commenter's profile photograph -->
+
                                                     <div class="comment-avatar">
-            
+
                                                         <% if (comment.user && comment.user.profileImage) { %>
-            
-                                                            <img src="<%= comment.user.profileImage %>" alt="Profile picture"
-                                                                class="comment-profile-image">
-            
+
+                                                            <img src="<%= comment.user.profileImage %>" alt=""
+                                                                class="comment-profile-image" loading="lazy">
+
                                                             <% } else { %>
-            
-                                                                <span>
-                                                                    <%= comment.user ? comment.user.userName.charAt(0).toUpperCase()
+
+                                                                <span aria-hidden="true">
+                                                                    <%= comment.user ?
+                                                                        comment.user.userName.charAt(0).toUpperCase()
                                                                         : 'C' %>
                                                                 </span>
-            
+
                                                                 <% } %>
-            
+
                                                     </div>
-            
+
+
                                                     <!-- Commenter's name and timestamp -->
+
                                                     <div class="comment-author">
-            
+
                                                         <strong>
-                                                            <%= comment.user ? comment.user.userName : 'Community Member' %>
+                                                            <%= comment.user ? comment.user.userName
+                                                                : 'Community Member' %>
                                                         </strong>
-            
+
                                                         <% if (comment.user && donation.user &&
-                                                            comment.user._id.toString()===donation.user._id.toString()) { %>
-            
-                                                            <span class="donor-label">Donor</span>
-            
+                                                            comment.user._id.toString()===donation.user._id.toString())
+                                                            { %>
+
+                                                            <span class="donor-label">
+                                                                Donor
+                                                            </span>
+
                                                             <% } %>
-            
+
                                                                 <p class="comment-date">
-                                                                    <%= new Date(comment.createdAt).toLocaleDateString('en-US', {
-                                                                        month: 'long' , day: 'numeric' , year: 'numeric' }) %>
+                                                                    <%= new Date(comment.createdAt)
+                                                                        .toLocaleDateString('en-US', { month: 'long' ,
+                                                                        day: 'numeric' , year: 'numeric' }) %>
+
                                                                 </p>
-            
+
                                                     </div>
-            
+
                                                 </div>
-            
+
+
                                                 <!-- Comment message -->
+
                                                 <p class="comment-text">
                                                     <%= comment.comment %>
                                                 </p>
-            
+
+
                                                 <!-- Allow users to delete their own comments -->
-                                                <% if (user && comment.user && user._id.toString()===comment.user._id.toString()) {
-                                                    %>
-            
-                                                    <form action="/comments/<%= comment._id %>?_method=DELETE" method="POST"
+                                                <% if (user && comment.user &&
+                                                    user._id.toString()===comment.user._id.toString()) { %>
+
+                                                    <form action="/comments/<%= comment._id %>?_method=DELETE"
+                                                        method="POST"
                                                         onsubmit="return confirm('Are you sure you want to delete this comment?')">
+
                                                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            
+
                                                         <button type="submit" class="delete-comment-button">
+
                                                             Delete Comment
+
                                                         </button>
-            
+
                                                     </form>
-            
+
                                                     <% } %>
-            
+
                                             </article>
-            
+
                                             <% }); %>
-            
+
                             </div>
-            
+
             </section>
 
         </main>
+
+        <!-- Footer -->
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+        </footer>
 
 </body>
 

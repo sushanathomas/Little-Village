@@ -4,18 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Village 🧸| Browse Items</title>
+    <title>Little Village 🧸 | Browse Items</title>
 
-    <!-- External CSS -->
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/browse.css">
 </head>
 
 <body>
 
     <%- include('partials/header') %>
 
-        <main>
-            <section class="browse">
+        <main class="browse">
+        
+            <!-- Marketplace introduction -->
+        
+            <section class="browse-heading">
+        
+                <p class="browse-label">Shared with Love</p>
+
                 <h2>Find What Your Little One Needs</h2>
 
                 <p>
@@ -23,122 +30,245 @@
                     donated by members of our community.
                 </p>
 
-                <!-- Search and filter available donations -->
-                <form action="/browse" method="GET" class="search-form">
+            </section>
+
+            <!-- Search and filter available donations -->
+
+            <form action="/browse" method="GET" class="search-form">
+
+                <div class="browse-search">
 
                     <input type="search" name="search" placeholder="Search for newborn essentials..."
                         aria-label="Search donations" maxlength="100" value="<%= search %>">
 
-                    <!-- Filter by category -->
-                    <label for="category">Category</label>
+                    <button type="submit">Search</button>
+                    
+                    </div>
+                    
+                    
+                    <div class="marketplace-layout">
+                    
+                        <!-- Donation filters -->
+                    
+                        <aside class="filter-panel">
+                    
+                            <h3>Filter Items</h3>
 
-                    <select name="category" id="category">
-                        <option value="">All categories</option>
-                        <option value="Books">Books</option>
-                        <option value="Baby Clothing">Baby Clothing</option>
-                        <option value="Bath & Hygiene">Bath & Hygiene</option>
-                        <option value="Baby gear">Baby Gear</option>
-                        <option value="Diapers & Wipes">Diapers & Wipes</option>
-                        <option value="Feeding Essentials">Feeding Essentials</option>
-                        <option value="Maternity & Postpartum">Maternity & Postpartum</option>
-                        <option value="Sleep Essentials">Sleep Essentials</option>
-                        <option value="Toys & Development">Toys & Development</option>
-                        <option value="Other Essentials">Other Essentials</option>
-                    </select>
-                            
-                            <!-- Filter donations by age range -->
+                        <!-- Filter by category -->
+<div class="filter-group">
+
+                            <label for="category">Category</label>
+
+                            <select name="category" id="category">
+<option value="">All Categories</option>
+
+<% const categories=[ 'Books' , 'Baby Clothing' , 'Bath & Hygiene' , 'Baby gear' , 'Diapers & Wipes'
+    , 'Feeding Essentials' , 'Maternity & Postpartum' , 'Sleep Essentials' , 'Toys & Development' , 'Other Essentials'
+    ]; %>
+
+    <% categories.forEach(item=> { %>
+
+        <option value="<%= item %>" <%=category===item ? 'selected' : '' %>>
+
+            <%= item==='Baby gear' ? 'Baby Gear' : item %>
+
+        </option>
+
+        <% }); %>
+
+            </select>
+
+                        </div>
+                        
+                        
+                        <!-- Filter by age range -->
+                        
+                        <div class="filter-group">
+
                             <label for="ageRange">Age Range</label>
-                            
-                            <select id="ageRange" name="ageRange">
-                            
+
+                            <select name="ageRange" id="ageRange">
+
                                 <option value="">All Age Ranges</option>
-                            
+
                                 <% const ageRanges=[ '0-3 Months' , '3-6 Months' , '6-12 Months' , '12-24 Months' , '24-36 Months' , 'All Ages'
                                     , 'Not Specified' ]; %>
-                            
+
                                     <% ageRanges.forEach(age=> { %>
-                            
+
                                         <option value="<%= age %>" <%=ageRange===age ? 'selected' : '' %>>
-                            
+
                                             <%= age %>
-                            
+
                                         </option>
-                            
+
                                         <% }); %>
-                            
+
                             </select>
 
-                    <!-- Filter by condition -->
-                    <label for="condition">Condition</label>
+                        </div>
 
-                    <select name="condition" id="condition">
-                        <option value="">All conditions</option>
-                        <option value="New">New</option>
-                        <option value="Like new">Like new</option>
-                        <option value="Good">Good</option>
-                        <option value="Fair">Fair</option>
-                    </select>
+                        <!-- Filter by condition -->
+<div class="filter-group">
 
-                    <!-- Submit or clear search filters -->
-                    <button type="submit">Search</button>
+                            <label for="condition">Condition</label>
 
-                    <button type="button" onclick="window.location.href='/browse'">
-                        Clear Search
-                    </button>
+                            <select name="condition" id="condition">
+<option value="">All Conditions</option>
 
-                </form>
+<% const conditions=[ 'New' , 'Like new' , 'Good' , 'Fair' ]; %>
 
-                <div class="items-container">
+    <% conditions.forEach(item=> { %>
 
-                    <!-- Display a message when no donations match -->
-                    <% if (donations.length===0) { %>
-                        <p>No matching donations found. Please try another search.</p>
-                        <% } %>
+        <option value="<%= item %>" <%=condition===item ? 'selected' : '' %>>
 
-                            <!-- Loop through donations and display each item -->
-                            <% donations.forEach(donation=> { %>
-                            
-                                <article class="item-card">
-                            
-                                    <!-- Display donation image when available -->
-                                    <% if (donation.image) { %>
-                                        <img src="<%= donation.image %>" alt="<%= donation.title %>" class="donation-image" loading="lazy">
-                                        <% } %>
-                            
-                                            <h3>
-                                                <%= donation.title %>
-                                            </h3>
-                            
-                                            <p>
-                                                <%= donation.description %>
-                                            </p>
+            <%= item %>
+
+        </option>
+
+        <% }); %>
+
+            </select>
+
+                        </div>
+
+<!-- Apply or clear filters -->
+
+<button type="submit" class="apply-filters">
+    Apply Filters
+</button>
+
+<a href="/browse" class="clear-filters">
+    Clear Search
+                        </a>
+                        
+                        </aside>
+                        
+                        
+                        <!-- Available donations -->
+                        
+                        <section class="donation-results" aria-label="Available donations">
+                        
+                            <p class="results-count">
+                        
+                                <%= donations.length %>
+                        
+                                    <%= donations.length===1 ? 'available donation' : 'available donations' %>
+
+                        </p>
+
+
+                        <% if (donations.length===0) { %>
+<div class="empty-results">
+
+    <span aria-hidden="true">🧸</span>
+
+    <h3>No Matching Donations</h3>
+
+    <p>
+        Try another search or adjust your filters.
+    </p>
+
+    <a href="/browse">Browse All Items</a>
+
+</div>
+
+<% } else { %>
+
+    <div class="items-container">
+
+                                    <% donations.forEach(donation=> { %>
+                                    
+                                        <article class="item-card">
+
+                                            <!-- Donation photograph -->
                                             
-                                            <p>Category: <%= donation.category %>
-                                            </p>
-                                            
-                                            <p>Age Range: <%= donation.ageRange || 'Not Specified' %>
-                                            </p>
-                                            <p>Condition: <%= donation.condition %>
-                                            </p>
-                                            
-                                            <p>Location: <%= donation.location %>
-                                            </p>
-                                            
-                                            <p>ZIP Code: <%= donation.zipCode %>
-                                            </p>
-                                            <p>Availability: Available</p>
-                            
-                                            <!-- View individual donation -->
-                                            <a href="/donations/<%= donation._id %>" class="view-details-button">
-                                                View Details
-                                            </a>
-                                </article>
-                            
-                                <% }); %>
+                                            <% if (donation.image) { %>
+<img src="<%= donation.image %>" alt="<%= donation.title %>" class="donation-image" loading="lazy">
 
-                </div>
-            </section>
+<% } else { %>
+
+    <div class="donation-placeholder">
+
+        <span aria-hidden="true">🧸</span>
+        <p>No photograph available</p>
+
+    </div>
+
+    <% } %>
+
+<!-- Donation information -->
+
+<div class="item-content">
+
+    <div class="item-status">
+
+        <span class="free-label">FREE</span>
+
+        <span class="available-label">
+            Available
+        </span>
+
+    </div>
+
+                                                            <h3>
+                                                                <%= donation.title %>
+                                                            </h3>
+
+                                                            <p class="item-description">
+                                                                <%= donation.description %>
+                                                            </p>
+
+                                                            <div class="item-information">
+                                                            
+                                                                <p>
+                                                                    <strong>Category:</strong>
+                                                                    <%= donation.category %>
+                                                                </p>
+
+                                                                <p>
+                                                                    <strong>Age Range:</strong>
+                                                                    <%= donation.ageRange || 'Not Specified' %>
+                                                                </p>
+
+                                                                <p>
+                                                                    <strong>Condition:</strong>
+                                                                    <%= donation.condition %>
+                                                                </p>
+
+                                                                <p>
+                                                                    <strong>Location:</strong>
+                                                                    <%= donation.location %>,
+                                                                        <%= donation.zipCode %>
+                                                                </p>
+</div>
+
+<a href="/donations/<%= donation._id %>" class="view-details-button">
+
+                                                                View Details
+
+                                                            </a>
+</div>
+
+                                        </article>
+                                        
+                                        <% }); %>
+
+                                </div>
+<% } %>
+
+                    </section>
+</div>
+
+</form>
+
         </main>
+
+<!-- Footer -->
+
+<footer class="site-footer">
+    <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+</footer>
 
 </body>
 

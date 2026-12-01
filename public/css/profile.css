@@ -1,0 +1,341 @@
+/* ===================================
+   LITTLE VILLAGE - EDIT PROFILE
+=================================== */
+
+/* Profile page container */
+
+.edit-profile {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 50px 25px 60px;
+}
+
+
+/* Profile introduction */
+
+.profile-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile-heading .profile-label {
+    color: #75665B;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.profile-heading h2 {
+    font-size: 44px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.profile-heading p {
+    color: #75665B;
+    font-size: 16px;
+    margin: 0;
+}
+
+
+/* Profile form container */
+
+.profile-form-container {
+    background-color: #40271F;
+    color: #FFFFFF;
+    border: 1px solid #D8C7B5;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+
+/* ===================================
+   PROFILE PHOTOGRAPH
+=================================== */
+
+.profile-photo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding-bottom: 25px;
+}
+
+.edit-profile .profile-picture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 130px;
+    height: 130px;
+    background-color: #D8C7B5;
+    color: #40271F;
+    border: 3px solid #D8C7B5;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.edit-profile .profile-picture span {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+.edit-profile .profile-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    border-radius: 50%;
+}
+
+.profile-photo-section label {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Photograph upload */
+
+.profile-photo-section input[type="file"] {
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+    padding: 10px;
+    background-color: #FAFBE8;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.profile-photo-section input::file-selector-button {
+    background-color: #D8C7B5;
+    color: #40271F;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-right: 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.profile-photo-section input::file-selector-button:hover {
+    background-color: #A4AC86;
+}
+
+
+/* ===================================
+   PERSONAL INFORMATION
+=================================== */
+
+.profile-information-section {
+    border-top: 1px solid #D8C7B5;
+    padding-top: 25px;
+}
+
+.profile-information-section h3 {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 25px;
+}
+
+
+/* Profile input fields */
+
+.profile-field {
+    margin-bottom: 20px;
+}
+
+.profile-field label {
+    display: block;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-field input,
+.profile-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    background-color: #FAFBE8;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.profile-field input::placeholder,
+.profile-field textarea::placeholder {
+    color: #75665B;
+}
+
+.profile-field input[readonly] {
+    background-color: #D8C7B5;
+    cursor: default;
+}
+
+.profile-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.profile-help {
+    color: #FFFFFF;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+
+/* ===================================
+   PROFILE ACTIONS
+=================================== */
+
+.profile-form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.save-profile-button,
+.cancel-profile-button {
+    display: block;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.save-profile-button {
+    flex: 2;
+    background-color: #A4AC86;
+    color: #40271F;
+}
+
+.save-profile-button:hover {
+    background-color: #FAFBE8;
+}
+
+.cancel-profile-button {
+    flex: 1;
+    background-color: #D8C7B5;
+    color: #40271F;
+}
+
+.cancel-profile-button:hover {
+    background-color: #FAFBE8;
+}
+
+
+/* Remove profile photograph */
+
+.remove-profile-form {
+    border-top: 1px solid #D8C7B5;
+    margin-top: 25px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.remove-profile-button {
+    background-color: #F2DADA;
+    color: #8B3030;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.remove-profile-button:hover {
+    background-color: #E5BABA;
+}
+
+
+/* Keyboard accessibility */
+
+.profile-form-container :focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+/* Tablets */
+
+@media screen and (max-width: 768px) {
+
+    .edit-profile {
+        padding: 40px 20px;
+    }
+
+    .profile-heading h2 {
+        font-size: 36px;
+    }
+
+    .profile-form-container {
+        padding: 25px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media screen and (max-width: 600px) {
+
+    .edit-profile {
+        padding: 30px 15px;
+    }
+
+    .profile-heading h2 {
+        font-size: 32px;
+    }
+
+    .profile-heading p {
+        font-size: 14px;
+    }
+
+    .profile-form-container {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .edit-profile .profile-picture {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile-information-section h3 {
+        font-size: 23px;
+    }
+
+    .profile-field input,
+    .profile-field textarea {
+        font-size: 16px;
+    }
+
+    .profile-form-actions {
+        flex-direction: column;
+    }
+
+    .save-profile-button,
+    .cancel-profile-button {
+        width: 100%;
+    }
+
+    .remove-profile-button {
+        width: 100%;
+    }
+}

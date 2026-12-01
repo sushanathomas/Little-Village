@@ -1,0 +1,349 @@
+/* ===================================
+   LITTLE VILLAGE - DONATION FORMS
+=================================== */
+
+/* Page container */
+
+.donation-form-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 50px 25px 60px;
+}
+
+
+/* Form introduction */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-heading .form-label {
+    color: #75665B;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.form-heading h2 {
+    font-size: 44px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.form-heading p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: #75665B;
+    font-size: 16px;
+}
+
+
+/* Donation form container */
+
+.donation-form {
+    background-color: #40271F;
+    color: #FFFFFF;
+    border: 1px solid #D8C7B5;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.donation-form h3 {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.required-note {
+    color: #FFFFFF;
+    font-size: 13px;
+    margin: 0 0 25px;
+}
+
+
+/* Form sections */
+
+.form-section {
+    border-top: 1px solid #D8C7B5;
+    padding-top: 25px;
+    margin-top: 25px;
+}
+
+.section-help {
+    color: #FFFFFF;
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+
+/* Form fields */
+
+.form-group {
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    background-color: #FAFBE8;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #75665B;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #40271F;
+}
+
+.field-help {
+    color: #FFFFFF;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+
+/* Two-column form layout */
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* Photograph upload */
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background-color: #FAFBE8;
+    color: #40271F;
+    border: 2px dashed #D8C7B5;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 36px;
+}
+
+.upload-area label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.upload-area input[type="file"] {
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+    color: #40271F;
+    font-size: 13px;
+}
+
+.upload-area input::file-selector-button {
+    padding: 10px 15px;
+    margin-right: 10px;
+    background-color: #D8C7B5;
+    color: #40271F;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.upload-area input::file-selector-button:hover {
+    background-color: #A4AC86;
+}
+
+.upload-area .field-help {
+    color: #75665B;
+    margin: 0;
+}
+
+/* Existing donation photograph */
+
+.current-image {
+    max-width: 350px;
+    margin: 20px auto;
+    background-color: #FAFBE8;
+    border: 1px solid #D8C7B5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.current-image img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+.form-image-placeholder {
+    background-color: #FAFBE8;
+    border: 1px dashed #D8C7B5;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.form-image-placeholder span {
+    font-size: 36px;
+}
+
+.form-image-placeholder p {
+    color: #75665B;
+    font-size: 14px;
+    margin: 10px 0 0;
+}
+
+
+/* Form actions */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-submit,
+.form-cancel {
+    display: block;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.form-submit {
+    flex: 2;
+    background-color: #A4AC86;
+    color: #40271F;
+}
+
+.form-submit:hover {
+    background-color: #D8C7B5;
+}
+
+.form-cancel {
+    flex: 1;
+    background-color: #D8C7B5;
+    color: #40271F;
+}
+
+.form-cancel:hover {
+    background-color: #FAFBE8;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+/* Tablets */
+
+@media screen and (max-width: 768px) {
+
+    .donation-form-page {
+        padding: 40px 20px;
+    }
+
+    .form-heading h2 {
+        font-size: 36px;
+    }
+
+    .donation-form {
+        padding: 25px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media screen and (max-width: 600px) {
+
+    .donation-form-page {
+        padding: 30px 15px;
+    }
+
+    .form-heading h2 {
+        font-size: 32px;
+    }
+
+    .form-heading p {
+        font-size: 14px;
+    }
+
+    .donation-form {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .donation-form h3 {
+        font-size: 23px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    .upload-area {
+        padding: 20px 12px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-submit,
+    .form-cancel {
+        width: 100%;
+    }
+
+    .current-image img {
+        height: 200px;
+    }
+}

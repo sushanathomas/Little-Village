@@ -5,9 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Little Village 🧸| Home</title>
-    <!-- External files -->
 
+    <!-- External JavaScript -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css">
 </head>
 
 <body>
@@ -15,7 +16,10 @@
     <%- include('partials/header') %>
 
         <main>
+<!-- Hero section -->
             <section class="hero">
+                <p class="hero-label">Built on Community</p>
+
                 <h2>Every Little Thing Makes a Difference.</h2>
 
                 <p>
@@ -25,11 +29,142 @@
 
                 <div class="hero-buttons">
                     <a href="/browse">Find Essentials</a>
-                    <a href="/browse">Give an Item</a>
+                    <a href="/donate">Give an Item</a>
+                    </div>
+                    </section>
+                    
+                    <!-- Family photo carousel -->
+                    <section class="family-section" aria-label="Family photo carousel">
+                    
+                        <div class="family-carousel">
+                    
+                            <div class="family-gallery">
+                    
+                                <img src="/imgs/families/family1.jpeg" alt="Parents smiling with their baby" class="family-slide active">
+                    
+                                <img src="/imgs/families/family2.jpg" alt="Parents holding their sleeping newborn"
+                                    class="family-slide family-two">
+                    
+                                <img src="/imgs/families/family3.jpeg" alt="Parents cradling their newborn" class="family-slide">
+                    
+                                <img src="/imgs/families/family4.jpeg" alt="Parents smiling at their infant"
+                                    class="family-slide family-four">
+                    
+                                <img src="/imgs/families/family5.jpg" alt="Family portrait" class="family-slide">
+                    
+                                <img src="/imgs/families/family6.jpg" alt="Family portrait" class="family-slide">
+                    
+                                <img src="/imgs/families/family7.jpg" alt="Family portrait" class="family-slide">
+                    
+                                <img src="/imgs/families/family8.jpeg" alt="Family portrait" class="family-slide">
+                    
+                            </div>
+                    
+                            <!-- Carousel arrows -->
+                    
+                            <button id="previousPhoto" class="carousel-prev" type="button" aria-label="Previous photograph" hidden>
+                                &#10094;
+                            </button>
+                    
+                            <button id="nextPhoto" class="carousel-next" type="button" aria-label="Next photograph" hidden>
+                                &#10095;
+                            </button>
+                    
+                        </div>
+                    
+                        <!-- Carousel indicators -->
+                    
+                        <div class="gallery-controls" hidden>
+                    
+                            <div class="gallery-dots"></div>
+                    
+                            <button id="pauseGallery" type="button">
+                                Pause
+                            </button>
+                    
+                        </div>
+                    
+                    </section>
+                    
+                    <!-- Donation categories -->
+                    <section class="home-categories">
+                        <h2>Find What Your Little One Needs</h2>
+                        <p>Explore essentials shared by your community.</p>
+                    
+                        <div class="category-container">
+                    
+                            <a href="/browse?category=Baby%20Clothing" class="category-card">
+                                <span>👕</span>
+                                <h3>Baby Clothing</h3>
+                            </a>
+                    
+                            <a href="/browse?category=Feeding%20Essentials" class="category-card">
+                                <span>🍼</span>
+                                <h3>Feeding Essentials</h3>
+                            </a>
+                    
+                            <a href="/browse?category=Baby%20gear" class="category-card">
+                                <span>🧸</span>
+                                <h3>Baby Gear</h3>
+                            </a>
+                    
+                            <a href="/browse?category=Books" class="category-card">
+                                <span>📚</span>
+                                <h3>Books</h3>
+                            </a>
+                    
+                        </div>
+                    </section>
+                    
+                    <!-- How Little Village works -->
+                    <section class="how-it-works">
+                        <h2>How It Works</h2>
+                    
+                        <div class="steps-container">
+                    
+                            <article class="step">
+                                <span>01</span>
+                                <h3>Browse</h3>
+                                <p>Explore free baby essentials donated by your community.</p>
+                            </article>
+                    
+                            <article class="step">
+                                <span>02</span>
+                                <h3>Request</h3>
+                                <p>Find something you need and submit a request to the donor.</p>
+                            </article>
+                    
+                            <article class="step">
+                                <span>03</span>
+                                <h3>Connect</h3>
+                                <p>Coordinate a pickup once your request has been accepted.</p>
+                            </article>
+
                 </div>
             </section>
+<!-- Community mission -->
+<section class="community-section">
+    <h2>It Takes a Village.</h2>
+
+    <p>
+        We believe every family deserves access to the essentials
+        they need. Together, we can support growing families,
+        reduce waste and build a stronger community.
+    </p>
+
+    <a href="/donate">Make a Difference</a>
+</section>
+
         </main>
 
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+        </footer>
+        
+        
+        <!-- External JavaScript -->
+        <script src="/js/home.js"></script>
 </body>
 
 </html>
