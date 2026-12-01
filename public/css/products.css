@@ -1,0 +1,521 @@
+/* ===================================
+   LITTLE VILLAGE - BABY CATALOG
+=================================== */
+
+/* Catalog page container */
+
+.product-catalog {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 50px 30px 60px;
+}
+
+
+/* ===================================
+   CATALOG INTRODUCTION
+=================================== */
+
+.product-catalog .catalog-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.product-catalog .catalog-label {
+    color: #75665B;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.product-catalog .catalog-heading h1 {
+    color: #40271F;
+    font-size: 44px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.product-catalog .catalog-heading p {
+    color: #75665B;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+
+/* Reference catalog notice */
+
+.product-catalog .catalog-notice {
+    max-width: 850px;
+    margin: 25px auto 0;
+    padding: 22px 25px;
+    background-color: #40271F;
+    color: #FFFFFF;
+    border-radius: 16px;
+}
+
+.product-catalog .catalog-notice h2 {
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.product-catalog .catalog-notice p {
+    color: #FFFFFF;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+
+/* ===================================
+   PRODUCT SEARCH
+=================================== */
+
+.product-catalog .catalog-search {
+    display: block;
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.product-catalog .catalog-search label {
+    display: block;
+    color: #40271F;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.product-catalog .catalog-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-catalog .catalog-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 20px;
+    background-color: #FFFDF7;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.product-catalog .catalog-search input::placeholder {
+    color: #75665B;
+}
+
+.product-catalog .catalog-search button,
+.product-catalog .catalog-search a {
+    display: inline-block;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.product-catalog .catalog-search button {
+    background-color: #40271F;
+    color: #FAFBE8;
+}
+
+.product-catalog .catalog-search button:hover {
+    background-color: #5C3D30;
+}
+
+.product-catalog .catalog-search a {
+    background-color: #D8C7B5;
+    color: #40271F;
+}
+
+.product-catalog .catalog-search a:hover {
+    background-color: #A4AC86;
+}
+
+
+/* ===================================
+   PRODUCT RESULTS
+=================================== */
+
+.product-catalog .catalog-results {
+    color: #75665B;
+    font-size: 14px;
+    margin: 0 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.product-catalog .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* ===================================
+   PRODUCT CARDS
+=================================== */
+
+.product-catalog .product-card {
+    min-width: 0;
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+
+/* Product photographs */
+
+.product-catalog .product-image {
+    display: block;
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    background-color: #FFFFFF;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0;
+    margin: 0;
+}
+
+.product-catalog .product-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    background-color: #D8C7B5;
+    color: #40271F;
+    text-align: center;
+}
+
+.product-catalog .product-image-placeholder span {
+    font-size: 40px;
+}
+
+.product-catalog .product-image-placeholder p {
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+
+/* Product information */
+
+.product-catalog .product-content {
+    padding: 18px;
+}
+
+.product-catalog .product-reference {
+    display: inline-block;
+    background-color: #D8C7B5;
+    color: #40271F;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.product-catalog .product-content h2 {
+    color: #40271F;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 12px 0 8px;
+}
+
+.product-catalog .product-brand {
+    color: #40271F;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.product-catalog .product-category,
+.product-catalog .product-age {
+    color: #75665B;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+
+/* ===================================
+   EXPANDABLE PRODUCT DETAILS
+=================================== */
+
+.product-catalog .product-details {
+    border-top: 1px solid #D8C7B5;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.product-catalog .product-details summary {
+    background-color: #D8C7B5;
+    color: #40271F;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.product-catalog .product-details summary:hover {
+    background-color: #A4AC86;
+}
+
+.product-catalog .product-details[open] summary {
+    background-color: #40271F;
+    color: #FFFFFF;
+}
+
+.product-catalog .product-details p {
+    color: #40271F;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.product-catalog .product-details h3 {
+    color: #40271F;
+    font-size: 16px;
+    margin: 15px 0 8px;
+}
+
+.product-catalog .product-details ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+.product-catalog .product-details li {
+    color: #40271F;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.product-catalog .product-source {
+    color: #75665B;
+    font-size: 11px;
+    margin: 15px 0 0;
+}
+
+
+/* ===================================
+   EMPTY RESULTS AND ERROR MESSAGES
+=================================== */
+
+.product-catalog .catalog-message {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 40px 25px;
+    background-color: #FFFDF7;
+    border: 1px solid #D8C7B5;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.product-catalog .catalog-message span {
+    font-size: 42px;
+}
+
+.product-catalog .catalog-message h2 {
+    color: #40271F;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.product-catalog .catalog-message p {
+    color: #75665B;
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.product-catalog .catalog-search-help {
+    font-size: 13px;
+}
+
+.product-catalog .catalog-error {
+    background-color: #F8E5E5;
+    border-color: #CDA5A5;
+}
+
+.product-catalog .catalog-error h2,
+.product-catalog .catalog-error p {
+    color: #842D2D;
+}
+
+.product-catalog .catalog-clear-button {
+    display: inline-block;
+    background-color: #D8C7B5;
+    color: #40271F;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.product-catalog .catalog-clear-button:hover {
+    background-color: #A4AC86;
+}
+
+
+/* ===================================
+   DONATION CALL TO ACTION
+=================================== */
+
+.product-catalog .catalog-footer {
+    max-width: 1000px;
+    margin: 45px auto 0;
+    padding: 35px 25px;
+    background-color: #D8C7B5;
+    color: #40271F;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.product-catalog .catalog-footer h2 {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.product-catalog .catalog-footer p {
+    font-size: 15px;
+    margin: 0 0 20px;
+}
+
+.product-catalog .catalog-footer a {
+    display: inline-block;
+    background-color: #40271F;
+    color: #FAFBE8;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.product-catalog .catalog-footer a:hover {
+    background-color: #5C3D30;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+/* Large desktop screens */
+
+@media screen and (min-width: 1440px) {
+
+    .product-catalog .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* Tablets and smaller laptops */
+
+@media screen and (max-width: 1024px) {
+
+    .product-catalog .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-catalog .catalog-heading h1 {
+        font-size: 38px;
+    }
+}
+
+
+/* Small tablets */
+
+@media screen and (max-width: 768px) {
+
+    .product-catalog {
+        padding: 40px 20px 50px;
+    }
+
+    .product-catalog .catalog-heading h1 {
+        font-size: 34px;
+    }
+
+    .product-catalog .catalog-search-controls {
+        flex-wrap: wrap;
+    }
+
+    .product-catalog .catalog-search input {
+        flex: 1 1 100%;
+    }
+
+    .product-catalog .catalog-search button,
+    .product-catalog .catalog-search a {
+        flex: 1;
+    }
+
+    .product-catalog .catalog-footer h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media screen and (max-width: 600px) {
+
+    .product-catalog {
+        padding: 30px 15px 40px;
+    }
+
+    .product-catalog .catalog-heading h1 {
+        font-size: 30px;
+    }
+
+    .product-catalog .catalog-heading p {
+        font-size: 14px;
+    }
+
+    .product-catalog .catalog-notice {
+        padding: 20px 15px;
+    }
+
+    .product-catalog .catalog-notice h2 {
+        font-size: 21px;
+    }
+
+    .product-catalog .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .product-catalog .product-image,
+    .product-catalog .product-image-placeholder {
+        height: 220px;
+    }
+
+    .product-catalog .catalog-search input {
+        font-size: 16px;
+    }
+
+    .product-catalog .catalog-message {
+        padding: 30px 15px;
+    }
+
+    .product-catalog .catalog-footer {
+        padding: 25px 15px;
+    }
+
+    .product-catalog .catalog-footer h2 {
+        font-size: 24px;
+    }
+}

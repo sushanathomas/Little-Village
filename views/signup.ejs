@@ -4,73 +4,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- External JavaScript -->
-    <title>Little Village 🧸| Sign Up</title>
 
-    <!-- External JavaScript -->
-    <link rel="stylesheet" href="/css/style.css">
+    <title>Little Village 🧸 | Sign Up</title>
+
+    <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="/css/auth.css">
 </head>
 
-<body>
-    <!-- Navigation -->
-    <header>
-        <nav>
-            <h1>Little Village 🧸</h1>
+<body class="auth-page signup-page">
 
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/browse">Browse Items</a></li>
-                <li><a href="/login">Log In</a></li>
-            </ul>
-        </nav>
-    </header>
+    <main class="auth-layout">
 
-    <main>
-        <section class="auth-container">
+        <!-- Family photography -->
 
-            <h2>Join Little Village</h2>
+        <%- include('partials/authCarousel') %>
 
-            <p>Create an account and become part of our community. </p>
 
-            <!-- Display registration errors -->
-            <% if (messages.errors) { %>
-                <% messages.errors.forEach(error=> { %>
-                    <p class="error-message">
-                        <%= error %>
-                    </p>
-                    <% }); %>
-                        <% } %>
+            <!-- Registration content -->
+
+            <section class="auth-content">
+
+                <div class="auth-container">
+
+                    <%- include('partials/authBrand') %>
+
+                        <h1>Find your village.</h1>
+
+                        <p class="auth-intro">
+                            Every family deserves a little support.
+                            Join a community built on kindness, connection and care.
+                        </p>
+
+                        <%- include('partials/authMessages') %>
+
 
                             <!-- Registration form -->
+
                             <form action="/signup" method="POST" class="auth-form">
+
                                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
-                                <label for="userName">Name</label>
-                                <input type="text" id="userName" name="userName" autocomplete="name" required>
+                                <div class="form-group">
 
-                                <label for="email">Email Address</label>
-                                <input type="email" id="email" name="email" autocomplete="email" required>
+                                    <label for="userName">Name</label>
 
-                                <label for="password">Password</label>
-                                <input type="password" id="password" name="password" autocomplete="new-password"
-                                    minlength="8" required>
+                                    <input type="text" id="userName" name="userName" placeholder="Enter your name"
+                                        autocomplete="name" maxlength="80" required>
 
-                                <label for="confirmPassword">Confirm Password</label>
-                                <input type="password" id="confirmPassword" name="confirmPassword"
-                                    autocomplete="new-password" minlength="8" required>
+                                </div>
 
-                                <button type="submit">Create Account</button>
+                                <div class="form-group">
+
+                                    <label for="email">Email Address</label>
+
+                                    <input type="email" id="email" name="email" placeholder="Enter your email"
+                                        autocomplete="email" required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="password">Password</label>
+
+                                    <div class="password-wrapper">
+
+                                        <input type="password" id="password" name="password"
+                                            placeholder="Create a password" autocomplete="new-password"
+                                            aria-describedby="password-hint" minlength="8" required>
+
+                                        <button type="button" class="password-toggle" data-target="password"
+                                            aria-label="Show password" aria-controls="password" hidden>
+                                            Show
+                                        </button>
+
+                                    </div>
+
+                                    <p class="password-hint" id="password-hint">
+                                        Use at least 8 characters.
+                                    </p>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="confirmPassword">
+                                        Confirm Password
+                                    </label>
+
+                                    <div class="password-wrapper">
+
+                                        <input type="password" id="confirmPassword" name="confirmPassword"
+                                            placeholder="Re-enter your password" autocomplete="new-password"
+                                            minlength="8" required>
+
+                                        <button type="button" class="password-toggle" data-target="confirmPassword"
+                                            aria-label="Show confirmation password" aria-controls="confirmPassword"
+                                            hidden>
+                                            Show
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="auth-submit">
+                                    Join the Village
+                                </button>
 
                             </form>
 
+
                             <!-- Existing user login -->
-                            <p>
-                                Already have an account?
+
+                            <p class="auth-switch">
+
+                                Already part of the village?
+
                                 <a href="/login">Log In</a>
+
                             </p>
 
-        </section>
+                            <a href="/" class="auth-back">
+                                &larr; Back to Homepage
+                            </a>
+
+                </div>
+
+            </section>
+
     </main>
+
+
+    <!-- External JavaScript -->
+
+    <script src="/js/auth.js"></script>
 
 </body>
 

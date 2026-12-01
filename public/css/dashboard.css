@@ -20,7 +20,7 @@
     display: flex;
     align-items: center;
     gap: 30px;
-    background-color: #40271F;
+    background: #40271F;
     color: #FFFFFF;
     border-radius: 20px;
     padding: 35px;
@@ -33,7 +33,7 @@
     flex-shrink: 0;
     width: 130px;
     height: 130px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     border: 3px solid #D8C7B5;
     border-radius: 50%;
@@ -81,7 +81,7 @@
 
 .dashboard .edit-profile-button {
     display: inline-block;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     padding: 12px 24px;
     border-radius: 30px;
@@ -92,7 +92,7 @@
 }
 
 .dashboard .edit-profile-button:hover {
-    background-color: #A4AC86;
+    background: #A4AC86;
 }
 
 
@@ -108,7 +108,7 @@
 }
 
 .dashboard .stat-card {
-    background-color: #FFFDF7;
+    background: #FFFDF7;
     border: 1px solid #D8C7B5;
     border-radius: 16px;
     padding: 22px 15px;
@@ -130,11 +130,11 @@
 }
 
 .dashboard .available-stat {
-    background-color: #A4AC86;
+    background: #A4AC86;
 }
 
 .dashboard .reserved-stat {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
 }
 
 
@@ -182,7 +182,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    background-color: #FFFDF7;
+    background: #FFFDF7;
     border: 1px solid #D8C7B5;
     border-radius: 16px;
     overflow: hidden;
@@ -197,7 +197,7 @@
     height: 170px;
     object-fit: contain;
     object-position: center;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
 }
 
 .dashboard-image-placeholder {
@@ -206,7 +206,7 @@
     align-items: center;
     justify-content: center;
     height: 170px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     text-align: center;
     padding: 10px;
@@ -240,6 +240,7 @@
 .dashboard-description {
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     color: #75665B;
@@ -266,7 +267,7 @@
 
 .dashboard .status-badge {
     display: inline-block;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     font-size: 12px;
     font-weight: 600;
@@ -282,19 +283,19 @@
 
 .dashboard .status-badge.reserved,
 .dashboard .status-badge.pending {
-    background-color: #F1DFC0;
+    background: #F1DFC0;
     color: #6B4925;
 }
 
 .dashboard .status-badge.claimed,
 .dashboard .status-badge.completed {
-    background-color: #40271F;
+    background: #40271F;
     color: #FFFFFF;
 }
 
 .dashboard .status-badge.declined,
 .dashboard .status-badge.cancelled {
-    background-color: #F2DADA;
+    background: #F2DADA;
     color: #8B3030;
 }
 
@@ -319,40 +320,40 @@
 }
 
 .dashboard-primary {
-    background-color: #40271F;
+    background: #40271F;
     color: #FAFBE8;
 }
 
 .dashboard-primary:hover {
-    background-color: #5C3D30;
+    background: #5C3D30;
 }
 
 .dashboard-secondary {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
 }
 
 .dashboard-secondary:hover {
-    background-color: #A4AC86;
+    background: #A4AC86;
 }
 
 .dashboard-olive {
-    background-color: #A4AC86;
+    background: #A4AC86;
     color: #293B2C;
 }
 
 .dashboard-olive:hover {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
 }
 
 .dashboard-danger {
-    background-color: transparent;
+    background: transparent;
     color: #8B3030;
     border-color: #CDA5A5;
 }
 
 .dashboard-danger:hover {
-    background-color: #F2DADA;
+    background: #F2DADA;
 }
 
 
@@ -378,7 +379,7 @@
 
 .dashboard .reservation-note {
     grid-column: 1 / -1;
-    background-color: #F1DFC0;
+    background: #F1DFC0;
     color: #6B4925;
     padding: 10px;
     border-radius: 8px;
@@ -392,7 +393,7 @@
 =================================== */
 
 .dashboard .request-count {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     border-radius: 20px;
     padding: 7px 15px;
@@ -412,7 +413,7 @@
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
-    background-color: #FFFDF7;
+    background: #FFFDF7;
     border: 1px solid #D8C7B5;
     border-radius: 16px;
     padding: 24px;
@@ -449,7 +450,7 @@
     width: 100%;
     height: 170px;
     object-fit: contain;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     border-radius: 10px;
     margin-bottom: 18px;
 }
@@ -480,7 +481,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     font-size: 20px;
     font-weight: 600;
@@ -521,7 +522,7 @@
 
 .dashboard .pickup-coordination {
     width: 100%;
-    background-color: #40271F;
+    background: #40271F;
     color: #FFFFFF;
     border-radius: 12px;
     padding: 20px;
@@ -554,7 +555,7 @@
     width: 100%;
     min-height: 110px;
     padding: 12px;
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     color: #40271F;
     border: 1px solid #D8C7B5;
     border-radius: 8px;
@@ -566,7 +567,7 @@
     width: 100%;
     padding: 12px 15px;
     margin-top: 12px;
-    background-color: #A4AC86;
+    background: #A4AC86;
     color: #40271F;
     border: none;
     border-radius: 30px;
@@ -575,7 +576,7 @@
 }
 
 .dashboard .pickup-coordination button:hover {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
 }
 
 .dashboard .pickup-instructions {
@@ -589,7 +590,7 @@
 =================================== */
 
 .dashboard-empty {
-    background-color: #FFFDF7;
+    background: #FFFDF7;
     border: 1px solid #D8C7B5;
     border-radius: 16px;
     padding: 35px 20px;

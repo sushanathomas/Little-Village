@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baby Essentials Catalog 🧸| Little Village</title>
+    <title>Baby Essentials Catalog 🧸 | Little Village</title>
 
-    <!-- External JavaScript -->
+    <!-- External stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/products.css">
 </head>
 
 <body>
@@ -16,65 +17,122 @@
 
         <main class="product-catalog">
 
-            <!-- Catalog Heading -->
+            <!-- Catalog introduction -->
+
             <section class="catalog-heading">
+
+                <p class="catalog-label">Explore & Discover</p>
+
                 <h1>Baby Essentials Catalog</h1>
 
                 <p>Discover everyday essentials for growing families.</p>
 
-                <p class="catalog-notice">
-                    Products are for reference only and are not available donations.
-                </p>
+                <div class="catalog-notice">
+
+                    <h2>A little knowledge goes a long way.</h2>
+
+                    <p>
+                        Explore baby products and learn more about their
+                        features and materials.
+                    </p>
+
+                    <p>
+                        Products are for reference only and are not
+                        available donations.
+                    </p>
+
+                </div>
+
             </section>
 
-            <!-- Product Search -->
+
+            <!-- Product search -->
+
             <form action="/products" method="GET" class="catalog-search">
 
                 <label for="search">Search Products</label>
 
                 <div class="catalog-search-controls">
+
                     <input type="search" id="search" name="search" value="<%= search %>"
                         placeholder="Search baby bottles, diapers, clothing..." maxlength="100" required>
 
-                    <button type="submit">Search</button>
+                    <button type="submit">
+                        Search
+                    </button>
 
-                    <a href="/products">Clear Search</a>
+                    <a href="/products">
+                        Clear Search
+                    </a>
+
                 </div>
 
             </form>
 
-            <!-- Product Results -->
+
+            <!-- Product results -->
+
             <% if (error) { %>
 
-                <p class="catalog-message" role="alert">
-                    <%= error %>
-                </p>
+                <div class="catalog-message catalog-error" role="alert">
+
+                    <h2>Something Went Wrong</h2>
+
+                    <p>
+                        <%= error %>
+                    </p>
+
+                </div>
 
                 <% } else if (!search) { %>
 
-                    <p class="catalog-message">
-                        Search for a baby essential to get started.
-                    </p>
+                    <div class="catalog-message">
+
+                        <span aria-hidden="true">🍼</span>
+
+                        <h2>Discover Baby Essentials</h2>
+
+                        <p>Search for a baby essential to get started.</p>
+
+                        <p class="catalog-search-help">
+                            Try baby bottles, strollers, blankets or diapers.
+                        </p>
+
+                    </div>
 
                     <% } else if (products.length===0) { %>
 
-                        <p class="catalog-message">
-                            No matching products found.
-                        </p>
+                        <div class="catalog-message">
+
+                            <span aria-hidden="true">🔍</span>
+
+                            <h2>No Matching Products Found</h2>
+
+                            <p>Try searching for a different baby essential.</p>
+
+                            <a href="/products" class="catalog-clear-button">
+                                Clear Search
+                            </a>
+
+                        </div>
 
                         <% } else { %>
 
                             <p class="catalog-results">
-                                <%= products.length %> products found
+
+                                <%= products.length %> products found for
+                                    "<%= search %>"
+
                             </p>
 
-                            <section class="product-grid">
+                            <section class="product-grid" aria-label="Product results">
 
                                 <% products.forEach(product=> { %>
 
                                     <article class="product-card">
 
-                                        <!-- Product Image -->
+                                        <!-- Product photograph -->
+
                                         <% if (product.image) { %>
 
                                             <img src="<%= product.image %>" alt="<%= product.name %>"
@@ -83,13 +141,23 @@
                                             <% } else { %>
 
                                                 <div class="product-image-placeholder">
-                                                    Image unavailable
+
+                                                    <span aria-hidden="true">🧸</span>
+
+                                                    <p>Image unavailable</p>
+
                                                 </div>
 
                                                 <% } %>
 
-                                                    <!-- Product Information -->
+
+                                                    <!-- Product information -->
+
                                                     <div class="product-content">
+
+                                                        <span class="product-reference">
+                                                            Reference Product
+                                                        </span>
 
                                                         <h2>
                                                             <%= product.name %>
@@ -103,68 +171,124 @@
                                                             <%= product.category %>
                                                         </p>
 
-                                                        <% if (product.ageRange !=='Not Specified' ) { %>
+                                                        <% if (product.ageRange && product.ageRange !=='Not Specified' )
+                                                            { %>
 
                                                             <p class="product-age">
+
                                                                 <strong>Age:</strong>
+
                                                                 <%= product.ageRange %>
+
                                                             </p>
 
                                                             <% } %>
 
-                                                                <!-- Expandable Product Details -->
+
+                                                                <!-- Expandable product details -->
+
                                                                 <details class="product-details">
 
                                                                     <summary>Product Details</summary>
 
                                                                     <% if (product.description) { %>
+
                                                                         <p>
                                                                             <%= product.description %>
                                                                         </p>
+
                                                                         <% } %>
+
+
+                                                                            <!-- Product materials -->
 
                                                                             <% if (product.materials.length> 0) { %>
 
                                                                                 <p>
+
                                                                                     <strong>Materials:</strong>
+
                                                                                     <%= product.materials.join(', ') %>
+
                                     </p>
 
                                 <% } %>
+
+
+                                <!-- Product features -->
 
                                 <% if (product.features.length > 0) { %>
 
                                     <h3>Product Features</h3>
 
                                     <ul>
+
                                         <% product.features.forEach(feature => { %>
+
                                             <li><%= feature %></li>
-                                        <% }) %>
+
+                                        <% }); %>
+
                                     </ul>
+
+                                <% } %>
+
+                                <% if (!product.description &&
+                                    product.materials.length === 0 &&
+                                    product.features.length === 0) { %>
+
+                                    <p>Additional product details are unavailable.</p>
 
                                 <% } %>
 
                             </details>
 
+
+                            <!-- External product data source -->
+
                             <p class="product-source">
+
                                 Source: <%= product.source %>
+
                             </p>
 
                         </div>
 
                     </article>
 
-                <% }) %>
+                <% }); %>
 
             </section>
 
         <% } %>
 
-        <div class="catalog-footer">
-            <a href="/browse">Browse Available Donations</a>
-        </div>
+
+        <!-- Direct families to available donations -->
+
+        <section class="catalog-footer">
+
+            <h2>Looking for Free Baby Essentials?</h2>
+
+            <p>
+                Explore available donations shared by families
+                in your community.
+            </p>
+
+            <a href="/browse">
+                Browse Available Donations
+            </a>
+
+        </section>
 
     </main>
 
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+    </footer>
+
 </body>
+
 </html>

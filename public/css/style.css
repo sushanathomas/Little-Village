@@ -240,8 +240,9 @@ nav a:hover {
 /* How Little Village works */
 
 .how-it-works {
-    background-color: #FFFDF7;
-    padding: 70px 5%;
+    background: #FFFDF7;
+    color: #40271F;
+    padding: 35px 5%;
     text-align: center;
 }
 
