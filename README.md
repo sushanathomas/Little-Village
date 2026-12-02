@@ -1,64 +1,65 @@
-
 # Little Village 🧸
 
-Little Village is a full-stack, community-driven marketplace that connects new and expecting parents in low-income communities with free newborn and infant essentials, making the transition into parenthood more accessible and affordable.
+Little Village is a community donation marketplace that helps new and expecting parents and caregivers find free newborn and infant essentials. It connects families with neighbors who have items to give and helps keep gently used essentials in circulation.
 
-## About the Project
+This full-stack project was built for Resilient Coders Demo Day.
 
-The goal of Little Village is to connect parents and caregivers with community members who want to donate essential items such as baby clothing, strollers, diapers, feeding supplies, toys, and other necessities.
+## What you can do
 
-Little Village aims to reduce financial barriers for families while encouraging community support and the reuse of essential items.
+- Browse available donations and filter by category, condition, or age range.
+- Create an account to post donations, upload photos, and manage listings from your dashboard.
+- Open a donation to read its details, leave a comment, or request the item.
+- Review requests for your donations and share pickup instructions after accepting a request.
+- Edit your profile and upload a profile photo.
 
-In the future, Little Village may also support nonprofit organizations and community resource programs.
+The donation form includes guidelines on which items the community accepts.
 
-## Technologies
+## Tech stack
 
-- HTML5
-- CSS3
-- JavaScript
-- EJS
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- Git & GitHub
+- **Frontend** — EJS templates, HTML, CSS, and JavaScript
+- **Backend** — Node.js and Express
+- **Database** — MongoDB and Mongoose
+- **Authentication** — Passport.js and Express sessions
+- **Image uploads** — Multer and Cloudinary
 
-## Implemented Features
+## Run locally
 
-- Homepage introducing Little Village
-- Community donation marketplace
-- Donation submission form
-- MongoDB database integration
-- Dynamic donation listings
-- Multi-keyword search
-- Category and condition filtering
-- Clear search functionality
-- MVC architecture
+You’ll need Node.js, npm, a MongoDB database, and a Cloudinary account if you want to test image uploads.
 
-## Features in Development
+1. Clone the project and install its dependencies.
 
-- Image uploads with Cloudinary and Multer
-- User registration and authentication
-- Personal user dashboard
-- Update and delete donations
-- Individual donation details
-- REST API endpoints
-- Responsive design
+   ```bash
+   git clone --branch frontend-final https://github.com/sushanathomas/Little-Village.git
+   cd Little-Village
+   npm ci
+   ```
 
-## Future Features
+2. Create `config/.env` with your own values. Use a long, random value for `SESSION_SECRET`. Keep this file private.
 
-- Smart matching by age and category
-- Item request and reservation system
-- Community impact dashboard
-- Nonprofit organization support
+   ```dotenv
+   DB_STRING=your_mongodb_connection_string
+   SESSION_SECRET=your_random_session_secret
+   CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+   CLOUDINARY_API_KEY=your_cloudinary_api_key
+   CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+   ```
 
-## Getting Started
+3. Start the app.
 
-Complete installation and configuration instructions will be added as development progresses.
+   ```bash
+   npm run dev
+   ```
 
-## Project Status
+4. Open [http://localhost:8500](http://localhost:8500).
 
-Currently in development for Resilient Coders Demo Day.
+## Donation API
+
+Little Village exposes its own read-only JSON endpoints for donation data.
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/donations` | List donations |
+| GET | `/api/donations/:id` | Get a donation by ID |
 
 ## Author
 
