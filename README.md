@@ -7,7 +7,8 @@ Little Village is a full-stack, community-driven marketplace that connects new a
 
 Render: https://little-village.onrender.com/
 
-<img width="1512" height="905" alt="Project Preview" src="https://github.com/user-attachments/assets/6a682d25-d09a-4173-aa91-27479170fcf2" />
+<img width="1780" height="883" alt="Screenshot 2026-12-02 at 4 20 37 PM" src="https://github.com/user-attachments/assets/8d88fc1e-5ab4-4080-9d4f-aff1e1bef789" />
+
 
 ## About the Project
 
