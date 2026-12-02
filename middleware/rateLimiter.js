@@ -23,16 +23,8 @@ const apiLimiter = rateLimit({
     }
 });
 
-// Limit external product searches
-const productLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 10,
-    message: 'Too many product searches. Please try again in 15 minutes.'
-});
-
 module.exports = {
     loginLimiter,
     signupLimiter,
-    apiLimiter,
-    productLimiter
+    apiLimiter
 };

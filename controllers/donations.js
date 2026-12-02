@@ -87,7 +87,7 @@ const createDonation = async (req, res) => {
             result = await cloudinary.uploader.upload(req.file.path, {
                 folder: 'little-village',
                 resource_type: 'image',
-                allowed_formats: ['jpg', 'jpeg', 'png', 'webp']
+                allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'avif']
             });
 
             donation.image = result.secure_url;

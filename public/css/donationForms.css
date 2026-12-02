@@ -39,6 +39,101 @@
     font-size: 16px;
 }
 
+/* ===================================
+   DONATION GUIDELINES
+=================================== */
+
+.donation-guidelines {
+    background-color: #FFFDF7;
+    color: #40271F;
+    border: 1px solid #D8C7B5;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.guidelines-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.guidelines-heading h2 {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.guidelines-heading p {
+    color: #75665B;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Accepted and unaccepted donation columns */
+
+.guidelines-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.guidelines-accepted,
+.guidelines-unaccepted {
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.guidelines-accepted {
+    background-color: #E4E8D5;
+    border: 1px solid #A4AC86;
+}
+
+.guidelines-unaccepted {
+    background-color: #F5E1D9;
+    border: 1px solid #B67C58;
+}
+
+.guidelines-grid h3 {
+    color: #40271F;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 15px;
+}
+
+.guidelines-grid ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.guidelines-grid li {
+    color: #40271F;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.guidelines-grid li:last-child {
+    margin-bottom: 0;
+}
+
+/* Community reminder */
+
+.guidelines-reminder {
+    background-color: #D8C7B5;
+    color: #40271F;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.guidelines-reminder p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
 
 /* Donation form container */
 
@@ -115,6 +210,9 @@
 
 .form-group textarea {
     min-height: 120px;
+    padding: 12px 15px;
+    text-align: left;
+    line-height: 1.5;
     resize: vertical;
 }
 
@@ -345,5 +443,36 @@
 
     .current-image img {
         height: 200px;
+    }
+
+    .donation-guidelines {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .guidelines-heading h2 {
+        font-size: 25px;
+    }
+
+    .guidelines-heading p {
+        font-size: 14px;
+    }
+
+    .guidelines-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .guidelines-accepted,
+    .guidelines-unaccepted {
+        padding: 18px;
+    }
+
+    .guidelines-grid h3 {
+        font-size: 20px;
+    }
+
+    .guidelines-reminder {
+        padding: 15px;
     }
 }

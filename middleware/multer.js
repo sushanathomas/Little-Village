@@ -22,13 +22,15 @@ module.exports = multer({
         const allowedTypes = [
             'image/jpeg',
             'image/png',
-            'image/webp'
+            'image/webp',
+            'image/avif'
         ];
 
         if (allowedTypes.includes(file.mimetype)) {
             cb(null, true);
         } else {
-            cb(new Error('Only JPEG, PNG, and WebP images are allowed.'));
+            cb(new Error('Only JPEG, PNG, WebP, and AVIF images are allowed.'));
         }
     }
 });
+

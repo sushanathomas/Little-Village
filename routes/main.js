@@ -11,7 +11,6 @@ const donationsController = require('../controllers/donations');
 const profileController = require('../controllers/profile');
 const commentsController = require('../controllers/comments');
 const requestsController = require('../controllers/requests');
-const productsController = require('../controllers/products');
 
 
 // ===== MIDDLEWARE =====
@@ -22,8 +21,7 @@ const { verifyToken } = require('../middleware/csrf');
 
 const {
     loginLimiter,
-    signupLimiter,
-    productLimiter
+    signupLimiter
 } = require('../middleware/rateLimiter');
 
 
@@ -39,9 +37,6 @@ router.get('/browse', donationsController.getDonations);
 
 // Display individual donation details
 router.get('/donations/:id', donationsController.getDonationDetails);
-
-// Display external product catalog
-router.get('/products', productLimiter, productsController.getProducts);
 
 
 // ===== GET - GUEST ROUTES =====

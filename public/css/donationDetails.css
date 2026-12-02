@@ -245,7 +245,9 @@
     display: block;
     width: 100%;
     min-height: 120px;
-    padding: 15px;
+    padding: 12px 15px;
+    text-align: left;
+    line-height: 1.5;
     background-color: #FAFBE8;
     color: #40271F;
     border: 1px solid #D8C7B5;
