@@ -2,7 +2,9 @@
 
 Little Village is a community donation marketplace that helps new and expecting parents and caregivers find free newborn and infant essentials. It connects families with neighbors who have items to give and helps keep gently used essentials in circulation.
 
-This full-stack project was built for Resilient Coders Demo Day.
+## Live Demo
+
+[Visit Little Village on Render](https://little-village.onrender.com/)
 
 ## What you can do
 

@@ -28,8 +28,9 @@
 
 .form-heading h2 {
     font-size: 44px;
-    font-weight: 500;
     margin: 12px 0;
+    font-family: Georgia, serif;
+        font-weight: 700;
 }
 
 .form-heading p {
@@ -40,36 +41,56 @@
 }
 
 /* ===================================
-   DONATION GUIDELINES
+   DONATION FORM CONTAINER GUIDELINES
 =================================== */
 
-.donation-guidelines {
-    background-color: #FFFDF7;
-    color: #40271F;
-    border: 1px solid #D8C7B5;
-    border-radius: 20px;
-    padding: 25px;
-    margin-bottom: 30px;
+.donate-page .donation-form {
+    font-family: Georgia, serif;
+    font-weight: 700;
 }
-
-.guidelines-heading {
-    text-align: center;
-    margin-bottom: 25px;
+.donation-guidelines {
+    margin-bottom: 30px;
+    padding: 24px 0;
+        border-block: 1px solid #D8C7B5;
+        font-family: Georgia, serif;
+        font-weight: 400;
 }
 
 .guidelines-heading h2 {
-    font-size: 30px;
-    font-weight: 500;
-    margin: 0 0 12px;
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+        margin: 0 0 8px;
 }
 
 .guidelines-heading p {
-    color: #75665B;
-    font-size: 15px;
-    line-height: 1.6;
     margin: 0;
+    color: #75665B;
 }
 
+.guidelines-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+    margin-top: 24px;
+}
+
+.guidelines-grid h3 {
+    font-size: 1.125rem;
+    margin: 0 0 10px;
+}
+
+.guidelines-grid ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.guidelines-grid li+li {
+    margin-top: 6px;
+}
+
+.guidelines-reminder p {
+    margin: 20px 0 0;
+    color: #75665B;
+}
 
 /* Accepted and unaccepted donation columns */
 
@@ -460,7 +481,6 @@
 
     .guidelines-grid {
         grid-template-columns: 1fr;
-        gap: 15px;
     }
 
     .guidelines-accepted,
@@ -475,4 +495,65 @@
     .guidelines-reminder {
         padding: 15px;
     }
+}
+
+
+/* preview */
+
+/* Ink & Linen donation guidelines */
+.donate-page .donation-guidelines {
+    background-color: #F6F0E6;
+    color: #40271F;
+    border: 1px solid #D6CABC;
+    border-radius: 9px;
+    padding: clamp(18px, 4vw, 32px);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.donation-guidelines .guidelines-heading {
+    text-align: left;
+    margin: 0 0 20px;
+}
+
+.donation-guidelines h2 {
+    color: #40271F;
+    font-size: clamp(1.625rem, 4vw, 2.125rem);
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.donation-guidelines .guidelines-grid {
+    gap: 20px 32px;
+    padding-top: 16px;
+    border-top: 1px solid #D6CABC;
+}
+
+.donation-guidelines .guidelines-accepted,
+.donation-guidelines .guidelines-unaccepted,
+.donation-guidelines .guidelines-reminder {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.donation-guidelines .guidelines-grid h3 {
+    color: #40271F;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.donation-guidelines .guidelines-grid li {
+    color: inherit;
+    font-size: 1rem;
+}
+
+.donation-guidelines .guidelines-heading p,
+.donation-guidelines .guidelines-reminder p {
+    color: #40271F;
+}
+
+.donation-guidelines .guidelines-reminder {
+    text-align: left;
 }

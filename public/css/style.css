@@ -25,10 +25,12 @@ body {
 
 h1,
 h2,
-h3 {
-    font-family: 'Playfair Display', Georgia, serif;
+h3,
+h4 {
+    font-family: Georgia, serif;
+    font-weight: 700;
     color: #40271F;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
 button,
@@ -81,6 +83,12 @@ nav a {
     font-weight: 500;
 }
 
+nav ul a,
+nav .logout-btn {
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
 nav a:hover {
     text-decoration: underline;
 }
@@ -114,12 +122,15 @@ nav a:hover {
     margin: 0 auto;
     padding: 80px 20px 50px;
     text-align: center;
+    font-family: Georgia, serif;
+    font-weight: 700;
 }
 
 .hero h2 {
     font-size: 64px;
-    font-weight: 500;
     margin: 0 0 20px;
+    font-family: Georgia, serif;
+    font-weight: 700;
 }
 
 .hero p {
@@ -526,18 +537,80 @@ nav a:hover {
     }
 }
 
-        /* ===================================
+/* ===================================
    ACCESSIBILITY
 =================================== */
 
-        /* Visible keyboard focus */
+/* Visible keyboard focus */
 
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible,
-        summary:focus-visible {
-            outline: 3px solid #40271F;
-            outline-offset: 3px;
-        }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #40271F;
+    outline-offset: 3px;
+}
+
+/* About Us */
+.about-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 64px) 20px;
+    color: #40271F;
+    font: 500 1.0625rem/1.7 Georgia, serif;
+}
+
+.about-page h1 {
+    margin: 0 0 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #D8C7B5;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.about-story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 48px);
+    align-items: start;
+}
+
+.about-story-grid article p {
+    margin: 0 0 1em;
+}
+
+.about-story-grid article .about-signature {
+    margin: 1.5em 0 0;
+    font-weight: 700;
+}
+
+.about-pull-quote {
+    padding: 8px 0 8px 18px;
+    border-left: 2px solid #D8C7B5;
+}
+
+.about-pull-quote blockquote {
+    margin: 0;
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+@media (max-width: 600px) {
+    .about-story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-pull-quote {
+        grid-row: 1;
+    }
+}
+
+.nav-logo {
+    display: block;
+    width: clamp(140px, 20vw, 190px);
+    height: auto;
+}

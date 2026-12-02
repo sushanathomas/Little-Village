@@ -61,10 +61,11 @@
 
 .dashboard .dashboard-label {
     font-size: 12px;
-    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
     color: #D8C7B5;
+    font-family: Georgia, serif;
+        font-weight: 700;
 }
 
 .dashboard .profile-information h2 {
@@ -157,8 +158,9 @@
 
 .dashboard .section-heading h2 {
     font-size: 32px;
-    font-weight: 500;
     margin: 0 0 5px;
+    font-family: Georgia, serif;
+    font-weight: 700;
 }
 
 .dashboard .section-heading p {
