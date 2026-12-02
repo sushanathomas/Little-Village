@@ -7,6 +7,8 @@ Little Village is a full-stack, community-driven marketplace that connects new a
 
 Render: https://little-village.onrender.com/
 
+<img width="1512" height="905" alt="Project Preview" src="https://github.com/user-attachments/assets/6a682d25-d09a-4173-aa91-27479170fcf2" />
+
 ## About the Project
 
 Little Village aims to connect parents and caregivers with community members who want to donate essential items such as baby clothing, strollers, diapers, feeding supplies, toys, and other necessities.
