@@ -3,6 +3,15 @@
 
 Little Village is a full-stack, community-driven marketplace that connects new and expecting parents in low-income communities with free newborn and infant essentials, making the transition into parenthood more accessible and affordable.
 
+## Project Preview & Link 
+
+Render: https://little-village.onrender.com/
+
+<img width="1512" height="905" alt="Project Preview" src="https://github.com/user-attachments/assets/142dd3ac-f04d-4b00-b705-6b940cd3c215" />
+
+<img width="1219" height="904" alt="Project Preview-1" src="https://github.com/user-attachments/assets/6499671c-6ca0-4ec1-b7d2-cee7dac4ee9e" />
+
+
 ## About the Project
 
 The goal of Little Village is to connect parents and caregivers with community members who want to donate essential items such as baby clothing, strollers, diapers, feeding supplies, toys, and other necessities.
