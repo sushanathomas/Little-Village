@@ -135,88 +135,15 @@ const createDonation = async (req, res) => {
     }
 };
 
-// READ - Retrieve available donations with search and filters
+// READ - Show available donations, newest first
 const getDonations = async (req, res) => {
     try {
-        const search = typeof req.query.search === 'string'
-            ? req.query.search.trim().slice(0, 100)
-            : '';
-
-        const category = typeof req.query.category === 'string'
-            ? req.query.category
-            : '';
-
-        const condition = typeof req.query.condition === 'string'
-            ? req.query.condition
-            : '';
-
-        const ageRange = typeof req.query.ageRange === 'string'
-            ? req.query.ageRange
-            : '';
-
-        // Only display available donations
-        const filter = {
+        const donations = await Donation.find({
             available: true,
             status: 'Available'
-        };
+        }).sort({ createdAt: -1 });
 
-        // Apply selected filters
-        if (category) {
-            filter.category = category;
-        }
-
-        if (condition) {
-            filter.condition = condition;
-        }
-
-        if (ageRange) {
-            filter.ageRange = ageRange;
-        }
-
-        // Search across donation information
-        if (search) {
-            const searchWords = search.split(/\s+/);
-
-            filter.$and = searchWords.map(word => {
-
-                const escapedWord = word.replace(
-                    /[.*+?^${}()|[\]\\]/g,
-                    '\\$&'
-                );
-
-                const searchPattern = new RegExp(escapedWord, 'i');
-
-                if (word.toLowerCase() === 'new') {
-                    return {
-                        condition: 'New'
-                    };
-                }
-
-                return {
-                    $or: [
-                        { title: searchPattern },
-                        { description: searchPattern },
-                        { category: searchPattern },
-                        { condition: searchPattern },
-                        { ageRange: searchPattern },
-                        { location: searchPattern },
-                        { zipCode: searchPattern }
-                    ]
-                };
-            });
-        }
-
-        const donations = await Donation.find(filter)
-            .sort({ createdAt: -1 });
-
-        res.render('browse', {
-            donations,
-            search,
-            category,
-            condition,
-            ageRange
-        });
-
+        res.render('browse', { donations });
     } catch (err) {
         console.error(err);
 

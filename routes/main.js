@@ -46,10 +46,14 @@ router.get('/donations/:id', donationsController.getDonationDetails);
 // ===== GET - GUEST ROUTES =====
 
 // Display signup page
-router.get('/signup', ensureGuest, authController.getSignup);
+router.get('/signup', ensureGuest, (req, res) => {
+    res.redirect('/?account=signup#home-account');
+});
 
 // Display login page
-router.get('/login', ensureGuest, authController.getLogin);
+router.get('/login', ensureGuest, (req, res) => {
+    res.redirect('/#home-account');
+});
 
 
 // ===== GET - PROTECTED ROUTES =====

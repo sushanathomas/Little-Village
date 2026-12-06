@@ -3,11 +3,24 @@
     <nav>
         <h1>
             <a href="/">
-                <img class="nav-logo" src="/imgs/little-village-logo.png" alt="Little Village home" width="2201" height="714">
+                <img 
+                class="nav-logo" 
+                src="/imgs/little-village-logo.png" 
+                alt="Little Village home" 
+                width="2201" 
+                height="714">
             </a>
         </h1>
 
-        <ul>
+        <button 
+        class="nav-toggle" type="button" 
+        aria-label="Toggle navigation menu" 
+        aria-expanded="false"
+        aria-controls="site-nav-links" hidden>
+        <span aria-hidden="true">☰</span>
+        </button>
+
+        <ul id="site-nav-links">
             <!-- Public navigation links -->
             <li><a href="/">Home</a></li>
             <li><a href="/about">About Us</a></li>
@@ -21,19 +34,22 @@
                 
 
                 <li>
-                    <form action="/logout" method="POST" class="logout-form">
-                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                        <button type="submit" class="logout-btn">Log Out</button>
+                    <form 
+                    action="/logout" 
+                    method="POST" 
+                    class="logout-form">
+                        <input 
+                        type="hidden" 
+                        name="_csrf" 
+                        value="<%= csrfToken %>">
+                        <button 
+                        type="submit" 
+                        class="logout-btn">Log Out</button>
                     </form>
                 </li>
-
-                <% } else { %>
-
-                    <!-- Guest navigation -->
-                    <li><a href="/login">Log In</a></li>
-                    <li><a href="/signup">Sign Up</a></li>
-
-                    <% } %>
+                <% } %>
         </ul>
     </nav>
 </header>
+
+<script src="/js/navigation.js" defer></script>

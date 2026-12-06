@@ -16,7 +16,7 @@
     <%- include('partials/header') %>
 
         <main>
-<!-- Hero section -->
+            <!-- Hero section -->
             <section class="hero">
                 <p class="hero-label">Built on Community</p>
 
@@ -30,138 +30,102 @@
                 <div class="hero-buttons">
                     <a href="/browse">Find Essentials</a>
                     <a href="/donate">Give an Item</a>
+                </div>
+                </section>
+            <% if (!user) { %>
+                <section id="home-account" class="home-account" aria-labelledby="home-account-title">
+                    <div class="home-account-intro">
+                        <h2>Give what you can. Find what you need.</h2>
+                        <p>
+                            Little Village is a place for neighbors to share free baby essentials, from clothes their
+                            children have
+                            outgrown to unopened diapers and wipes.
+                        </p>
+                        <a href="/browse">Browse available donations</a>
                     </div>
-                    </section>
-                    
-                    <!-- Family photo carousel -->
-                    <section class="family-section" aria-label="Family photo carousel">
-                    
-                        <div class="family-carousel">
-                    
-                            <div class="family-gallery">
-                    
-                                <img src="/imgs/families/family1.jpeg" alt="Parents smiling with their baby" class="family-slide active">
-                    
-                                <img src="/imgs/families/family2.jpg" alt="Parents holding their sleeping newborn"
-                                    class="family-slide family-two">
-                    
-                                <img src="/imgs/families/family3.jpeg" alt="Parents cradling their newborn" class="family-slide">
-                    
-                                <img src="/imgs/families/family4.jpeg" alt="Parents smiling at their infant"
-                                    class="family-slide family-four">
-                    
-                                <img src="/imgs/families/family5.jpg" alt="Family portrait" class="family-slide">
-                    
-                                <img src="/imgs/families/family6.jpg" alt="Family portrait" class="family-slide">
-                    
-                                <img src="/imgs/families/family7.jpg" alt="Family portrait" class="family-slide">
-                    
-                                <img src="/imgs/families/family8.jpeg" alt="Family portrait" class="family-slide">
-                    
-                            </div>
-                    
-                            <!-- Carousel arrows -->
-                    
-                            <button id="previousPhoto" class="carousel-prev" type="button" aria-label="Previous photograph" hidden>
-                                &#10094;
-                            </button>
-                    
-                            <button id="nextPhoto" class="carousel-next" type="button" aria-label="Next photograph" hidden>
-                                &#10095;
-                            </button>
-                    
+                    <div class="home-account-panel">
+                        <%- include('partials/authMessages') %>
+                            <div class="home-account-switch" hidden>
+                                <button type="button" aria-controls="home-login-panel" aria-pressed="true">Sign In</button>
+                                <button type="button" aria-controls="home-signup-panel" aria-pressed="false">Sign Up</button>
                         </div>
-                    
-                        <!-- Carousel indicators -->
-                    
-                        <div class="gallery-controls" hidden>
-                    
-                            <div class="gallery-dots"></div>
-                    
-                            <button id="pauseGallery" type="button">
-                                Pause
-                            </button>
-                    
+                        <div id="home-login-panel">
+                            <h2 id="home-account-title">Log in to Little Village</h2>
+                            <form action="/login" method="POST">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <label for="home-login-email">Email address</label>
+                                <input id="home-login-email" name="email" type="email" autocomplete="email" required>
+                                <label for="home-login-password">Password</label>
+                                <input id="home-login-password" name="password" type="password" autocomplete="current-password" required>
+                                <button type="submit">Sing In</button>
+                            </form>
                         </div>
-                    
-                    </section>
-                    
-                    <!-- Donation categories -->
-                    <section class="home-categories">
-                        <h2>Find What Your Little One Needs</h2>
-                        <p>Explore essentials shared by your community.</p>
-                    
-                        <div class="category-container">
-                    
-                            <a href="/browse?category=Baby%20Clothing" class="category-card">
-                                <span>👕</span>
-                                <h3>Baby Clothing</h3>
-                            </a>
-                    
-                            <a href="/browse?category=Feeding%20Essentials" class="category-card">
-                                <span>🍼</span>
-                                <h3>Feeding Essentials</h3>
-                            </a>
-                    
-                            <a href="/browse?category=Baby%20gear" class="category-card">
-                                <span>🧸</span>
-                                <h3>Baby Gear</h3>
-                            </a>
-                    
-                            <a href="/browse?category=Books" class="category-card">
-                                <span>📚</span>
-                                <h3>Books</h3>
-                            </a>
-                    
+                        <div id="home-signup-panel">
+                            <h2>Create an account</h2>
+                            <form action="/signup" method="POST">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <label for="home-signup-name">Name</label>
+                                <input id="home-signup-name" name="userName" type="text" autocomplete="name" maxlength="80" required>
+                                <label for="home-signup-email">Email address</label>
+                                <input id="home-signup-email" name="email" type="email" autocomplete="email" required>
+                                <label for="home-signup-password">Password</label>
+                                <input id="home-signup-password" name="password" type="password" autocomplete="new-password" minlength="6"
+                                    required>
+                                <label for="home-signup-confirm">Confirm password</label>
+                                <input id="home-signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8"
+                                    required>
+                                <button type="submit">Sign Up</button>
+                            </form>
                         </div>
-                    </section>
-                    
+                </section>
+                <% } %>
+
                     <!-- How Little Village works -->
                     <section class="how-it-works">
                         <h2>How It Works</h2>
-                    
+
                         <div class="steps-container">
-                    
+
                             <article class="step">
                                 <h3>Browse</h3>
                                 <p>Explore free baby essentials donated by your community.</p>
                             </article>
-                    
+
                             <article class="step">
                                 <h3>Request</h3>
                                 <p>Find something you need and submit a request to the donor.</p>
                             </article>
-                    
+
                             <article class="step">
                                 <h3>Connect</h3>
                                 <p>Coordinate a pickup once your request has been accepted.</p>
                             </article>
 
-                </div>
-            </section>
-<!-- Community mission -->
-<section class="community-section">
-    <h2>It Takes a Village.</h2>
+                        </div>
+                        </section>
+                        <!-- Community mission -->
+                        <section class="community-section">
+                            <h2>It Takes a Village.</h2>
 
-    <p>
-        We believe every family deserves access to the essentials
-        they need. Together, we can support growing families,
-        reduce waste and build a stronger community.
-    </p>
+                        <p>
+                            We believe every family deserves access to the essentials
+                            they need. Together, we can support growing families,
+                            reduce waste and build a stronger community.
+                        </p>
 
-    <a href="/donate">Make a Difference</a>
-</section>
+                        <a href="/donate">Make a Difference</a>
+                        </section>
 
         </main>
 
         <!-- Footer -->
         <footer class="site-footer">
-            <p>&copy; 2026 Little Village. Built on community. A little kindness goes a long way. Created by Sushana Thomas 🧸</p>
+            <p>&copy; 2026 Little Village. Built on community. A little kindness goes a long way. Created by Sushana
+                Thomas 🧸</p>
         </footer>
-        
-        
-        <!-- External JavaScript -->
-        <script src="/js/home.js"></script>
+
+        <!-- External Link -->
+        <script src="/js/home-account.js"></script>
 </body>
 
 </html>

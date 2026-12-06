@@ -15,10 +15,6 @@ const flashRedirect = (req, res, next, type, message, path) => {
     });
 };
 
-// Display signup page
-const getSignup = (req, res) => {
-    res.render('signup');
-};
 
 // Register a new user
 const postSignup = async (req, res, next) => {
@@ -47,9 +43,9 @@ const postSignup = async (req, res, next) => {
                 'Please enter a valid email address.', '/signup');
         }
 
-        if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
+        if (password.length < 6 || Buffer.byteLength(password, 'utf8') > 72) {
             return flashRedirect(req, res, next, 'errors',
-                'Password must be at least 8 characters and no more than 72 bytes.',
+                'Password must be at least 6 characters and no more than 72 bytes.',
                 '/signup');
         }
 
@@ -89,11 +85,6 @@ const postSignup = async (req, res, next) => {
         console.error(err);
         res.status(500).send('Unable to create account. Please try again.');
     }
-};
-
-// Display login page
-const getLogin = (req, res) => {
-    res.render('login');
 };
 
 // Authenticate user and handle login results
@@ -161,9 +152,7 @@ const logout = (req, res, next) => {
 
 // Export authentication functions
 module.exports = {
-    getSignup,
     postSignup,
-    getLogin,
     postLogin,
     logout
 };

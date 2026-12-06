@@ -200,54 +200,6 @@ nav a:hover {
     border-radius: 16px;
 }
 
-
-/* Donation categories */
-
-.home-categories {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 70px 5%;
-    text-align: center;
-}
-
-.home-categories h2 {
-    font-size: 36px;
-    margin: 0 0 15px;
-}
-
-.home-categories p {
-    color: #75665B;
-    margin-bottom: 30px;
-}
-
-.category-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 20px;
-}
-
-.category-card {
-    background-color: #FFFDF7;
-    border: 1px solid #D8C7B5;
-    border-radius: 12px;
-    padding: 30px 15px;
-    text-decoration: none;
-}
-
-.category-card span {
-    font-size: 40px;
-}
-
-.category-card h3 {
-    font-size: 20px;
-    margin: 15px 0 0;
-}
-
-.category-card:hover {
-    background-color: #D8C7B5;
-}
-
-
 /* How Little Village works */
 
 .how-it-works {
@@ -458,22 +410,16 @@ nav a:hover {
         font-size: 16px;
     }
 
-    .category-container {
-        grid-template-columns: 1fr 1fr;
-    }
-
     .steps-container {
         grid-template-columns: 1fr;
         gap: 15px;
     }
 
-    .home-categories,
     .how-it-works,
     .community-section {
         padding: 40px 20px;
     }
 
-    .home-categories h2,
     .how-it-works h2,
     .community-section h2 {
         font-size: 30px;
@@ -522,20 +468,9 @@ nav a:hover {
         width: 100%;
         max-width: 260px;
         text-align: center;
-    }
-
-    .category-container {
-        grid-template-columns: 1fr;
-    }
-
-    .category-card {
-        padding: 20px;
-    }
-
-    .category-card span {
-        font-size: 32px;
-    }
+    
 }
+
 
 /* ===================================
    ACCESSIBILITY
@@ -613,4 +548,39 @@ summary:focus-visible {
     display: block;
     width: clamp(140px, 20vw, 190px);
     height: auto;
+}
+/* Keep the hamburger button out of the desktop navigation. */
+.nav-toggle {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    header nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        text-align: left;
+    }
+
+    .nav-toggle:not([hidden]) {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #D8C7B5;
+        border-radius: 6px;
+        background: transparent;
+        color: #40271F;
+        font-size: 24px;
+    }
+
+    #site-nav-links {
+        flex: 0 0 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .nav-toggle:not([hidden])[aria-expanded="false"]+#site-nav-links {
+        display: none;
+    }
 }
