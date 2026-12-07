@@ -36,7 +36,7 @@ router.get('/about', (req, res) => {
     res.render('about');
 });
 
-// Display available donations, search and filters
+// Display available donations, newest first
 router.get('/browse', donationsController.getDonations);
 
 // Display individual donation details

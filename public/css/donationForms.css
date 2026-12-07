@@ -51,14 +51,14 @@
 .donation-guidelines {
     margin-bottom: 30px;
     padding: 24px 0;
-        border-block: 1px solid #D8C7B5;
-        font-family: Georgia, serif;
-        font-weight: 400;
+    border-block: 1px solid #D8C7B5;
+    font-family: Georgia, serif;
+    font-weight: 400;
 }
 
 .guidelines-heading h2 {
     font-size: clamp(1.5rem, 4vw, 1.875rem);
-        margin: 0 0 8px;
+    margin: 0 0 8px;
 }
 
 .guidelines-heading p {
@@ -107,12 +107,12 @@
 }
 
 .guidelines-accepted {
-    background-color: #E4E8D5;
+    background: #E4E8D5;
     border: 1px solid #A4AC86;
 }
 
 .guidelines-unaccepted {
-    background-color: #F5E1D9;
+    background: #F5E1D9;
     border: 1px solid #B67C58;
 }
 
@@ -142,7 +142,7 @@
 /* Community reminder */
 
 .guidelines-reminder {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     border-radius: 10px;
     padding: 15px 20px;
@@ -159,7 +159,7 @@
 /* Donation form container */
 
 .donation-form {
-    background-color: #40271F;
+    background: #40271F;
     color: #FFFFFF;
     border: 1px solid #D8C7B5;
     border-radius: 20px;
@@ -217,7 +217,7 @@
     width: 100%;
     min-width: 0;
     padding: 13px 15px;
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     color: #40271F;
     border: 1px solid #D8C7B5;
     border-radius: 8px;
@@ -266,7 +266,7 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     color: #40271F;
     border: 2px dashed #D8C7B5;
     border-radius: 12px;
@@ -294,7 +294,7 @@
 .upload-area input::file-selector-button {
     padding: 10px 15px;
     margin-right: 10px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     border: none;
     border-radius: 8px;
@@ -304,7 +304,7 @@
 }
 
 .upload-area input::file-selector-button:hover {
-    background-color: #A4AC86;
+    background: #A4AC86;
 }
 
 .upload-area .field-help {
@@ -317,7 +317,7 @@
 .current-image {
     max-width: 350px;
     margin: 20px auto;
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     border: 1px solid #D8C7B5;
     border-radius: 12px;
     overflow: hidden;
@@ -331,7 +331,7 @@
 }
 
 .form-image-placeholder {
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     border: 1px dashed #D8C7B5;
     border-radius: 12px;
     padding: 25px;
@@ -372,24 +372,23 @@
 
 .form-submit {
     flex: 2;
-    background-color: #A4AC86;
+    background: #A4AC86;
     color: #40271F;
 }
 
 .form-submit:hover {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
 }
 
 .form-cancel {
     flex: 1;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
 }
 
 .form-cancel:hover {
-    background-color: #FAFBE8;
+    background: #FAFBE8;
 }
-
 
 /* ===================================
    RESPONSIVE DESIGN
@@ -502,7 +501,7 @@
 
 /* Ink & Linen donation guidelines */
 .donate-page .donation-guidelines {
-    background-color: #F6F0E6;
+    background: #F6F0E6;
     color: #40271F;
     border: 1px solid #D6CABC;
     border-radius: 9px;

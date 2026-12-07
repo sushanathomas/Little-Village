@@ -22,7 +22,6 @@
     text-decoration: underline;
 }
 
-
 /* Donation layout */
 
 .donation-details {
@@ -32,11 +31,10 @@
     align-items: start;
 }
 
-
 /* Donation photograph */
 
 .donation-details-image {
-    background-color: #FFFDF7;
+    background: #FFFDF7;
     border: 1px solid #D8C7B5;
     border-radius: 20px;
     overflow: hidden;
@@ -55,7 +53,7 @@
     align-items: center;
     justify-content: center;
     height: 480px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
 }
 
 .image-placeholder span {
@@ -65,7 +63,6 @@
 .image-placeholder p {
     font-size: 14px;
 }
-
 
 /* Donation information */
 
@@ -101,7 +98,6 @@
     font-weight: 600;
 }
 
-
 /* Donation availability */
 
 .donation-status {
@@ -113,20 +109,19 @@
 }
 
 .donation-status.available {
-    background-color: #A4AC86;
+    background: #A4AC86;
     color: #293B2C;
 }
 
 .donation-status.reserved {
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
 }
 
 .donation-status.claimed {
-    background-color: #B67C58;
+    background: #B67C58;
     color: #26170F;
 }
-
 
 /* Donation request actions */
 
@@ -142,7 +137,7 @@
     display: block;
     width: 100%;
     padding: 14px 24px;
-    background-color: #40271F;
+    background: #40271F;
     color: #FAFBE8;
     border: none;
     border-radius: 30px;
@@ -164,12 +159,11 @@
 
 .request-notice {
     padding: 15px 20px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     border-radius: 10px;
     font-size: 14px;
     margin: 0;
 }
-
 
 /* Donation description */
 
@@ -193,7 +187,6 @@
     overflow-wrap: break-word;
 }
 
-
 /* ===================================
    COMMUNITY COMMENTS
 =================================== */
@@ -201,7 +194,7 @@
 .comments-section {
     margin-top: 30px;
     padding: 30px;
-    background-color: #FFFDF7;
+    background: #FFFDF7;
     border: 1px solid #D8C7B5;
     border-radius: 16px;
 }
@@ -226,7 +219,6 @@
     margin: 0;
 }
 
-
 /* Comment form */
 
 .comment-form {
@@ -248,7 +240,7 @@
     padding: 12px 15px;
     text-align: left;
     line-height: 1.5;
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     color: #40271F;
     border: 1px solid #D8C7B5;
     border-radius: 10px;
@@ -263,7 +255,7 @@
 
 .comment-form button {
     padding: 12px 25px;
-    background-color: #40271F;
+    background: #40271F;
     color: #FAFBE8;
     border: none;
     border-radius: 30px;
@@ -271,14 +263,13 @@
 }
 
 .comment-form button:hover {
-    background-color: #5C3D30;
+    background: #5C3D30;
 }
-
 
 /* Guest comment message */
 
 .comment-login {
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     padding: 15px 20px;
     border: 1px solid #D8C7B5;
     border-radius: 10px;
@@ -293,7 +284,6 @@
     font-weight: 600;
 }
 
-
 /* Comment cards */
 
 .comments-container {
@@ -304,7 +294,7 @@
 }
 
 .comment-card {
-    background-color: #FAFBE8;
+    background: #FAFBE8;
     border: 1px solid #D8C7B5;
     border-radius: 12px;
     padding: 20px;
@@ -317,7 +307,6 @@
     gap: 12px;
 }
 
-
 /* Comment profile photograph */
 
 .comment-avatar {
@@ -327,7 +316,7 @@
     flex-shrink: 0;
     width: 48px;
     height: 48px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     border-radius: 50%;
     overflow: hidden;
 }
@@ -342,7 +331,6 @@
     height: 100%;
     object-fit: cover;
 }
-
 
 /* Comment author */
 
@@ -371,22 +359,21 @@
     margin-left: 8px;
 }
 
-
 /* Comment message */
 
 .comment-text {
     font-size: 15px;
     margin: 15px 0;
-    white-space: pre-wrap;
+    text-align: left;
+    white-space: pre-line;
     overflow-wrap: break-word;
 }
-
 
 /* Delete comment button */
 
 .delete-comment-button {
     padding: 7px 14px;
-    background-color: transparent;
+    background: transparent;
     color: #8B3E35;
     border: 1px solid #8B3E35;
     border-radius: 20px;
@@ -394,10 +381,9 @@
 }
 
 .delete-comment-button:hover {
-    background-color: #8B3E35;
+    background: #8B3E35;
     color: #FFFFFF;
 }
-
 
 /* Empty comments */
 
@@ -410,7 +396,6 @@
 .empty-comments p {
     margin: 5px 0;
 }
-
 
 /* ===================================
    RESPONSIVE DESIGN
@@ -433,7 +418,6 @@
         font-size: 36px;
     }
 }
-
 
 /* Small tablets */
 
@@ -461,7 +445,6 @@
         padding: 24px;
     }
 }
-
 
 /* Mobile phones */
 

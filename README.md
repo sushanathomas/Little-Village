@@ -1,42 +1,70 @@
 # Little Village 🧸
 
-Little Village is a community donation marketplace that helps new and expecting parents and caregivers find free newborn and infant essentials. It connects families with neighbors who have items to give and helps keep gently used essentials in circulation.
+<img src="public/imgs/little-village-logo.png" alt="Little Village teddy bear logo" width="300">
 
-## Live Demo
+Little Village is a community donation marketplace where families can find free baby essentials and neighbors can pass along items their children have outgrown.
 
-[Visit Little Village on Render](https://little-village.onrender.com/)
+I built this full-stack app for Resilient Coders Demo Day.
+
+**[Open the Render demo](https://little-village.onrender.com/)** · **[Run it locally](#run-locally)**
+
+The hosted demo is available when the Render service is running. This README describes the `little-village-comunity` branch.
+
+## Why I built Little Village
+
+I grew up in Jamaica. We didn’t have much, but if you cooked, you fed somebody else’s children too. If a parent needed someone to watch their kids, a neighbor would help. People shared food, household items, and whatever else they could. No child was ever really alone.
+
+As I got older, I saw friends and family struggle through the first few years of their children’s lives. Baby essentials were expensive, and there often weren’t enough people around to lend a hand. I built Little Village to make it easier to pass along things like a bag of baby clothes to another family. It helps that family stretch their budget and keeps good things in use longer.
 
 ## What you can do
 
-- Browse available donations and filter by category, condition, or age range.
-- Create an account to post donations, upload photos, and manage listings from your dashboard.
-- Open a donation to read its details, leave a comment, or request the item.
-- Review requests for your donations and share pickup instructions after accepting a request.
-- Edit your profile and upload a profile photo.
-
-The donation form includes guidelines on which items the community accepts.
+| Feature | How it works |
+| --- | --- |
+| **Browse donations** | See available items, newest first, without creating an account. |
+| **Sign up or log in** | Use the account forms on the homepage. |
+| **Post a donation** | Add item details and an optional photo. The donation form includes guidelines on what can be donated. |
+| **Request an item** | Open a listing and send a request to the donor. Signed-in members can also leave comments. |
+| **Manage donations and requests** | Use the dashboard to manage listings, respond to requests, and share pickup instructions after accepting a request. |
+| **Edit your profile** | Update your profile information and add a profile photo. |
 
 ## Tech stack
 
-- **Frontend** — EJS templates, HTML, CSS, and JavaScript
+- **Frontend** — EJS, HTML, CSS, and JavaScript
 - **Backend** — Node.js and Express
 - **Database** — MongoDB and Mongoose
 - **Authentication** — Passport.js and Express sessions
 - **Image uploads** — Multer and Cloudinary
 
+## How the app works
+
+Little Village uses a routes, controllers, models, and views structure. For example, when a visitor opens `/browse`, an Express route calls the donations controller. The controller uses the `Donation` model to fetch available items from MongoDB, sorts them newest first, and passes the results to `browse.ejs` to display the cards.
+
+When a donor attaches a photo, Multer receives the upload and Cloudinary stores the image. The donation record stores the photo URL, which Browse and the item detail page use to display the image.
+
+```text
+server.js     Express app setup
+routes/       Page, form, and API routes
+controllers/  Account, donation, comment, and request logic
+models/       Mongoose schemas
+middleware/   Authentication, uploads, CSRF, and rate limiting
+config/       Database and Passport setup
+views/        EJS pages and shared templates
+public/       Stylesheets, browser JavaScript, and images
+```
+
 ## Run locally
 
-You’ll need Node.js, npm, a MongoDB database, and a Cloudinary account if you want to test image uploads.
+You’ll need Node.js 20.19 or later, npm, a MongoDB database, and Cloudinary credentials to test photo uploads.
 
-1. Clone the project and install its dependencies.
+1. Clone the project and install dependencies.
 
    ```bash
-   git clone --branch frontend-final https://github.com/sushanathomas/Little-Village.git
+   git clone --branch little-village-comunity https://github.com/sushanathomas/Little-Village.git
    cd Little-Village
    npm ci
    ```
 
-2. Create `config/.env` with your own values. Use a long, random value for `SESSION_SECRET`. Keep this file private.
+2. Create a file named `config/.env` with your own values. Use a long, random session secret and keep this file out of Git.
 
    ```dotenv
    DB_STRING=your_mongodb_connection_string
@@ -46,7 +74,7 @@ You’ll need Node.js, npm, a MongoDB database, and a Cloudinary account if you 
    CLOUDINARY_API_SECRET=your_cloudinary_api_secret
    ```
 
-3. Start the app.
+3. Start the development server.
 
    ```bash
    npm run dev
@@ -56,13 +84,21 @@ You’ll need Node.js, npm, a MongoDB database, and a Cloudinary account if you 
 
 ## Donation API
 
-Little Village exposes its own read-only JSON endpoints for donation data.
+The app exposes two read-only JSON endpoints for available donations.
 
-| Method | Endpoint | Description |
+| Method | Endpoint | Returns |
 | --- | --- | --- |
-| GET | `/api/donations` | List donations |
-| GET | `/api/donations/:id` | Get a donation by ID |
+| `GET` | `/api/donations` | Up to 100 available donations, newest first |
+| `GET` | `/api/donations/:id` | One available donation by its MongoDB ID |
+
+## Try the marketplace flow
+
+1. Create an account on Home and sign in.
+2. Post a test donation with a photo. Check that the photo appears on Browse and on the item detail page.
+3. Use a second account to request the item.
+4. Return to the donor account, accept the request in the dashboard, and add pickup instructions.
+5. Sign in as the requester to check that the pickup instructions appear.
 
 ## Author
 
-Sushana Thomas
+**Sushana Thomas** · [GitHub](https://github.com/sushanathomas)

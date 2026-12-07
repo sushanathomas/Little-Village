@@ -331,10 +331,12 @@
 
                     </div>
 
-                    <span class="request-count">
-                        <%= incomingRequests.length %> Requests
-                    </span>
-
+                    <% const activeIncomingCount=incomingRequests.filter(request=>
+                        request.status === 'Pending' || request.status === 'Accepted'
+                        ).length; %>
+                        <span class="request-count">
+                            <%= activeIncomingCount %> active <%= activeIncomingCount===1 ? 'request' : 'requests' %>
+                        </span>
                 </div>
 
                 <% if (incomingRequests.length===0) { %>
