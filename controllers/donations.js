@@ -135,6 +135,26 @@ const createDonation = async (req, res) => {
     }
 };
 
+// Show the latest available donations to signed-in members.
+const getHome = async (req, res, next) => {
+    try {
+        if (!req.user) {
+            return res.render('index', { recentDonations: [] });
+        }
+
+        const recentDonations = await Donation.find({
+            available: true,
+            status: 'Available'
+        })
+            .sort({ createdAt: -1 })
+            .limit(3);
+
+        res.render('index', { recentDonations });
+    } catch (err) {
+        next(err);
+    }
+};
+
 // READ - Show available donations, newest first
 const getDonations = async (req, res) => {
     try {
@@ -468,11 +488,12 @@ const getDonationDetails = async (req, res) => {
 // Export donation controller functions
 module.exports = {
     createDonation,
+    getHome, 
     getDonations,
     getDashboard,
     getEditDonation,
     updateDonation,
     deleteDonation,
     markAsClaimed,
-    getDonationDetails
+    getDonationDetails,
 };

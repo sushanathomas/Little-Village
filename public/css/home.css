@@ -1,24 +1,22 @@
 /* ===================================
-   LITTLE VILLAGE - HOME ACCOUNT
+   LITTLE VILLAGE - HOMEPAGE
 =================================== */
 
-/* Homepage account section */
+/* Homepage account layout */
 .home-account {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+    width: calc(100% - 48px);
     max-width: 900px;
     margin: 32px auto 56px;
-    width: calc(100% - 32px);
-    overflow: hidden;
-    border: 1px solid #D8C7B5;
-    border-radius: 12px;
-    background: #FFFDF7;
     color: #40271F;
 }
 
+/* Introduction beside the account card */
 .home-account-intro {
-    padding: clamp(24px, 5vw, 48px);
-    background-color: #FAFBE8;
+    padding: clamp(12px, 3vw, 32px) 0;
 }
 
 .home-account-intro h2 {
@@ -31,89 +29,218 @@
     margin: 0 0 20px;
 }
 
+/* Account card */
 .home-account-panel {
-    padding: clamp(24px, 4vw, 40px);
+    min-width: 0;
+    padding: clamp(18px, 4vw, 32px);
+    border: 2px solid #40271F;
+    border-radius: 12px;
+    background: #FAFBE8;
+    box-shadow: 7px 7px 0 #40271F;
 }
 
 .home-account-panel h2 {
     margin: 0 0 20px;
+    text-align: center;
 }
 
+/* Sign In and Sign Up switch */
+.home-account-switch:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.home-account-switch button {
+    padding: 10px 8px;
+    border: 1px solid #40271F;
+    border-radius: 6px;
+    background: #FFFDF7;
+    color: #40271F;
+    font-weight: 700;
+}
+
+.home-account-switch button[aria-pressed="true"] {
+    background: #40271F;
+    color: #FAFBE8;
+}
+
+/* Form fields and submit buttons */
 .home-account-panel form {
     display: grid;
     gap: 8px;
 }
 
-.home-account-panel label,
-.home-account-panel summary {
+.home-account-panel label {
     font-weight: 700;
 }
 
 .home-account-panel input:not([type="hidden"]) {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #A18B7E;
-    border-radius: 6px;
-    background: #FFFFFF;
+    min-width: 0;
+    margin-bottom: 8px;
+    padding: 11px 12px;
+    border: 2px solid #40271F;
+    border-radius: 0;
+    background: #FFFDF7;
     color: #40271F;
+    font-size: 1rem;
 }
 
-.home-account-panel button {
-    justify-self: start;
+.home-account-panel button[type="submit"] {
+    width: 100%;
     margin-top: 8px;
-    padding: 10px 20px;
-    border: 0;
-    border-radius: 6px;
+    padding: 12px;
+    border: 2px solid #40271F;
+    border-radius: 4px;
     background: #40271F;
-    color: #FFFFFF;
-}
-
-.home-account-panel details {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid #D8C7B5;
-}
-
-.home-account-panel summary {
-    cursor: pointer;
-}
-
-.home-account-panel details form {
-    margin-top: 16px;
-}
-
-/* Account form switch */
-.home-account-switch:not([hidden]) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.home-account-panel .home-account-switch button {
-    justify-self: stretch;
-    margin: 0;
-    padding: 10px 12px;
-    border: 1px solid #40271F;
-    background: transparent;
-    color: #40271F;
+    color: #FAFBE8;
     font-weight: 700;
 }
 
-.home-account-panel .home-account-switch button[aria-pressed="true"] {
-    background: #40271F;
-    color: #FFFFFF;
+.home-account-panel button[type="submit"]:hover {
+    background: #5C3D30;
 }
 
+/* ===================================
+   SIGNED-IN WELCOME
+=================================== */
+
+.home-welcome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    width: calc(100% - 48px);
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: clamp(16px, 4vw, 28px);
+    background: #F6F0E6;
+    border: 2px solid #40271F;
+    box-shadow: 5px 5px 0 #40271F;
+}
+
+.home-welcome h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    line-height: 1.15;
+}
+
+.home-welcome p {
+    margin: 0;
+}
+
+.home-welcome-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 2px solid #40271F;
+    background: #40271F;
+    color: #FAFBE8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-welcome-button:hover {
+    background: #5C3D30;
+}
+
+/* ===================================
+   RECENTLY DONATED
+=================================== */
+
+.home-recent {
+    width: calc(100% - 48px);
+    max-width: 1000px;
+    margin: 32px auto 48px;
+}
+
+.home-recent h2 {
+    margin: 0 0 16px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.home-recent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.home-recent-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #FFFDF7;
+    border: 2px solid #40271F;
+    box-shadow: 4px 4px 0 #40271F;
+}
+
+.home-recent-photo,
+.home-recent-photo-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    background: #F6F0E6;
+}
+
+.home-recent-photo {
+    object-fit: contain;
+}
+
+.home-recent-photo-placeholder {
+    display: grid;
+    place-items: center;
+}
+
+.home-recent-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+.home-recent-card-content h3,
+.home-recent-card-content p {
+    margin: 0;
+}
+
+.home-recent-details,
+.home-recent-browse {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 2px solid #40271F;
+    color: #40271F;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.home-recent-details {
+    margin-top: auto;
+    background: #40271F;
+    color: #FAFBE8;
+}
+
+.home-recent-browse {
+    margin-top: 20px;
+    background: #FFFDF7;
+}
 
 /* ===================================
    RESPONSIVE DESIGN
 =================================== */
 
-/* Tablets */
-
 @media (max-width: 650px) {
     .home-account {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .home-recent-grid {
         grid-template-columns: 1fr;
     }
 }

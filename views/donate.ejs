@@ -32,240 +32,142 @@
 
             </section>
 
-            <!-- Donation guidelines -->
-            
-            <section class="donation-guidelines" aria-labelledby="guidelines-heading">
-            
-                <div class="guidelines-heading">
-            
-                    <h2 id="guidelines-heading">🧸 Before you Donate</h2>
-            
-                    <p>
-                        Help us keep Little Village safe, welcoming, and supportive
-                        for every family. Please review our guidelines before donating.
-                    </p>
-            
-                </div>
-            
-                <div class="guidelines-grid">
-            
-                    <!-- Accepted donations -->
-            
-                    <div class="guidelines-accepted">
-            
-                        <h3>✓ What We Accept</h3>
-            
-                        <ul>
-                            <li>New or gently used baby clothing</li>
-                            <li>Clean blankets and linens</li>
-                            <li>Children's books</li>
-                            <li>Clean, age-appropriate toys</li>
-                            <li>Safe baby gear in working condition</li>
-                            <li>Unopened diapers and wipes</li>
-                            <li>Unopened, unexpired hygiene products</li>
-                            <li>Clean feeding essentials in safe condition</li>
-                            <li>Safe maternity and postpartum essentials</li>
-                        </ul>
-            
+            <div class="donate-layout">
+
+                <!-- Donation guidelines -->
+
+                <section class="donation-guidelines" aria-labelledby="guidelines-heading">
+
+                    <div class="guidelines-heading">
+
+                        <h2 id="guidelines-heading">🧸 Before you Donate</h2>
+
+                        <p>
+                            Help us keep Little Village safe, welcoming, and supportive
+                            for every family. Please review our guidelines before donating.
+                        </p>
+
                     </div>
-            
-                    <!-- Unaccepted donations -->
-            
-                    <div class="guidelines-unaccepted">
-            
-                        <h3>✕ What We Cannot Accept</h3>
-            
-                        <ul>
-                            <li>Broken or damaged items</li>
-                            <li>Recalled or unsafe products</li>
-                            <li>Items with missing essential parts</li>
-                            <li>Dirty or heavily stained items</li>
-                            <li>Expired or opened hygiene products</li>
-                            <li>Used car seats</li>
-                            <li>Medications and infant formula</li>
-                            <li>Unsafe infant sleep products</li>
-                            <li>Items that cannot be properly cleaned</li>
-                        </ul>
-            
+
+                    <div class="guidelines-grid">
+
+                        <!-- Accepted donations -->
+
+                        <div class="guidelines-accepted">
+
+                            <h3>✓ What We Accept</h3>
+
+                            <ul>
+                                <li>New or gently used baby clothing</li>
+                                <li>Clean blankets and linens</li>
+                                <li>Children's books</li>
+                                <li>Clean, age-appropriate toys</li>
+                                <li>Safe baby gear in working condition</li>
+                                <li>Unopened diapers and wipes</li>
+                                <li>Unopened, unexpired hygiene products</li>
+                                <li>Clean feeding essentials in safe condition</li>
+                                <li>Safe maternity and postpartum essentials</li>
+                            </ul>
+
+                        </div>
+
+                        <!-- Unaccepted donations -->
+
+                        <div class="guidelines-unaccepted">
+
+                            <h3>✕ What We Cannot Accept</h3>
+
+                            <ul>
+                                <li>Broken or damaged items</li>
+                                <li>Recalled or unsafe products</li>
+                                <li>Items with missing essential parts</li>
+                                <li>Dirty or heavily stained items</li>
+                                <li>Expired or opened hygiene products</li>
+                                <li>Used car seats</li>
+                                <li>Medications and infant formula</li>
+                                <li>Unsafe infant sleep products</li>
+                                <li>Items that cannot be properly cleaned</li>
+                            </ul>
+
+                        </div>
+
                     </div>
-            
-                </div>
-            
-                <!-- Community reminder -->
-            
-                <div class="guidelines-reminder">
-            
-                    <p>
-                        <strong>Give with love. 🧸</strong>
-                        Please donate items in a condition you would feel
-                        comfortable giving to your own family.
-                    </p>
-            
-                </div>
-            
-            </section>
 
-            <!-- Create a new donation -->
+                    <!-- Community reminder -->
 
-            <form action="/donate" method="POST" enctype="multipart/form-data" class="donation-form">
+                    <div class="guidelines-reminder">
 
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <p>
+                            <strong>Give with love. 🧸</strong>
+                            Please donate items in a condition you would feel
+                            comfortable giving to your own family.
+                        </p>
 
-                <h3>Item Information</h3>
+                    </div>
 
-                <p class="required-note">Fields marked with * are required.</p>
+                </section>
+
+                <!-- Create a new donation -->
+
+                <form action="/donate" method="POST" enctype="multipart/form-data" class="donation-form">
+
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <h3>Item Information</h3>
+
+                    <p class="required-note">Fields marked with * are required.</p>
 
 
-                <!-- Item title -->
-
-                <div class="form-group">
-
-                    <label for="title">Name of Item *</label>
-
-                    <input type="text" id="title" name="title" placeholder="e.g. Baby stroller" maxlength="100"
-                        required>
-
-                </div>
-
-
-                <!-- Item description -->
-
-                <div class="form-group">
-
-                    <label for="description">Description *</label>
-
-                    <textarea name="description" id="description" rows="4" maxlength="1000"
-                        placeholder="Tell us a little about your donated item..." required></textarea>
-
-                    <p class="field-help">Maximum 1,000 characters.</p>
-
-                </div>
-
-
-                <!-- Category and age range -->
-
-                <div class="form-row">
+                    <!-- Item title -->
 
                     <div class="form-group">
 
-                        <label for="category">Category *</label>
+                        <label for="title">Name of Item *</label>
 
-                        <select name="category" id="category" required>
-
-                            <option value="" disabled selected>
-                                Select a category
-                            </option>
-
-                            <option value="Books">Books</option>
-                            <option value="Baby Clothing">Baby Clothing</option>
-                            <option value="Baby gear">Baby Gear</option>
-                            <option value="Bath & Hygiene">Bath &amp; Hygiene</option>
-                            <option value="Diapers & Wipes">Diapers &amp; Wipes</option>
-                            <option value="Feeding Essentials">Feeding Essentials</option>
-                            <option value="Maternity & Postpartum">Maternity &amp; Postpartum</option>
-                            <option value="Sleep Essentials">Sleep Essentials</option>
-                            <option value="Toys & Development">Toys &amp; Development</option>
-                            <option value="Other Essentials">Other Essentials</option>
-
-                        </select>
+                        <input type="text" id="title" name="title" placeholder="e.g. Baby stroller" maxlength="100"
+                            required>
 
                     </div>
+
+
+                    <!-- Item description -->
 
                     <div class="form-group">
 
-                        <label for="ageRange">Age Range *</label>
+                        <label for="description">Description *</label>
 
-                        <select name="ageRange" id="ageRange" required>
+                        <textarea name="description" id="description" rows="4" maxlength="1000"
+                            placeholder="Tell us a little about your donated item..." required></textarea>
 
-                            <option value="" disabled selected>
-                                Select an age range
-                            </option>
-
-                            <option value="0-3 Months">0-3 Months</option>
-                            <option value="3-6 Months">3-6 Months</option>
-                            <option value="6-12 Months">6-12 Months</option>
-                            <option value="12-24 Months">12-24 Months</option>
-                            <option value="24-36 Months">24-36 Months</option>
-                            <option value="All Ages">All Ages</option>
-                            <option value="Not Specified">Not Specified</option>
-
-                        </select>
+                        <p class="field-help">Maximum 1,000 characters.</p>
 
                     </div>
 
-                </div>
 
-
-                <!-- Item condition -->
-
-                <div class="form-group">
-
-                    <label for="condition">Condition *</label>
-
-                    <select name="condition" id="condition" required>
-
-                        <option value="" disabled selected>
-                            Select a condition
-                        </option>
-
-                        <option value="New">New</option>
-                        <option value="Like new">Like new</option>
-                        <option value="Good">Good</option>
-                        <option value="Fair">Fair</option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Pickup information -->
-
-                <div class="form-section">
-
-                    <h3>Pickup Information</h3>
-
-                    <p class="section-help">
-                        Let families know the general area where
-                        your item can be collected.
-                    </p>
+                    <!-- Category and age range -->
 
                     <div class="form-row">
 
                         <div class="form-group">
 
-                            <label for="location">
-                                Pickup Neighborhood *
-                            </label>
+                            <label for="category">Category *</label>
 
-                            <select name="location" id="location" required>
+                            <select name="category" id="category" required>
 
                                 <option value="" disabled selected>
-                                    Select a neighborhood
+                                    Select a category
                                 </option>
 
-                                <option value="Boston">Boston</option>
-                                <option value="Roslindale">Roslindale</option>
-                                <option value="Roxbury">Roxbury</option>
-                                <option value="Dorchester">Dorchester</option>
-                                <option value="Mattapan">Mattapan</option>
-                                <option value="Downtown">Downtown</option>
-                                <option value="Charlestown">Charlestown</option>
-                                <option value="West Roxbury">West Roxbury</option>
-                                <option value="Hyde Park">Hyde Park</option>
-                                <option value="Jamaica Plain">Jamaica Plain</option>
-                                <option value="Brighton">Brighton</option>
-                                <option value="Allston">Allston</option>
-                                <option value="Mission Hill">Mission Hill</option>
-                                <option value="South Boston">South Boston</option>
-                                <option value="East Boston">East Boston</option>
-                                <option value="Chinatown">Chinatown</option>
-                                <option value="North End">North End</option>
-                                <option value="West End">West End</option>
-                                <option value="Fenway">Fenway</option>
-                                <option value="Back Bay">Back Bay</option>
-                                <option value="Beacon Hill">Beacon Hill</option>
-                                <option value="Kenmore">Kenmore</option>
-                                <option value="Central Boston">Central Boston</option>
+                                <option value="Books">Books</option>
+                                <option value="Baby Clothing">Baby Clothing</option>
+                                <option value="Baby gear">Baby Gear</option>
+                                <option value="Bath & Hygiene">Bath &amp; Hygiene</option>
+                                <option value="Diapers & Wipes">Diapers &amp; Wipes</option>
+                                <option value="Feeding Essentials">Feeding Essentials</option>
+                                <option value="Maternity & Postpartum">Maternity &amp; Postpartum</option>
+                                <option value="Sleep Essentials">Sleep Essentials</option>
+                                <option value="Toys & Development">Toys &amp; Development</option>
+                                <option value="Other Essentials">Other Essentials</option>
 
                             </select>
 
@@ -273,75 +175,167 @@
 
                         <div class="form-group">
 
-                            <label for="zipCode">ZIP Code *</label>
+                            <label for="ageRange">Age Range *</label>
 
-                            <input type="text" id="zipCode" name="zipCode" placeholder="e.g. 02124" pattern="[0-9]{5}"
-                                inputmode="numeric" maxlength="5" required>
+                            <select name="ageRange" id="ageRange" required>
+
+                                <option value="" disabled selected>
+                                    Select an age range
+                                </option>
+
+                                <option value="0-3 Months">0-3 Months</option>
+                                <option value="3-6 Months">3-6 Months</option>
+                                <option value="6-12 Months">6-12 Months</option>
+                                <option value="12-24 Months">12-24 Months</option>
+                                <option value="24-36 Months">24-36 Months</option>
+                                <option value="All Ages">All Ages</option>
+                                <option value="Not Specified">Not Specified</option>
+
+                            </select>
 
                         </div>
 
                     </div>
 
-                    <p class="field-help">
-                        Please do not include your personal address.
-                        Pickup details can be shared privately after
-                        accepting a request.
-                    </p>
 
-                </div>
+                    <!-- Item condition -->
+
+                    <div class="form-group">
+
+                        <label for="condition">Condition *</label>
+
+                        <select name="condition" id="condition" required>
+
+                            <option value="" disabled selected>
+                                Select a condition
+                            </option>
+
+                            <option value="New">New</option>
+                            <option value="Like new">Like new</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+
+                        </select>
+
+                    </div>
 
 
-                <!-- Donation photograph -->
+                    <!-- Pickup information -->
 
-                <div class="form-section">
+                    <div class="form-section">
 
-                    <h3>Donation Photograph</h3>
+                        <h3>Pickup Information</h3>
 
-                    <p class="section-help">
-                        Help families see the actual item you are donating.
-                    </p>
+                        <p class="section-help">
+                            Let families know the general area where
+                            your item can be collected.
+                        </p>
 
-                    <div class="upload-area">
+                        <div class="form-row">
 
-                        <span class="upload-icon" aria-hidden="true">📷</span>
+                            <div class="form-group">
 
-                        <label for="image">Upload a Photograph (Optional)</label>
+                                <label for="location">
+                                    Pickup Neighborhood *
+                                </label>
 
-                        <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp,image/avif">
+                                <select name="location" id="location" required>
+
+                                    <option value="" disabled selected>
+                                        Select a neighborhood
+                                    </option>
+
+                                    <option value="Boston">Boston</option>
+                                    <option value="Roslindale">Roslindale</option>
+                                    <option value="Roxbury">Roxbury</option>
+                                    <option value="Dorchester">Dorchester</option>
+                                    <option value="Mattapan">Mattapan</option>
+                                    <option value="Downtown">Downtown</option>
+                                    <option value="Charlestown">Charlestown</option>
+                                    <option value="West Roxbury">West Roxbury</option>
+                                    <option value="Hyde Park">Hyde Park</option>
+                                    <option value="Jamaica Plain">Jamaica Plain</option>
+                                    <option value="Brighton">Brighton</option>
+                                    <option value="Allston">Allston</option>
+                                    <option value="Mission Hill">Mission Hill</option>
+                                    <option value="South Boston">South Boston</option>
+                                    <option value="East Boston">East Boston</option>
+                                    <option value="Chinatown">Chinatown</option>
+                                    <option value="North End">North End</option>
+                                    <option value="West End">West End</option>
+                                    <option value="Fenway">Fenway</option>
+                                    <option value="Back Bay">Back Bay</option>
+                                    <option value="Beacon Hill">Beacon Hill</option>
+                                    <option value="Kenmore">Kenmore</option>
+                                    <option value="Central Boston">Central Boston</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="zipCode">ZIP Code *</label>
+
+                                <input type="text" id="zipCode" name="zipCode" placeholder="e.g. 02124"
+                                    pattern="[0-9]{5}" inputmode="numeric" maxlength="5" required>
+
+                            </div>
+
+                        </div>
 
                         <p class="field-help">
-                            Accepted formats: JPEG, PNG, WebP and AVIF.
-                            Maximum size: 10 MB.
+                            Please do not include your personal address.
+                            Pickup details can be shared privately after
+                            accepting a request.
                         </p>
 
                     </div>
 
-                </div>
+                    <!-- Donation photograph -->
 
+                    <div class="form-section">
+                        <div class="upload-area">
+                            <label for="image">
+                                <span aria-hidden="true">📷</span> Donation photo (optional)
+                            </label>
+                    
+                            <input 
+                            type="file" 
+                            name="image" 
+                            id="image" 
+                            accept="image/jpeg,image/png,image/webp,image/avif"
+                            aria-describedby="donation-photo-help">
+                    
+                            <p class="field-help" id="donation-photo-help">
+                                Accepted formats: JPEG, PNG, WebP and AVIF. Maximum size: 10 MB.
+                            </p>
+                        </div>
+                    </div>
 
-                <!-- Donation actions -->
+                    <!-- Donation actions -->
 
-                <div class="form-actions">
+                    <div class="form-actions">
 
-                    <button type="submit" class="form-submit">
-                        Donate Item
-                    </button>
+                        <button type="submit" class="form-submit">
+                            Donate Item
+                        </button>
 
-                    <a href="/dashboard" class="form-cancel">
-                        Cancel
-                    </a>
+                        <a href="/dashboard" class="form-cancel">
+                            Cancel
+                        </a>
 
-                </div>
+                    </div>
 
-            </form>
-
+                </form>
+            </div>
         </main>
-
 
         <!-- Footer -->
 
         <footer class="site-footer">
-            <p>&copy; 2026 Little Village. Built on kindness and community.</p>
+            <p>&copy; 2026 Little Village. Built on community. A little kindness goes a long way. Created by Sushana Thomas 🧸
+            </p>
         </footer>
 
 </body>

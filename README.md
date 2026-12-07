@@ -99,6 +99,15 @@ The app exposes two read-only JSON endpoints for available donations.
 4. Return to the donor account, accept the request in the dashboard, and add pickup instructions.
 5. Sign in as the requester to check that the pickup instructions appear.
 
+## Design credits
+
+The homepage sign-in and sign-up card was inspired by
+[Neo Brutalism Login Page Using HTML and CSS](https://codepen.io/islamlbnh/pen/qEONOvB)
+by [@islamlbnh](https://codepen.io/islamlbnh), featured in the
+[FreeFrontend CSS Login Forms collection](https://freefrontend.com/css-login-forms/).
+I adapted the outlined fields and offset shadow to fit Little Village’s
+yellow-and-chocolate palette.
+
 ## Author
 
 **Sushana Thomas** · [GitHub](https://github.com/sushanathomas)

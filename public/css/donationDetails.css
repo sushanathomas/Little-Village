@@ -398,6 +398,58 @@
 }
 
 /* ===================================
+   CARD AND FORM STYLING
+=================================== */
+.donation-details-image,
+.donation-description,
+.comments-section {
+    background: #F6F0E6;
+    border: 2px solid #40271F;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #40271F;
+}
+
+.donation-details-container .comment-card {
+    border: 2px solid #40271F;
+    border-radius: 0;
+}
+
+.donation-information p,
+.donation-description p,
+.comment-text,
+.comment-form label {
+    font-size: 1rem;
+}
+
+.donation-status,
+.comment-count,
+.donor-label {
+    border-radius: 0;
+}
+
+.comment-form textarea {
+    background: #FFFDF7;
+    border: 2px solid #40271F;
+    border-radius: 0;
+    font-size: 1rem;
+}
+
+.request-button,
+.comment-form button {
+    border: 2px solid #40271F;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.delete-comment-button {
+    border-width: 2px;
+    border-radius: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* ===================================
    RESPONSIVE DESIGN
 =================================== */
 

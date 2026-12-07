@@ -6,7 +6,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
-
 /* ===================================
    GENERAL STYLING
 =================================== */
@@ -21,6 +20,14 @@ body {
     background-color: #FAFBE8;
     color: #40271F;
     line-height: 1.6;
+    font-size: 1.0745rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body>main {
+    width: 100%;
 }
 
 h1,
@@ -59,6 +66,7 @@ nav {
     padding: 20px 5%;
     background-color: #FAFBE8;
     border-bottom: 1px solid #D8C7B5;
+    box-shadow: 0 2px 0 #40271F;
 }
 
 nav h1 {
@@ -110,6 +118,17 @@ nav a:hover {
 
 .logout-btn:hover {
     background-color: #5C3D30;
+}
+
+.nav-logo {
+    display: block;
+    width: clamp(140px, 20vw, 190px);
+    height: auto;
+}
+
+/* Keep the hamburger button out of the desktop navigation. */
+.nav-toggle {
+    display: none;
 }
 
 /* ===================================
@@ -223,7 +242,6 @@ nav a:hover {
     color: #75665B;
 }
 
-
 /* Community mission */
 
 .community-section {
@@ -255,7 +273,6 @@ nav a:hover {
     background-color: #5C3D30;
 }
 
-
 /* Footer */
 
 .site-footer {
@@ -263,6 +280,7 @@ nav a:hover {
     color: #FAFBE8;
     padding: 25px 20px;
     text-align: center;
+    margin-top: auto;
 }
 
 .site-footer p {
@@ -332,7 +350,6 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
-
 /* ===================================
    USER PROFILE
 =================================== */
@@ -345,6 +362,69 @@ nav a:hover {
     border: 3px solid #D8C7B5;
 }
 
+/* ===================================
+   ACCESSIBILITY
+=================================== */
+
+/* Visible keyboard focus */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #40271F;
+    outline-offset: 3px;
+}
+
+/* ===================================
+   ABOUT US
+=================================== */
+.about-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 64px) 20px;
+    color: #40271F;
+    font: 500 1.0625rem/1.7 Georgia, serif;
+}
+
+.about-page h1 {
+    margin: 0 0 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #D8C7B5;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.about-story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 48px);
+    align-items: start;
+}
+
+.about-story-grid article p {
+    margin: 0 0 1em;
+}
+
+.about-story-grid article .about-signature {
+    margin: 1.5em 0 0;
+    font-weight: 700;
+}
+
+.about-pull-quote {
+    padding: 8px 0 8px 18px;
+    border-left: 2px solid #D8C7B5;
+}
+
+.about-pull-quote blockquote {
+    margin: 0;
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.25;
+}
 
 /* ===================================
    RESPONSIVE DESIGN
@@ -362,7 +442,6 @@ nav a:hover {
         font-size: 48px;
     }
 }
-
 
 /* Small tablets and mobile devices */
 
@@ -420,7 +499,6 @@ nav a:hover {
     }
 }
 
-
 /* Small mobile phones */
 
 @media screen and (max-width: 480px) {
@@ -453,117 +531,47 @@ nav a:hover {
     }
 }
 
+/* Hamburger menu */
 
-    /* ===================================
-   ACCESSIBILITY
-=================================== */
-
-    /* Visible keyboard focus */
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    summary:focus-visible {
-        outline: 3px solid #40271F;
-        outline-offset: 3px;
+@media (max-width: 650px) {
+    header nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        text-align: left;
     }
 
-    /* About Us */
-    .about-page {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: clamp(32px, 6vw, 64px) 20px;
+    .nav-toggle:not([hidden]) {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #D8C7B5;
+        border-radius: 6px;
+        background: transparent;
         color: #40271F;
-        font: 500 1.0625rem/1.7 Georgia, serif;
+        font-size: 24px;
     }
 
-    .about-page h1 {
-        margin: 0 0 24px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #D8C7B5;
-        font-size: clamp(2rem, 5vw, 3rem);
-        line-height: 1.15;
+    #site-nav-links {
+        flex: 0 0 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
     }
 
+    .nav-toggle:not([hidden])[aria-expanded="false"]+#site-nav-links {
+        display: none;
+    }
+}
+
+/* About Us */
+
+@media (max-width: 600px) {
     .about-story-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-        gap: clamp(24px, 5vw, 48px);
-        align-items: start;
-    }
-
-    .about-story-grid article p {
-        margin: 0 0 1em;
-    }
-
-    .about-story-grid article .about-signature {
-        margin: 1.5em 0 0;
-        font-weight: 700;
+        grid-template-columns: 1fr;
     }
 
     .about-pull-quote {
-        padding: 8px 0 8px 18px;
-        border-left: 2px solid #D8C7B5;
+        grid-row: 1;
     }
-
-    .about-pull-quote blockquote {
-        margin: 0;
-        font-size: clamp(1.375rem, 3vw, 2rem);
-        font-style: italic;
-        font-weight: 700;
-        line-height: 1.25;
-    }
-
-    @media (max-width: 600px) {
-        .about-story-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .about-pull-quote {
-            grid-row: 1;
-        }
-    }
-
-    .nav-logo {
-        display: block;
-        width: clamp(140px, 20vw, 190px);
-        height: auto;
-    }
-
-    /* Keep the hamburger button out of the desktop navigation. */
-    .nav-toggle {
-        display: none;
-    }
-
-    @media (max-width: 650px) {
-        header nav {
-            flex-direction: row;
-            flex-wrap: wrap;
-            text-align: left;
-        }
-
-        .nav-toggle:not([hidden]) {
-            display: inline-grid;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-            border: 1px solid #D8C7B5;
-            border-radius: 6px;
-            background: transparent;
-            color: #40271F;
-            font-size: 24px;
-        }
-
-        #site-nav-links {
-            flex: 0 0 100%;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .nav-toggle:not([hidden])[aria-expanded="false"]+#site-nav-links {
-            display: none;
-        }
-    }
+}

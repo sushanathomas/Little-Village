@@ -11,14 +11,13 @@
     text-align: left;
 }
 
-
 /* Marketplace introduction */
 
 .browse-heading {
     text-align: center;
     margin-bottom: 35px;
     font-family: Georgia, serif;
-        font-weight: 700;
+    font-weight: 700;
 }
 
 .browse-heading .browse-label {
@@ -32,12 +31,11 @@
     font-size: 44px;
     margin: 15px 0;
     font-family: Georgia, serif;
-        font-weight: 700;
+    font-weight: 700;
 }
 
 .browse-heading p {
     color: #75665B;
-    font-size: 16px;
 }
 
 /* Donation results */
@@ -47,9 +45,11 @@
 }
 
 .browse .results-count {
-    font-size: 14px;
-    color: #75665B;
     margin: 0 0 18px;
+    color: #40271F;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
 }
 
 /* Donation grid */
@@ -67,14 +67,14 @@
     flex-direction: column;
     min-width: 0;
     padding: 0;
-    background-color: #FFFDF7;
-    border: 1px solid #D8C7B5;
-    border-radius: 16px;
+    background: #FFFDF7;
+    border: 2px solid #40271F;
+    border-radius: 0;
+    box-shadow: 6px 6px 0 #40271F;
     overflow: hidden;
     overflow-wrap: break-word;
     text-align: left;
 }
-
 
 /* Donation photographs */
 
@@ -93,7 +93,7 @@
     justify-content: center;
     align-items: center;
     height: 170px;
-    background-color: #D8C7B5;
+    background: #D8C7B5;
     color: #40271F;
     text-align: center;
     padding: 10px;
@@ -107,7 +107,6 @@
     font-size: 12px;
     margin: 8px 0 0;
 }
-
 
 /* Donation content */
 
@@ -123,7 +122,6 @@
     margin: 12px 0 8px;
 }
 
-
 /* Limit description previews to two lines */
 
 .item-content .item-description {
@@ -135,7 +133,6 @@
     color: #75665B;
     margin: 0 0 14px;
 }
-
 
 /* Price and availability */
 
@@ -162,7 +159,6 @@
     border-radius: 20px;
 }
 
-
 /* Donation information */
 
 .item-information {
@@ -175,7 +171,6 @@
     font-size: 13px;
     margin: 5px 0;
 }
-
 
 /* View details button */
 
@@ -196,8 +191,7 @@
     background-color: #5C3D30;
 }
 
-
-/* Empty search results */
+/* Empty donation list */
 
 .empty-results {
     background-color: #FFFDF7;
@@ -233,6 +227,40 @@
     background-color: #5C3D30;
 }
 
+/* Compact donation cards */
+.browse .item-card {
+    width: 100%;
+    max-width: 300px;
+}
+
+.browse .donation-image,
+.browse .donation-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: #F6F0E6;
+}
+
+.browse .donation-image {
+    object-fit: contain;
+}
+
+.browse .item-content {
+    gap: 8px;
+    padding: 14px;
+}
+
+.browse .item-content h3,
+.browse .item-summary {
+    margin: 0;
+}
+
+.browse .view-details-button {
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
 /* ===================================
    RESPONSIVE DESIGN
 =================================== */
@@ -240,41 +268,34 @@
 /* Large desktop screens */
 
 @media screen and (min-width: 1440px) {
-
     .items-container {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
-
 /* Tablets and smaller screens */
 
 @media screen and (max-width: 1024px) {
-
     .items-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-
 /* Small tablets */
 
 @media screen and (max-width: 768px) {
-
     .browse {
         padding: 40px 20px;
     }
 
     .browse-heading h2 {
         font-size: 34px;
-    
+    }
 }
-
 
 /* Mobile phones */
 
 @media screen and (max-width: 600px) {
-
     .browse {
         padding: 35px 15px;
     }

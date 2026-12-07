@@ -16,11 +16,11 @@
     <%- include('partials/header') %>
 
         <main class="browse">
-        
+
             <!-- Marketplace introduction -->
-        
+
             <section class="browse-heading">
-        
+
                 <p class="browse-label">Shared with Love</p>
 
                 <h2>Find What Your Little One Needs</h2>
@@ -31,117 +31,70 @@
                 </p>
 
             </section>
-                        <!-- Available donations -->
-                        
-                        <section class="donation-results" aria-label="Available donations">
-                        
-                            <p class="results-count">
-                        
-                                <%= donations.length %>
-                        
-                                    <%= donations.length===1 ? 'available donation' : 'available donations' %>
+            <!-- Available donations -->
 
-                        </p>
+            <section class="donation-results" aria-label="Available donations">
 
-                        <% if (donations.length===0) { %>
-<div class="empty-results">
-    <h3>No donations available yet</h3>
-    <p>Check back for new donations.</p>
-</div>
+                <p class="results-count">
 
-<% } else { %>
+                    <%= donations.length %>
 
-    <div class="items-container">
+                        <%= donations.length===1 ? 'available donation' : 'available donations' %>
 
-                                    <% donations.forEach(donation=> { %>
-                                    
-                                        <article class="item-card">
+                </p>
 
-                                            <!-- Donation photograph -->
-                                            
-                                            <% if (donation.image) { %>
-<img src="<%= donation.image %>" alt="<%= donation.title %>" class="donation-image" loading="lazy">
+                <% if (donations.length===0) { %>
+                    <div class="empty-results">
+                        <h3>No donations available yet</h3>
+                        <p>Check back for new donations.</p>
+                    </div>
 
-<% } else { %>
+                    <% } else { %>
 
-    <div class="donation-placeholder">
+                        <div class="items-container">
 
-        <span aria-hidden="true">🧸</span>
-        <p>No photograph available</p>
+                            <% donations.forEach(donation=> { %>
 
-    </div>
+                                <article class="item-card">
+                                    <% if (donation.image) { %>
+                                        <img class="donation-image" src="<%= donation.image %>" alt="<%= donation.title %>" loading="lazy">
+                                        <% } else { %>
+                                            <div class="donation-placeholder">
+                                                <span aria-hidden="true">🧸</span>
+                                                <p>No photograph available</p>
+                                            </div>
+                                            <% } %>
+                                
+                                                <div class="item-content">
+                                                    <h3>
+                                                        <%= donation.title %>
+                                                    </h3>
+                                
+                                                    <p class="item-summary">
+                                                        Free<% if (donation.category) { %> · <%= donation.category %>
+                                                                <% } %>
+                                                    </p>
+                                
+                                                    <a href="/donations/<%= donation._id %>" class="view-details-button">
+                                                        View Details
+                                                    </a>
+                                                </div>
+                                </article>
 
-    <% } %>
+                                <% }); %>
 
-<!-- Donation information -->
-
-<div class="item-content">
-
-    <div class="item-status">
-
-        <span class="free-label">FREE</span>
-
-        <span class="available-label">
-            Available
-        </span>
-
-    </div>
-
-                                                            <h3>
-                                                                <%= donation.title %>
-                                                            </h3>
-
-                                                            <p class="item-description">
-                                                                <%= donation.description %>
-                                                            </p>
-
-                                                            <div class="item-information">
-                                                            
-                                                                <p>
-                                                                    <strong>Category:</strong>
-                                                                    <%= donation.category %>
-                                                                </p>
-
-                                                                <p>
-                                                                    <strong>Age Range:</strong>
-                                                                    <%= donation.ageRange || 'Not Specified' %>
-                                                                </p>
-
-                                                                <p>
-                                                                    <strong>Condition:</strong>
-                                                                    <%= donation.condition %>
-                                                                </p>
-
-                                                                <p>
-                                                                    <strong>Location:</strong>
-                                                                    <%= donation.location %>,
-                                                                        <%= donation.zipCode %>
-                                                                </p>
-</div>
-
-<a href="/donations/<%= donation._id %>" class="view-details-button">
-
-                                                                View Details
-
-                                                            </a>
-</div>
-
-                                        </article>
-                                        
-                                        <% }); %>
-
-                                </div>
-<% } %>
-
-                    </section>
+                        </div>
+                        <% } %>
+            </section>
 
         </main>
 
-<!-- Footer -->
+        <!-- Footer -->
 
-<footer class="site-footer">
-    <p>&copy; 2026 Little Village. Built on kindness and community.</p>
-</footer>
+        <footer class="site-footer">
+            <p>&copy; 2026 Little Village. Built on community. A little kindness goes a long way. Created by Sushana Thomas 🧸
+            </p>
+        </footer>
 
 </body>
 

@@ -16,6 +16,7 @@
     <%- include('partials/header') %>
 
         <main>
+
             <!-- Hero section -->
             <section class="hero">
                 <p class="hero-label">Built on Community</p>
@@ -31,13 +32,15 @@
                     <a href="/browse">Find Essentials</a>
                     <a href="/donate">Give an Item</a>
                 </div>
-                </section>
+            </section>
             <% if (!user) { %>
+
                 <section id="home-account" class="home-account" aria-labelledby="home-account-title">
                     <div class="home-account-intro">
                         <h2>Give what you can. Find what you need.</h2>
                         <p>
-                            Little Village is a place for neighbors to share free baby essentials, from clothes their
+                            Little Village is a place for neighbors to share free baby essentials, from clothes
+                            their
                             children have
                             outgrown to unopened diapers and wipes.
                         </p>
@@ -46,37 +49,43 @@
                     <div class="home-account-panel">
                         <%- include('partials/authMessages') %>
                             <div class="home-account-switch" hidden>
-                                <button type="button" aria-controls="home-login-panel" aria-pressed="true">Sign In</button>
-                                <button type="button" aria-controls="home-signup-panel" aria-pressed="false">Sign Up</button>
-                        </div>
-                        <div id="home-login-panel">
-                            <h2 id="home-account-title">Log in to Little Village</h2>
-                            <form action="/login" method="POST">
-                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                                <label for="home-login-email">Email address</label>
-                                <input id="home-login-email" name="email" type="email" autocomplete="email" required>
-                                <label for="home-login-password">Password</label>
-                                <input id="home-login-password" name="password" type="password" autocomplete="current-password" required>
-                                <button type="submit">Sign In</button>
-                            </form>
-                        </div>
-                        <div id="home-signup-panel">
-                            <h2>Create an account</h2>
-                            <form action="/signup" method="POST">
-                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                                <label for="home-signup-name">Name</label>
-                                <input id="home-signup-name" name="userName" type="text" autocomplete="name" maxlength="80" required>
-                                <label for="home-signup-email">Email address</label>
-                                <input id="home-signup-email" name="email" type="email" autocomplete="email" required>
-                                <label for="home-signup-password">Password</label>
-                                <input id="home-signup-password" name="password" type="password" autocomplete="new-password" minlength="6"
-                                    required>
-                                <label for="home-signup-confirm">Confirm password</label>
-                                <input id="home-signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="6"
-                                    required>
-                                <button type="submit">Sign Up</button>
-                            </form>
-                        </div>
+                                <button type="button" aria-controls="home-login-panel" aria-pressed="true">Sign
+                                    In</button>
+                                <button type="button" aria-controls="home-signup-panel" aria-pressed="false">Sign
+                                    Up</button>
+                            </div>
+                            <div id="home-login-panel">
+                                <h2 id="home-account-title">Log in to Little Village</h2>
+                                <form action="/login" method="POST">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <label for="home-login-email">Email address</label>
+                                    <input id="home-login-email" name="email" type="email" autocomplete="email"
+                                        required>
+                                    <label for="home-login-password">Password</label>
+                                    <input id="home-login-password" name="password" type="password"
+                                        autocomplete="current-password" required>
+                                    <button type="submit">Sign In</button>
+                                </form>
+                            </div>
+                            <div id="home-signup-panel">
+                                <h2>Create an account</h2>
+                                <form action="/signup" method="POST">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <label for="home-signup-name">Name</label>
+                                    <input id="home-signup-name" name="userName" type="text" autocomplete="name"
+                                        maxlength="80" required>
+                                    <label for="home-signup-email">Email address</label>
+                                    <input id="home-signup-email" name="email" type="email" autocomplete="email"
+                                        required>
+                                    <label for="home-signup-password">Password</label>
+                                    <input id="home-signup-password" name="password" type="password"
+                                        autocomplete="new-password" minlength="6" required>
+                                    <label for="home-signup-confirm">Confirm password</label>
+                                    <input id="home-signup-confirm" name="confirmPassword" type="password"
+                                        autocomplete="new-password" minlength="6" required>
+                                    <button type="submit">Sign Up</button>
+                                </form>
+                            </div>
                     </div>
                 </section>
                 <% } %>
@@ -103,10 +112,10 @@
                             </article>
 
                         </div>
-                        </section>
-                        <!-- Community mission -->
-                        <section class="community-section">
-                            <h2>It Takes a Village.</h2>
+                    </section>
+                    <!-- Community mission -->
+                    <section class="community-section">
+                        <h2>It Takes a Village.</h2>
 
                         <p>
                             We believe every family deserves access to the essentials
@@ -115,7 +124,7 @@
                         </p>
 
                         <a href="/donate">Make a Difference</a>
-                        </section>
+                    </section>
 
         </main>
 

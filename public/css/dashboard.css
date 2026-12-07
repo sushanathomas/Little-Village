@@ -11,7 +11,6 @@
     overflow-wrap: break-word;
 }
 
-
 /* ===================================
    USER PROFILE
 =================================== */
@@ -65,7 +64,7 @@
     letter-spacing: 2px;
     color: #D8C7B5;
     font-family: Georgia, serif;
-        font-weight: 700;
+    font-weight: 700;
 }
 
 .dashboard .profile-information h2 {
@@ -95,7 +94,6 @@
 .dashboard .edit-profile-button:hover {
     background: #A4AC86;
 }
-
 
 /* ===================================
    DONATION STATISTICS
@@ -138,7 +136,6 @@
     background: #D8C7B5;
 }
 
-
 /* ===================================
    DASHBOARD SECTIONS
 =================================== */
@@ -169,7 +166,6 @@
     margin: 0;
 }
 
-
 /* ===================================
    DONATION CARDS
 =================================== */
@@ -189,7 +185,6 @@
     border-radius: 16px;
     overflow: hidden;
 }
-
 
 /* Donation photographs */
 
@@ -222,7 +217,6 @@
     font-size: 12px;
     margin: 8px 0 0;
 }
-
 
 /* Donation content */
 
@@ -262,7 +256,6 @@
     margin: 5px 0;
 }
 
-
 /* ===================================
    STATUS LABELS
 =================================== */
@@ -300,7 +293,6 @@
     background: #F2DADA;
     color: #8B3030;
 }
-
 
 /* ===================================
    DASHBOARD BUTTONS
@@ -358,7 +350,6 @@
     background: #F2DADA;
 }
 
-
 /* Donation management actions */
 
 .dashboard .donation-actions {
@@ -388,7 +379,6 @@
     font-size: 12px;
     margin: 0;
 }
-
 
 /* ===================================
    DONATION REQUESTS
@@ -457,7 +447,6 @@
     margin-bottom: 18px;
 }
 
-
 /* Requester profile information */
 
 .dashboard .requester-information {
@@ -498,7 +487,6 @@
     font-size: 12px;
 }
 
-
 /* Request management actions */
 
 .dashboard .request-actions {
@@ -516,7 +504,6 @@
 .dashboard .cancel-request-form {
     margin-top: 15px;
 }
-
 
 /* ===================================
    PRIVATE PICKUP COORDINATION
@@ -586,7 +573,6 @@
     overflow-wrap: break-word;
 }
 
-
 /* ===================================
    EMPTY DASHBOARD SECTIONS
 =================================== */
@@ -614,6 +600,59 @@
     margin: 0 0 18px;
 }
 
+/* ===================================
+   PROFILE CARDS AND CONTROLS
+=================================== */
+
+/* Square cards and stronger section borders */
+.dashboard .profile-container,
+.dashboard .dashboard-section,
+.dashboard .stat-card,
+.dashboard .dashboard-donation-card,
+.dashboard .request-card,
+.dashboard .pickup-coordination {
+    border: 2px solid #40271F;
+    border-radius: 0;
+}
+
+.dashboard .dashboard-section {
+    padding: clamp(16px, 3vw, 28px);
+    background: #F6F0E6;
+    box-shadow: 5px 5px 0 #40271F;
+}
+
+/* Larger text for profile details and request cards */
+.dashboard .profile-information p,
+.dashboard .section-heading p,
+.dashboard .dashboard-item-information p,
+.dashboard .request-card p {
+    font-size: 1rem;
+}
+
+.dashboard .request-count {
+    border: 1px solid #40271F;
+    border-radius: 0;
+    font-size: 0.875rem;
+}
+
+/* Square action buttons and pickup field */
+.dashboard .edit-profile-button,
+.dashboard .dashboard-primary,
+.dashboard .dashboard-secondary,
+.dashboard .dashboard-olive,
+.dashboard .dashboard-danger,
+.dashboard .pickup-coordination button {
+    border: 2px solid #40271F;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.dashboard .pickup-coordination textarea {
+    border: 2px solid #40271F;
+    border-radius: 0;
+    font-size: 1rem;
+}
 
 /* ===================================
    RESPONSIVE DESIGN
@@ -627,7 +666,6 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
-
 
 /* Tablets and smaller laptops */
 
@@ -650,7 +688,6 @@
         width: 100%;
     }
 }
-
 
 /* Small tablets */
 
@@ -684,7 +721,6 @@
         font-size: 28px;
     }
 }
-
 
 /* Mobile phones */
 
@@ -731,10 +767,6 @@
         padding: 16px;
     }
 
-    .dashboard .pickup-coordination textarea {
-        font-size: 16px;
-    }
-
     .dashboard .request-actions {
         flex-direction: column;
         width: 100%;
@@ -742,5 +774,14 @@
 
     .dashboard .request-actions button {
         width: 100%;
+    }
+}
+
+/* Keep the profile summary visible on wider, taller screens. */
+@media (min-width: 769px) and (min-height: 700px) {
+    .dashboard .profile-container {
+        position: sticky;
+        top: 12px;
+        z-index: 2;
     }
 }

@@ -10,7 +10,6 @@
     padding: 50px 25px 60px;
 }
 
-
 /* Profile introduction */
 
 .profile-heading {
@@ -38,7 +37,6 @@
     margin: 0;
 }
 
-
 /* Profile form container */
 
 .profile-form-container {
@@ -49,6 +47,12 @@
     padding: 35px;
 }
 
+/* Square outline for the account form */
+.edit-profile .profile-form-container {
+    border: 2px solid #40271F;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #40271F;
+}
 
 /* ===================================
    PROFILE PHOTOGRAPH
@@ -97,7 +101,6 @@
     font-weight: 600;
 }
 
-
 /* Photograph upload */
 
 .profile-photo-section input[type="file"] {
@@ -127,7 +130,6 @@
     background-color: #A4AC86;
 }
 
-
 /* ===================================
    PERSONAL INFORMATION
 =================================== */
@@ -143,7 +145,6 @@
     font-weight: 500;
     margin: 0 0 25px;
 }
-
 
 /* Profile input fields */
 
@@ -193,6 +194,33 @@
     margin: 8px 0 0;
 }
 
+/* Larger form text */
+.edit-profile .profile-information-section h3 {
+    font-size: clamp(1.5rem, 3vw, 1.75rem);
+    font-weight: 700;
+}
+
+.edit-profile .profile-field label,
+.edit-profile .profile-photo-section label {
+    font-size: 1rem;
+}
+
+.edit-profile .profile-help {
+    font-size: 0.875rem;
+}
+
+/* Square fields and photo picker */
+.edit-profile .profile-field input,
+.edit-profile .profile-field textarea,
+.edit-profile .profile-photo-section input[type="file"] {
+    border: 2px solid #D8C7B5;
+    border-radius: 0;
+    font-size: 1rem;
+}
+
+.edit-profile .profile-photo-section input::file-selector-button {
+    border-radius: 0;
+}
 
 /* ===================================
    PROFILE ACTIONS
@@ -236,7 +264,6 @@
     background-color: #FAFBE8;
 }
 
-
 /* Remove profile photograph */
 
 .remove-profile-form {
@@ -260,6 +287,26 @@
     background-color: #E5BABA;
 }
 
+/* Square action buttons */
+.edit-profile .save-profile-button,
+.edit-profile .cancel-profile-button,
+.edit-profile .remove-profile-button {
+    border: 2px solid #40271F;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.edit-profile .save-profile-button,
+.edit-profile .cancel-profile-button {
+    background-color: #D8C7B5;
+    color: #40271F;
+}
+
+.edit-profile .save-profile-button:hover,
+.edit-profile .cancel-profile-button:hover {
+    background-color: #FAFBE8;
+}
 
 /* Keyboard accessibility */
 
@@ -267,7 +314,6 @@
     outline: 3px solid #FFFFFF;
     outline-offset: 3px;
 }
-
 
 /* ===================================
    RESPONSIVE DESIGN
@@ -289,7 +335,6 @@
         padding: 25px;
     }
 }
-
 
 /* Mobile phones */
 
