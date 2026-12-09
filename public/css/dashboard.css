@@ -776,12 +776,3 @@
         width: 100%;
     }
 }
-
-/* Keep the profile summary visible on wider, taller screens. */
-@media (min-width: 769px) and (min-height: 700px) {
-    .dashboard .profile-container {
-        position: sticky;
-        top: 12px;
-        z-index: 2;
-    }
-}
