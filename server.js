@@ -24,6 +24,7 @@ const methodOverride = require('method-override');
 
 const connectDB = require('./config/database');
 const mainRoutes = require('./routes/main');
+const donationRoutes = require('./routes/donations');
 const apiRoutes = require('./routes/api');
 const errorHandler = require('./middleware/errorHandler');
 const { apiLimiter } = require('./middleware/rateLimiter');
@@ -124,7 +125,11 @@ app.use('/api', apiLimiter, apiRoutes);
 // Generate security tokens for website forms
 app.use(generateToken);
 
-// Website routes
+// Use the donations router for URLs that start with /donations.
+// Its /:id route becomes /donations/:id.
+app.use('/donations', donationRoutes);
+
+// Use the main router for pages like Home, Browse, and Profile.
 app.use('/', mainRoutes);
 
 
@@ -133,7 +138,6 @@ app.use('/', mainRoutes);
 // ===================================
 
 app.use(errorHandler);
-
 
 // ===================================
 // START SERVER

@@ -197,10 +197,16 @@ const getDashboard = async (req, res) => {
             .populate('donation', 'title status image location')
             .sort({ createdAt: -1 });
 
+        // Find the donations saved by the signed-in member.
+        const savedDonations = await Donation.find({
+            _id: { $in: req.user.savedDonations || [] }
+        });
+
         res.render('dashboard', {
             donations,
             incomingRequests,
-            outgoingRequests
+            outgoingRequests,
+            savedDonations
         });
 
     } catch (err) {

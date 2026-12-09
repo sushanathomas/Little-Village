@@ -183,7 +183,8 @@
 .donation-description p {
     margin: 0;
     color: #75665B;
-    white-space: pre-wrap;
+    white-space: pre-line;
+    text-align: left;
     overflow-wrap: break-word;
 }
 
@@ -449,6 +450,37 @@
     font-weight: 700;
 }
 
+.favorite-button {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #40271F;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.favorite-button:hover {
+    background: #F6F0E6;
+}
+
+.donation-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.donation-price-row .donation-price,
+.donation-price-row .favorite-button {
+    margin: 0;
+}
 /* ===================================
    RESPONSIVE DESIGN
 =================================== */

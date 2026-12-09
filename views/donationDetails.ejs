@@ -59,7 +59,29 @@
                             <%= donation.title %>
                         </h2>
 
-                        <p class="donation-price">FREE</p>
+                        <div class="donation-price-row">
+                            <p class="donation-price">FREE</p>
+
+                            <% if (user) { %>
+                                <% const isFavorite=(user.savedDonations || []).some(savedId=>
+                                    String(savedId) === String(donation._id)
+                                    ); %>
+
+                                    <form action="/donations/<%= donation._id %>/favorite?_method=PUT" method="POST">
+                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                        <input type="hidden" name="favorite"
+                                            value="<%= isFavorite ? 'false' : 'true' %>">
+
+                                        <button type="submit" class="favorite-button"
+                                            aria-label="<%= isFavorite ? 'Remove from Favorites' : 'Save to Favorites' %>"
+                                            title="<%= isFavorite ? 'Remove from Favorites' : 'Save to Favorites' %>">
+                                            <span aria-hidden="true">
+                                                <%= isFavorite ? '♥' : '♡' %>
+                                            </span>
+                                        </button>
+                                    </form>
+                                    <% } %>
+                        </div>
 
                         <div class="donation-information">
 
@@ -148,12 +170,10 @@
                                                     </p>
 
                                                     <% } %>
-
                         </section>
                 </div>
 
             </section>
-
 
             <!-- Donation description -->
 
@@ -161,7 +181,9 @@
 
                 <h3>About This Donation</h3>
 
-                <p><%= donation.description %></p>
+                <p>
+                    <%= donation.description %>
+                </p>
 
             </section>
 
@@ -335,9 +357,10 @@
         </main>
 
         <!-- Footer -->
-         
+
         <footer class="site-footer">
-            <p>&copy; 2026 Little Village. Built on community. A little kindness goes a long way. Created by Sushana Thomas 🧸
+            <p>&copy; 2026 Little Village. Built on community. A little kindness goes a long way. Created by Sushana
+                Thomas 🧸
             </p>
         </footer>
 

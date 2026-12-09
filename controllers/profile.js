@@ -1,5 +1,7 @@
 // Import dependencies
 const User = require('../models/User');
+const mongoose = require('mongoose');
+const Donation = require('../models/Donation');
 const cloudinary = require('../middleware/cloudinary');
 const fs = require('node:fs/promises');
 
@@ -145,9 +147,45 @@ const removeProfilePicture = async (req, res) => {
     }
 };
 
+const updateFavorite = async (req, res, next) => {
+    const donationId = req.params.id;
+    const favorite = req.body.favorite;
+
+    if (!mongoose.isObjectIdOrHexString(donationId)) {
+        return res.status(400).send('Invalid donation ID.');
+    }
+
+    if (favorite !== 'true' && favorite !== 'false') {
+        return res.status(400).send('Choose whether to save or remove the favorite.');
+    }
+
+    try {
+        if (favorite === 'true') {
+            const donation = await Donation.exists({ _id: donationId });
+
+            if (!donation) {
+                return res.status(404).send('Donation not found.');
+            }
+
+            await User.findByIdAndUpdate(req.user._id, {
+                $addToSet: { savedDonations: donationId }
+            });
+        } else {
+            await User.findByIdAndUpdate(req.user._id, {
+                $pull: { savedDonations: donationId }
+            });
+        }
+
+        return res.redirect(`/donations/${donationId}`);
+    } catch (err) {
+        return next(err);
+    }
+};
+
 // Export profile controller functions
 module.exports = {
     getEditProfile,
     updateProfile,
-    removeProfilePicture
+    removeProfilePicture,
+    updateFavorite
 };

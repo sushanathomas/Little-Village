@@ -316,6 +316,42 @@
 
             </section>
 
+            <!-- Items bookmarked by the signed-in member -->
+            <section class="dashboard-section" aria-labelledby="saved-for-later-title">
+                <div class="section-heading">
+                    <h2 id="saved-for-later-title">Saved for Later</h2>
+                    <span class="request-count">
+                        <%= savedDonations.length %> saved <%= savedDonations.length===1 ? 'item' : 'items' %>
+                    </span>
+                </div>
+                <% if (savedDonations.length===0) { %>
+                    <p>You haven't saved any items yet. Tap the heart on an item to save it here.</p>
+                    <% } else { %>
+                        <div class="dashboard-donations">
+                            <% savedDonations.forEach(donation=> { %>
+                                <article class="dashboard-donation-card">
+                                    <% if (donation.image) { %>
+                                        <img class="dashboard-donation-image" src="<%= donation.image %>"
+                                            alt="<%= donation.title %>" loading="lazy">
+                                        <% } %>
+
+                                            <div class="dashboard-card-content">
+                                                <h3>
+                                                    <%= donation.title %>
+                                                </h3>
+                                                <p>
+                                                    <%= donation.status %>
+                                                </p>
+
+                                                <a href="/donations/<%= donation._id %>" class="dashboard-secondary">
+                                                    View Details
+                                                </a>
+                                            </div>
+                                </article>
+                                <% }); %>
+                        </div>
+                        <% } %>
+            </section>
 
             <!-- Incoming donation requests -->
 
@@ -518,7 +554,7 @@
 
                     <div class="dashboard-empty">
 
-                        <span aria-hidden="true">💛</span>
+                        <span aria-hidden="true">🧸</span>
 
                         <h3>No Requests Yet</h3>
 

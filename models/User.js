@@ -41,6 +41,12 @@ const UserSchema = new mongoose.Schema({
         type: String,
         default: ""
     },
+    savedDonations: [
+        {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Donation'
+        }
+    ],
     createdAt: {
         type: Date,
         default: Date.now

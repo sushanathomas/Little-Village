@@ -27,7 +27,8 @@ const createRequest = async (req, res) => {
                     $inc: { requestVersion: 1 }
                 },
                 {
-                    new: true,
+                    // Return the donation after MongoDB updates it.
+                    returnDocument: 'after',
                     session
                 }
             );

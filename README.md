@@ -6,9 +6,7 @@ Little Village is a community donation marketplace where families can find free 
 
 I built this full-stack app for Resilient Coders Demo Day.
 
-**[Open the Render demo](https://little-village.onrender.com/)** · **[Run it locally](#run-locally)**
-
-The hosted demo is available when the Render service is running. This README describes the `little-village-comunity` branch.
+The hosted demo is available when the Render service is running. This README describes the `frontend-final` branch.
 
 ## Why I built Little Village
 
@@ -21,10 +19,11 @@ As I got older, I saw friends and family struggle through the first few years of
 | Feature | How it works |
 | --- | --- |
 | **Browse donations** | See available items, newest first, without creating an account. |
-| **Sign up or log in** | Use the account forms on the homepage. |
+| **Sign up or log in** | Use the account forms on Home and go straight to Browse after signing in. |
 | **Post a donation** | Add item details and an optional photo. The donation form includes guidelines on what can be donated. |
 | **Request an item** | Open a listing and send a request to the donor. Signed-in members can also leave comments. |
-| **Manage donations and requests** | Use the dashboard to manage listings, respond to requests, and share pickup instructions after accepting a request. |
+| **Save for later** | Tap the heart on an item to save it. Open **Profile → Saved for Later** to revisit it and see its current status. |
+| **Manage donations and requests** | Use Profile to manage listings, respond to requests, and share pickup instructions after accepting a request. |
 | **Edit your profile** | Update your profile information and add a profile photo. |
 
 ## Tech stack
@@ -40,6 +39,10 @@ As I got older, I saw friends and family struggle through the first few years of
 Little Village uses a routes, controllers, models, and views structure. For example, when a visitor opens `/browse`, an Express route calls the donations controller. The controller uses the `Donation` model to fetch available items from MongoDB, sorts them newest first, and passes the results to `browse.ejs` to display the cards.
 
 When a donor attaches a photo, Multer receives the upload and Cloudinary stores the image. The donation record stores the photo URL, which Browse and the item detail page use to display the image.
+
+When a member taps the heart, the profile controller adds or removes the donation ID in that member’s `savedDonations` list. Profile uses those IDs to look up the listings and display their current status.
+
+routes/main.js handles pages like Home, Browse, and Profile. routes/donations.js groups individual donation actions, including editing, commenting, requesting, and saving favorites. routes/api.js handles the read-only JSON endpoints.
 
 ```text
 server.js     Express app setup
@@ -59,7 +62,7 @@ You’ll need Node.js 20.19 or later, npm, a MongoDB database, and Cloudinary cr
 1. Clone the project and install dependencies.
 
    ```bash
-   git clone --branch little-village-comunity https://github.com/sushanathomas/Little-Village.git
+   git clone --branch frontend-final https://github.com/sushanathomas/Little-Village.git
    cd Little-Village
    npm ci
    ```
@@ -95,9 +98,10 @@ The app exposes two read-only JSON endpoints for available donations.
 
 1. Create an account on Home and sign in.
 2. Post a test donation with a photo. Check that the photo appears on Browse and on the item detail page.
-3. Use a second account to request the item.
-4. Return to the donor account, accept the request in the dashboard, and add pickup instructions.
-5. Sign in as the requester to check that the pickup instructions appear.
+3. Use a second account to save the item with the heart button. Open **Profile → Saved for Later** and confirm the item appears.
+4. Open the item from the saved list and request it.
+5. Return to the donor account, accept the request in **Profile → Incoming Requests**, and add pickup instructions.
+6. Sign in as the requester to check the pickup instructions and the saved item’s **Reserved** status.
 
 ## Design credits
 
