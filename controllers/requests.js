@@ -13,6 +13,14 @@ const createRequest = async (req, res) => {
             });
         }
 
+        // Validate the optional message before opening the transaction.
+        const { message = '' } = req.body || {};
+        if (typeof message !== 'string' || message.trim().length > 300) {
+            return res.status(400).render('error', {
+                message: 'Please keep your message to the donor to 300 characters or fewer.'
+            });
+        }
+
         await mongoose.connection.transaction(async (session) => {
 
             // Verify availability and protect concurrent updates
@@ -76,6 +84,7 @@ const createRequest = async (req, res) => {
                 [{
                     donation: donation._id,
                     requester: req.user._id,
+                    message: message.trim(),
                     status: 'Pending'
                 }],
                 { session }

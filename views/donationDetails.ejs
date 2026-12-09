@@ -149,6 +149,14 @@
 
                                                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
+                                                <!-- Optional private note for the donor. -->
+                                                <div class="request-message-field">
+                                                    <label for="request-message">Message to the donor (optional)</label>
+                                                    <textarea id="request-message" name="message" rows="3" maxlength="300"
+                                                        aria-describedby="request-message-help"></textarea>
+                                                    <small id="request-message-help">Up to 300 characters. Only you and the donor can see it.</small>
+                                                </div>
+
                                                 <button type="submit" class="request-button">
                                                     Request This Item
                                                 </button>

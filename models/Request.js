@@ -21,6 +21,14 @@ const RequestSchema = new mongoose.Schema({
         required: true
     },
 
+    // Optional note sent to the donor with the request.
+    message: {
+        type: String,
+        trim: true,
+        maxlength: 300,
+        default: ''
+    },
+
     pickupInstructions: {
         type: String,
         trim: true,

@@ -233,29 +233,6 @@
     margin: 12px 0 8px;
 }
 
-.dashboard-description {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    color: #75665B;
-    font-size: 14px;
-    margin: 0 0 15px;
-}
-
-.dashboard-item-information {
-    width: 100%;
-    border-top: 1px solid #D8C7B5;
-    padding-top: 10px;
-    margin-bottom: 18px;
-}
-
-.dashboard-item-information p {
-    font-size: 13px;
-    margin: 5px 0;
-}
-
 /* ===================================
    STATUS LABELS
 =================================== */
@@ -624,7 +601,6 @@
 /* Larger text for profile details and request cards */
 .dashboard .profile-information p,
 .dashboard .section-heading p,
-.dashboard .dashboard-item-information p,
 .dashboard .request-card p {
     font-size: 1rem;
 }
@@ -652,6 +628,146 @@
     border: 2px solid #40271F;
     border-radius: 0;
     font-size: 1rem;
+}
+
+/* Keep request messages collapsed until a member opens them. */
+.dashboard .request-message {
+    width: 100%;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard .request-message summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard .request-message p {
+    white-space: pre-wrap;
+}
+
+/* Compact Profile cards share the Browse layout. */
+.dashboard .my-donations .dashboard-donations,
+.dashboard .incoming-requests .requests-container,
+.dashboard .outgoing-requests .requests-container {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 300px));
+    align-items: start;
+}
+
+/* Match card heights within each row. */
+.dashboard .my-donations .dashboard-donations,
+.dashboard .incoming-requests .requests-container {
+    align-items: stretch;
+}
+
+.dashboard .my-donations .request-card-heading,
+.dashboard .incoming-requests .request-card-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+}
+
+/* Incoming requests show the requester and their available actions. */
+.dashboard .incoming-requests .request-card {
+    padding: 14px;
+    box-shadow: 6px 6px 0 #40271F;
+    overflow-wrap: anywhere;
+}
+
+.dashboard .incoming-requests .request-card h3 {
+    font-size: 1.25rem;
+}
+
+.dashboard .incoming-requests .request-actions button,
+.dashboard .incoming-requests .handoff-form button {
+    padding: 6px 8px;
+    font-size: 0.875rem;
+}
+
+.dashboard .my-donations .compact-view-button {
+    margin-top: auto;
+}
+
+.dashboard .my-donations .dashboard-donation-card,
+.dashboard .outgoing-requests .request-card {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding: 0;
+    box-shadow: 6px 6px 0 #40271F;
+}
+
+.dashboard .my-donations .dashboard-donation-image,
+.dashboard .my-donations .dashboard-image-placeholder,
+.dashboard .outgoing-requests .request-donation-image,
+.dashboard .outgoing-requests .dashboard-image-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: 0;
+    border-radius: 0;
+    background: #F6F0E6;
+}
+
+.dashboard .my-donations .dashboard-card-content,
+.dashboard .outgoing-requests .dashboard-card-content {
+    width: 100%;
+    gap: 8px;
+    padding: 14px;
+}
+
+.dashboard .my-donations h3,
+.dashboard .outgoing-requests .request-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.dashboard .my-donations .request-card-heading,
+.dashboard .outgoing-requests .request-card-heading {
+    margin: 0;
+}
+
+.dashboard .dashboard-card-content .dashboard-card-meta {
+    margin: 0;
+    color: #75665B;
+    font-size: 0.875rem;
+}
+
+.dashboard .dashboard-card-content .compact-view-button {
+    width: 100%;
+    padding: 8px 12px;
+    background: #40271F;
+    color: #FAFBE8;
+}
+
+.dashboard .dashboard-card-content .compact-view-button:hover {
+    background: #5C3D30;
+}
+
+.dashboard .compact-card-actions {
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+.dashboard .compact-card-actions summary {
+    padding: 4px 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard .compact-card-actions .donation-actions {
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.dashboard .compact-card-actions .donation-actions a,
+.dashboard .compact-card-actions .donation-actions button,
+.dashboard .outgoing-requests .cancel-request-form button {
+    padding: 6px 8px;
+    font-size: 0.875rem;
+}
+
+.dashboard .outgoing-requests .cancel-request-form {
+    margin: 0;
 }
 
 /* ===================================

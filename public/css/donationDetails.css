@@ -133,6 +133,32 @@
     margin: 0;
 }
 
+/* The note sits above the existing request button. */
+.request-message-field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.request-message-field label {
+    font-weight: 700;
+}
+
+.request-message-field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #40271F;
+    border-radius: 0;
+    background: #FFFDF7;
+    color: #40271F;
+    font: inherit;
+    resize: vertical;
+}
+
+.request-message-field small {
+    color: #75665B;
+}
+
 .request-button {
     display: block;
     width: 100%;

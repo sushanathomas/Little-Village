@@ -130,7 +130,7 @@
 
             <!-- User's donations -->
 
-            <section class="dashboard-section">
+            <section class="dashboard-section my-donations">
 
                 <div class="section-heading">
 
@@ -193,61 +193,24 @@
 
                                                 <div class="dashboard-card-content">
 
-                                                    <!-- Donation status -->
-
-                                                    <span class="status-badge <%= (
-                                    donation.status ||
-                                    (donation.available ? 'Available' : 'Claimed')
-                                ).toLowerCase() %>">
-
-                                                        <%= donation.status || (donation.available ? 'Available'
-                                                            : 'Claimed' ) %>
-
-                                                    </span>
-
-                                                    <h3>
-                                                        <%= donation.title %>
-                                                    </h3>
-
-                                                    <p class="dashboard-description">
-                                                        <%= donation.description %>
-                                                    </p>
-
-                                                    <div class="dashboard-item-information">
-
-                                                        <p>
-                                                            <strong>Category:</strong>
-                                                            <%= donation.category %>
-                                                        </p>
-
-                                                        <p>
-                                                            <strong>Age Range:</strong>
-                                                            <%= donation.ageRange || 'Not Specified' %>
-                                                        </p>
-
-                                                        <p>
-                                                            <strong>Condition:</strong>
-                                                            <%= donation.condition %>
-                                                        </p>
-
-                                                        <p>
-                                                            <strong>Location:</strong>
-                                                            <%= donation.location %>,
-                                                                <%= donation.zipCode %>
-                                                        </p>
-
+                                                    <div class="request-card-heading">
+                                                        <h3><%= donation.title %></h3>
+                                                        <% const status = donation.status || (donation.available ? 'Available' : 'Claimed'); %>
+                                                        <span class="status-badge <%= status.toLowerCase() %>"><%= status %></span>
                                                     </div>
 
+                                                    <p class="dashboard-card-meta">
+                                                        <%= donation.category %> · <%= donation.location %>
+                                                    </p>
 
-                                                    <!-- Donation management actions -->
+                                                    <a href="/donations/<%= donation._id %>" class="dashboard-secondary compact-view-button">
+                                                        View Details
+                                                    </a>
 
-                                                    <div class="donation-actions">
-
-                                                        <a href="/donations/<%= donation._id %>"
-                                                            class="dashboard-secondary">
-                                                            View Donation
-                                                        </a>
-
+                                                    <!-- Expand to manage this donation. -->
+                                                    <details class="compact-card-actions">
+                                                        <summary>Manage donation</summary>
+                                                        <div class="donation-actions">
                                                         <a href="/donations/<%= donation._id %>/edit"
                                                             class="dashboard-primary">
                                                             Edit Donation
@@ -303,6 +266,8 @@
                                                                         <% } %>
 
                                                     </div>
+
+                                                    </details>
 
                                                 </div>
 
@@ -450,6 +415,13 @@
 
                                     </p>
 
+                                    <% if (request.message) { %>
+                                        <details class="request-message">
+                                            <summary>View message</summary>
+                                            <p><%= request.message %></p>
+                                        </details>
+                                    <% } %>
+
                                     <% if (request.donation) { %>
 
                                         <a href="/donations/<%= request.donation._id %>" class="dashboard-secondary">
@@ -579,73 +551,51 @@
                                         <img src="<%= request.donation.image %>" alt="<%= request.donation.title %>"
                                             class="request-donation-image" loading="lazy">
 
+                                    <% } else { %>
+                                        <div class="dashboard-image-placeholder">
+                                            <span aria-hidden="true">🧸</span>
+                                            <p>No photograph available</p>
+                                        </div>
+                                    <% } %>
+
+                                    <div class="dashboard-card-content">
+                                        <div class="request-card-heading">
+                                            <h3><%= request.donation ? request.donation.title : 'Donation no longer available' %></h3>
+                                            <span class="status-badge <%= request.status.toLowerCase() %>"><%= request.status %></span>
+                                        </div>
+
+                                        <p class="dashboard-card-meta">
+                                            <% if (request.donation && request.donation.location) { %>
+                                                <%= request.donation.location %> ·
+                                            <% } %>
+                                            <%= new Date(request.createdAt).toLocaleDateString('en-US') %>
+                                        </p>
+
+                                        <% if (request.donation) { %>
+                                            <a href="/donations/<%= request.donation._id %>" class="dashboard-secondary compact-view-button">
+                                                View Details
+                                            </a>
                                         <% } %>
 
-                                            <div class="request-card-heading">
+                                        <% if (request.message) { %>
+                                            <details class="request-message">
+                                                <summary>View sent message</summary>
+                                                <p><%= request.message %></p>
+                                            </details>
+                                        <% } %>
 
-                                                <h3>
-                                                    <%= request.donation ? request.donation.title
-                                                        : 'Donation no longer available' %>
-                                                </h3>
+                                        <%- include('partials/pickupDetails', { request }) %>
 
-                                                <span class="status-badge <%= request.status.toLowerCase() %>">
-                                                    <%= request.status %>
-                                                </span>
-
-                                            </div>
-
-                                            <% if (request.donation) { %>
-
-                                                <p>
-                                                    <strong>Location:</strong>
-                                                    <%= request.donation.location %>
-                                                </p>
-
-                                                <% } %>
-
-                                                    <p class="request-date">
-
-                                                        Requested on
-                                                        <%= new Date(request.createdAt) .toLocaleDateString('en-US') %>
-
-                                                    </p>
-
-                                                    <% if (request.donation) { %>
-
-                                                        <a href="/donations/<%= request.donation._id %>"
-                                                            class="dashboard-secondary">
-                                                            View Donation
-                                                        </a>
-
-                                                        <% } %>
-
-
-                                                            <!-- Private pickup instructions for recipient -->
-
-                                                            <%- include('partials/pickupDetails', { request }) %>
-
-
-                                                                <!-- Allow recipients to cancel active requests -->
-
-                                                                <% if (request.status==='Pending' ||
-                                                                    request.status==='Accepted' ) { %>
-
-                                                                    <form
-                                                                        action="/requests/<%= request._id %>/cancel?_method=PUT"
-                                                                        method="POST" class="cancel-request-form"
-                                                                        onsubmit="return confirm('Are you sure you want to cancel this request?');">
-
-                                                                        <input type="hidden" name="_csrf"
-                                                                            value="<%= csrfToken %>">
-
-                                                                        <button type="submit" class="dashboard-danger">
-                                                                            Cancel Request
-                                                                        </button>
-
-                                                                    </form>
-
-                                                                    <% } %>
-
+                                        <!-- Keep cancellation available for active requests. -->
+                                        <% if (request.status === 'Pending' || request.status === 'Accepted') { %>
+                                            <form action="/requests/<%= request._id %>/cancel?_method=PUT"
+                                                method="POST" class="cancel-request-form"
+                                                onsubmit="return confirm('Are you sure you want to cancel this request?');">
+                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                <button type="submit" class="dashboard-danger">Cancel Request</button>
+                                            </form>
+                                        <% } %>
+                                    </div>
                                 </article>
 
                                 <% }); %>
