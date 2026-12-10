@@ -8,11 +8,14 @@ I built this full-stack app for Resilient Coders Demo Day.
 
 The hosted demo is available when the Render service is running. This README describes the `frontend-final` branch.
 
+## Live Link
+https://little-village.onrender.com
+
 ## Why I built Little Village
 
 I grew up in Jamaica. We didn’t have much, but if you cooked, you fed somebody else’s children too. If a parent needed someone to watch their kids, a neighbor would help. People shared food, household items, and whatever else they could. No child was ever really alone.
 
-As I got older, I saw friends and family struggle through the first few years of their children’s lives. Baby essentials were expensive, and there often weren’t enough people around to lend a hand. I built Little Village to make it easier to pass along things like a bag of baby clothes to another family. It helps that family stretch their budget and keeps good things in use longer.
+As I got older, I saw friends and family struggle through the first few years of their children’s lives. Baby essentials were expensive, and there often weren’t enough people around to lend a hand. I built Little Village to make it easier to pass along things like a bag of baby clothes to another family. It helps families stretch their budget and keeps good things in use longer.
 
 ## What you can do
 
@@ -38,7 +41,7 @@ As I got older, I saw friends and family struggle through the first few years of
 
 Little Village uses a routes, controllers, models, and views structure. For example, when a visitor opens `/browse`, an Express route calls the donations controller. The controller uses the `Donation` model to fetch available items from MongoDB, sorts them newest first, and passes the results to `browse.ejs` to display the cards.
 
-When a donor attaches a photo, Multer receives the upload and Cloudinary stores the image. The donation record stores the photo URL, which Browse and the item detail page use to display the image.
+When a donor attaches a photo, Multer receives the upload, and Cloudinary stores the image. The donation record stores the photo URL, which Browse and the item detail page use to display the image.
 
 When a member taps the heart, the profile controller adds or removes the donation ID in that member’s `savedDonations` list. Profile uses those IDs to look up the listings and display their current status.
 
